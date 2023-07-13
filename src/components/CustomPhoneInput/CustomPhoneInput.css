@@ -1,0 +1,77 @@
+.customPhoneInput .react-tel-input {
+    height: 48px!important;
+}
+
+.customPhoneInput .react-tel-input .form-control {
+    border-radius: 8px;
+    height: 48px!important;
+    font-size: 14px;
+    font-family: 'Montserrat';
+    width: 100%;
+    background-color: #f8f8f8;
+    border: none!important;
+    padding: 4px 11px!important;
+    border-bottom: 1px solid #b6bcc3!important;
+    border-radius: 8px 8px 0px 0px!important;
+}
+
+.customPhoneInput .react-tel-input .flag-dropdown {
+    display: none;
+}
+
+.customPhoneInput .react-tel-input .form-control::placeholder {
+    color: #bababa!important;
+    font-size: 16px;
+}
+
+.customPhoneInput-padding {
+    position: relative;
+}
+
+.customPhoneInput-padding .react-tel-input .form-control {
+    border-radius: 8px;
+    height: 48px!important;
+    font-size: 14px;
+    font-family: 'Montserrat';
+    width: 100%;
+    background-color: #f8f8f8;
+    border: none!important;
+    padding-top: 25px!important;
+    padding-left: 11px!important;
+    border-bottom: 1px solid #b6bcc3!important;
+    border-radius: 8px 8px 0px 0px!important;
+}
+
+.customPhoneInput-padding .react-tel-input .flag-dropdown {
+    display: none;
+}
+
+.customPhoneInput-padding-hint {
+    position: absolute;
+    top: 4px;
+    left: 10px;
+    color: #616161;
+    z-index: 1;
+    font-size: 12px;
+}
+
+.customPhoneInput-padding-close {
+    position: absolute;
+    top: 15px;
+    right: 10px;
+    cursor: pointer;
+}
+
+.customPhoneInput .react-tel-input .form-control:disabled {
+    background-color: #dddddd!important;
+    color: rgba(0, 0, 0, 0.25);
+}
+
+.customPhoneInput-padding .react-tel-input .form-control:disabled {
+    background-color: #dddddd!important;
+    color: rgba(0, 0, 0, 0.25);
+}
+
+.customPhoneInput-padding {
+    border-radius: 8px 8px 0px 0px!important;
+}

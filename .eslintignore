@@ -1,0 +1,26 @@
+git /public
+assets/templates
+
+# Misc
+/flow
+/flow-typed
+node_modules
+public
+
+# Cache
+/babel_cache
+/.cache
+
+# Lib
+/lib
+
+# Bundle
+/out
+/release
+bundle
+/build/
+
+
+/reports/
+/scripts/
+/config/

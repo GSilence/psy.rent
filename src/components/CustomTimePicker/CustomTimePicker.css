@@ -1,0 +1,34 @@
+.customTimePicker .ant-picker {
+    border: none!important;
+    border-bottom: 1px solid #b6bcc3!important;
+    background-color: #f8f8f8!important;
+    border-radius: 8px 8px 0px 0px!important;
+    height: 48px!important;
+    width: 100%;
+}
+
+.customTimePicker {
+    position: relative;
+}
+
+.customTimePicker-hint {
+    position: absolute;
+    top: 4px;
+    left: 10px;
+    color: #616161;
+    z-index: 1;
+    font-size: 12px;
+}
+
+.customTimePicker-padding .ant-picker-input {
+    height: 48px!important;
+    padding-top: 20px!important;
+}
+
+.customTimePicker-padding .ant-picker-suffix {
+    display: none;
+}
+.customTimePicker-padding .ant-picker-clear {
+    opacity: 1!important;
+}
+

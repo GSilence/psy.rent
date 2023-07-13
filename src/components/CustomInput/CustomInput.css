@@ -1,0 +1,60 @@
+.customInput {
+    position: relative;
+}
+
+.customInput .ant-input {
+    border: none!important;
+    border-bottom: 1px solid #b6bcc3!important;
+    background-color: #f8f8f8!important;
+    border-radius: 8px 8px 0px 0px!important;
+    height: 48px!important;
+}
+
+.customInput .ant-input::placeholder {
+    font-size: 16px;
+}
+
+.customInput-padding {
+    position: relative;
+    border-radius: 8px 8px 0px 0px!important;
+}
+
+.customInput-padding .ant-input {
+    border: none!important;
+    border-bottom: 1px solid #b6bcc3!important;
+    background-color: #f8f8f8!important;
+    border-radius: 8px 8px 0px 0px!important;
+    height: 48px!important;
+    padding-top: 25px;
+}
+
+.customInput-padding-hint {
+    position: absolute;
+    top: 4px;
+    left: 10px;
+    color: #616161;
+    z-index: 1;
+    font-size: 12px;
+}
+
+.customInput-padding-close {
+    position: absolute;
+    top: 15px;
+    right: 10px;
+    cursor: pointer;
+}
+
+.customInput .ant-input.ant-input-disabled {
+    background-color: #dddddd!important;
+}
+
+.customInput-padding .ant-input.ant-input-disabled {
+    background-color: #dddddd!important;
+}
+
+.customInput-hint {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 1;
+}
