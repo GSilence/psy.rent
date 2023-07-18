@@ -12,6 +12,9 @@ function handleError(error) {
 
 
 function parseUser(user) {
+  if (!get(user, 'id')) {
+    return null;
+  }
   return {
     id: get(user, 'id', null),
     fullName: `${get(user, 'lastName', '')} ${get(user, 'firstName', '')}`,
@@ -19,6 +22,7 @@ function parseUser(user) {
     role: get(user, 'role', ''),
     firstName: get(user, 'firstName', ''),
     lastName: get(user, 'lastName', ''),
+    middleName: get(user, 'middleName'),
   };
 }
 
@@ -79,3 +83,62 @@ export function login(username, password) {
     .catch(handleError);
 }
 // ----------------------------------------------------------------------------
+
+function parseRoom(object) {
+  if (!get(object, 'id')) {
+    return null;
+  }
+  return {
+    id: get(object, 'id'),
+    name: get(object, 'name'),
+  };
+}
+
+function parseBooking(object) {
+  if (!get(object, 'id')) {
+    return null;
+  }
+  return {
+    id: get(object, 'id'),
+    room: parseRoom(get(object, 'room_id')),
+    user: parseUser(get(object, 'user_id')),
+    type: get(object, 'type'),
+    time: get(object, 'time'),
+    cost: get(object, 'cost'),
+    costOriginal: get(object, 'costOriginal'),
+    status: get(object, 'status'),
+  };
+}
+
+// getBookings({ pageSize: 10 })
+export function getBookings(searchData) {
+  return api
+    .structure('booking')
+    .getData('getBookings', searchData)
+    .then((resp) => ({
+      tableSize: get(resp, 'pageInfo.tableSize', 0),
+      data: get(resp, 'payload', []).map((o) => parseBooking(o)),
+    }))
+    .catch(handleError);
+}
+
+export function newBooking(values) {
+  return api
+    .structure('booking')
+    .sendData('newBooking', values)
+    .then((resp) => get(resp, 'result[0].id', null))
+    .catch(handleError);
+}
+
+/*
+dateEnd
+isDeleted
+costOriginal
+cost
+date
+dateString
+time
+type
+user_id
+room_id
+*/
