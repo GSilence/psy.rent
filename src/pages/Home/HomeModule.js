@@ -2,7 +2,10 @@ import React, { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { config } from '../../utils/config';
 import HomeDesktop from './Desktop/HomeDesktop';
-import { getBookings, newBooking, getLocations } from '../../utils/http';
+import BookingModal from './Desktop/components/BookingModal/BookingModal';
+import {
+  getBookings, newBooking, getLocations, getUsers,
+} from '../../utils/http';
 
 
 function HomeModule() {
@@ -19,6 +22,9 @@ function HomeModule() {
     firstDayDayOfWeek: dayjs(`${dayjs().year()}-${dayjs().month() + 1}-1`).day(),
     selectedDate: dayjs(),
   });
+  const [selectedBooking, setSelectedBooking] = useState(null);
+  const [selectedDaysAndRooms, setSelectedDaysAndRooms] = useState([]);
+  const [users, setUsers] = useState([]);
 
 
   const getProperDateString = (year, month, day) => `${year}-${month.toString().length === 1 ? `0${month}` : month}-${day.toString().length === 1 ? `0${day}` : day}`;
@@ -77,20 +83,107 @@ function HomeModule() {
       });
   };
 
+  const onSelectBooking = (booking) => {
+    if (users.length === 0) {
+      setIsLoading(true);
+      getUsers()
+        .then((res) => {
+          setUsers(res.data);
+          setSelectedBooking(booking);
+          setIsLoading(false);
+        });
+    } else {
+      setSelectedBooking(booking);
+    }
+  };
+
+  const onSelectDaysAndRooms = (obj) => {
+    if (obj.isAdd) {
+      setSelectedDaysAndRooms([...selectedDaysAndRooms, obj]);
+    }
+    if (!obj.isAdd) {
+      setSelectedDaysAndRooms(selectedDaysAndRooms.filter((e) => !(e.room.id === obj.room.id && obj.time === e.time)));
+    }
+  };
+
+  const onBookClick = () => {
+    if (users.length === 0) {
+      setIsLoading(true);
+      getUsers()
+        .then((res) => {
+          setUsers(res.data);
+          setSelectedBooking({});
+          setIsLoading(false);
+        });
+    } else {
+      setSelectedBooking({});
+    }
+  };
+
+  const onSaveBooking = () => {
+    const user_id = document.getElementById('form-user').value;
+    const cost = document.getElementById('form-cost').value;
+    const comment = document.getElementById('form-comment').value;
+    setIsLoading(true);
+    newBooking({
+      room_id: selectedDaysAndRooms[0].room.id,
+      type: 'normal',
+      time: selectedDaysAndRooms[0].time,
+      dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
+      date: calendarPicker.selectedDate,
+      cost,
+      costOriginal: selectedDaysAndRooms[0].room.cost,
+      user_id,
+      author_id: '',
+      createDate: dayjs(),
+      comment,
+    })
+      .then((res) => {
+        if (res.id && !res.isError) {
+          setBookings([...bookings, res]);
+          setSelectedBooking(null);
+          setSelectedDaysAndRooms([]);
+        }
+      });
+  };
+
+  const onCancelBooking = () => {
+    setSelectedBooking(null);
+  };
+
+  const onReservBooking = () => {
+
+  };
+
   if (isMobile) {
     return <div />;
   }
   return (
-    <HomeDesktop
-      calendarPicker={calendarPicker}
-      onChangeMonth={onChangeMonth}
-      selectedLocation={selectedLocation}
-      locations={locations}
-      onSelectLocation={onSelectLocation}
-      onSelectDate={onSelectDate}
-      bookings={bookings}
-      isLoading={isLoading}
-    />
+    <>
+      <HomeDesktop
+        calendarPicker={calendarPicker}
+        onChangeMonth={onChangeMonth}
+        selectedLocation={selectedLocation}
+        locations={locations}
+        onSelectLocation={onSelectLocation}
+        onSelectDate={onSelectDate}
+        bookings={bookings}
+        isLoading={isLoading}
+        onSelectBooking={onSelectBooking}
+        selectedDaysAndRooms={selectedDaysAndRooms}
+        onSelectDaysAndRooms={onSelectDaysAndRooms}
+        onBookClick={onBookClick}
+      />
+      {selectedBooking && (
+      <BookingModal
+        booking={selectedBooking}
+        onSaveBooking={onSaveBooking}
+        onCancelBooking={onCancelBooking}
+        onReservBooking={onReservBooking}
+        users={users}
+      />
+      )}
+    </>
   );
 }
 

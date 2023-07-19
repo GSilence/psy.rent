@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable jsx-a11y/control-has-associated-label */
@@ -10,6 +11,7 @@ import getBookingTypeName from '../../../utils/getBookingTypeName';
 
 function HomeDesktop({
   calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings,
+  onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick,
 }) {
   const startDays = (calendarPicker.firstDayDayOfWeek === 0 ? 1 : 8 - calendarPicker.firstDayDayOfWeek);
   const rows = 1 + Math.ceil((calendarPicker.days - startDays) / 7);
@@ -41,7 +43,7 @@ function HomeDesktop({
               {Array(rows).fill(0).map((_, rowIndex) => {
                 if (rowIndex === 0) {
                   return (
-                    <tr>
+                    <tr key={rowIndex}>
                       {Array(7).fill(0).map((__, colIndex) => {
                         const date = Math.floor(((rowIndex * 7)) + colIndex - 6 + startDays);
                         if (date <= 0) {
@@ -61,11 +63,11 @@ function HomeDesktop({
                       const date = Math.floor(((rowIndex * 7)) + colIndex - 6 + startDays);
                       if (date <= calendarPicker.days) {
                         if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
-                          return <td><span className="date active current">{date}</span></td>;
+                          return <td key={colIndex}><span className="date active current">{date}</span></td>;
                         }
-                        return <td><span className="date" onClick={() => onSelectDate(date)}>{date}</span></td>;
+                        return <td key={colIndex}><span className="date" onClick={() => onSelectDate(date)}>{date}</span></td>;
                       }
-                      return <td><span className="date">&nbsp;</span></td>;
+                      return <td key={colIndex}><span className="date">&nbsp;</span></td>;
                     })}
                   </tr>
                 );
@@ -76,6 +78,7 @@ function HomeDesktop({
             <div className="subcontent-menu">
               {locations.map((l) => (
                 <div
+                  key={l.id}
                   onClick={() => onSelectLocation(l)}
                   className={l.id === selectedLocation?.id ? 'subcontent-menu__adress active' : 'subcontent-menu__adress'}
                 >
@@ -98,19 +101,20 @@ function HomeDesktop({
           <div className="calendar-list">
             <ul className="calendar-list__row calendar-list__time">
               <li className="calendar-list__cell calendar-list__noborder" />
-              {Array(timeLength).fill(0).map((_, index) => <li className="calendar-list__cell">{`${selectedLocation.timeFrom + index}:00`}</li>) }
+              {Array(timeLength).fill(0).map((_, index) => <li key={index} className="calendar-list__cell">{`${selectedLocation.timeFrom + index}:00`}</li>) }
             </ul>
             {selectedLocation.rooms.map((room) => (
-              <ul className="calendar-list__row calendar-list__office">
+              <ul className="calendar-list__row calendar-list__office" key={room.id}>
                 <li className="calendar-list__title">{room.name}</li>
                 {Array(timeLength).fill(0).map((_, index) => {
                   const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
                   const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
+                  const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
                   if (booking) {
                     if (booking.type === 'reserv') {
                       return (
-                        <li className="calendar-list__cell">
-                          <div className="order-active order_reserv">
+                        <li className="calendar-list__cell" key={index}>
+                          <div className="order-active order_reserv" onClick={() => onSelectBooking(booking)}>
                             <span className="order-title">Резерв</span>
                             <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
                           </div>
@@ -118,8 +122,8 @@ function HomeDesktop({
                       );
                     }
                     return (
-                      <li className="calendar-list__cell">
-                        <div className={`order-active order_${booking.type}`}>
+                      <li className="calendar-list__cell" key={index}>
+                        <div className={`order-active order_${booking.type}`} onClick={() => onSelectBooking(booking)}>
                           <span>{booking.user?.shortName}</span>
                           <span className="order-title">{`${getBookingTypeName(booking.type)} (${booking.cost}₽)`}</span>
                           <span>{`${booking.costOriginal}₽`}</span>
@@ -127,42 +131,19 @@ function HomeDesktop({
                       </li>
                     );
                   }
-                  return <li className="calendar-list__cell empty" />;
+                  if (picked) {
+                    return <li className="calendar-list__cell pick" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index} />;
+                  }
+                  return <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index} />;
                 })}
 
               </ul>
             ))}
-
-            {/*
-              <li className="calendar-list__cell empty" />
-              <li className="calendar-list__cell">
-                <div className="order-active order_regular">
-                  <span>Кузнецов С.В</span>
-                  <span className="order-title">Еженед. (400₽)</span>
-                  <span>5999₽</span>
-                </div>
-              </li>
-
-              <li className="calendar-list__cell reserv">
-                <div className="order-active order_reserv">
-                  <span className="order-title">Резерв</span>
-                  <span>Самсонова Екатерина</span>
-                </div>
-              </li>
-
-              <li className="calendar-list__cell">
-                <div className="order-active order_group">
-                  <span>Самсонова Д.Д</span>
-                  <span className="order-title">Группа (350₽)</span>
-                  <span>4000₽</span>
-                </div>
-              </li>
-
-              */}
           </div>
         </div>
         )}
       </div>
+      {selectedDaysAndRooms.length > 0 && <div className="btn pick-up action-common active" onClick={onBookClick}>Забронировать</div>}
     </div>
   );
 }
@@ -176,6 +157,10 @@ HomeDesktop.propTypes = {
   onSelectLocation: PropTypes.func.isRequired,
   onSelectDate: PropTypes.func.isRequired,
   bookings: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  onSelectBooking: PropTypes.func.isRequired,
+  selectedDaysAndRooms: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  onSelectDaysAndRooms: PropTypes.func.isRequired,
+  onBookClick: PropTypes.func.isRequired,
 };
 
 HomeDesktop.defaultProps = {

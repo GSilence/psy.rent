@@ -94,6 +94,7 @@ function parseRoom(object) {
   return {
     id: get(object, 'id'),
     name: get(object, 'name'),
+    cost: get(object, 'cost', 0),
   };
 }
 
@@ -123,6 +124,7 @@ function parseBooking(object) {
     time: get(object, 'time'),
     cost: get(object, 'cost'),
     costOriginal: get(object, 'costOriginal'),
+    isError: get(object, 'isError', false),
   };
 }
 
@@ -153,19 +155,17 @@ export function newBooking(values) {
   return api
     .structure('booking')
     .sendData('newBooking', values)
-    .then((resp) => get(resp, 'result[0].id', null))
+    .then((resp) => parseBooking(get(resp, 'result[0]')))
     .catch(handleError);
 }
 
-/*
-dateEnd
-isDeleted
-costOriginal
-cost
-date
-dateString
-time
-type
-user_id
-room_id
-*/
+export function getUsers(searchData) {
+  return api
+    .structure('WebUser')
+    .getData('getUsers', searchData)
+    .then((resp) => ({
+      tableSize: get(resp, 'pageInfo.tableSize', 0),
+      data: get(resp, 'payload', []).map((o) => parseUser(o)),
+    }))
+    .catch(handleError);
+}

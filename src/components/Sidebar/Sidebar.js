@@ -14,13 +14,13 @@ function Sidebar() {
   return (
     <div className="side-zone">
       <ul className="sidemenu">
-        <li className="sidemenu__li sidemenu__profile"><a href="manager.html"><span>Профиль</span></a></li>
-        <li className="sidemenu__li sidemenu__calendar"><a href="admin-booked.html" className="active"><span>Календарь</span></a></li>
-        <li className="sidemenu__li sidemenu__payment"><a href="history-manager.html"><span>Платежи за день</span></a></li>
-        <li className="sidemenu__li sidemenu__location"><a href="location.html"><span>Помещения</span></a></li>
-        <li className="sidemenu__li sidemenu__users"><a href="user-lists.html"><span>Пользователи</span></a></li>
-        <li className="sidemenu__li sidemenu__logs"><a href="statistics.html"><span>Статистика и логи</span></a></li>
-        <li className="sidemenu__li sidemenu__support"><a href="#"><span>Поддержка</span></a></li>
+        <li className="sidemenu__li sidemenu__profile"><a><span>Профиль</span></a></li>
+        <li className="sidemenu__li sidemenu__calendar"><a className="active"><span>Календарь</span></a></li>
+        <li className="sidemenu__li sidemenu__payment"><a><span>Платежи за день</span></a></li>
+        <li className="sidemenu__li sidemenu__location"><a><span>Помещения</span></a></li>
+        <li className="sidemenu__li sidemenu__users"><a><span>Пользователи</span></a></li>
+        <li className="sidemenu__li sidemenu__logs"><a><span>Статистика и логи</span></a></li>
+        <li className="sidemenu__li sidemenu__support"><a><span>Поддержка</span></a></li>
       </ul>
     </div>
   );
