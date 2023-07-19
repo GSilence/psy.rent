@@ -17,7 +17,8 @@ function parseUser(user) {
   }
   return {
     id: get(user, 'id', null),
-    fullName: `${get(user, 'lastName', '')} ${get(user, 'firstName', '')}`,
+    fullName: `${get(user, 'lastName', '')} ${get(user, 'firstName', '')} ${get(user, 'middleName', '')}`,
+    shortName: `${get(user, 'lastName', '')} ${Array.from(get(user, 'firstName', ''))[0]}. ${Array.from(get(user, 'middleName', ''))[0]}.`,
     logoURL: get(user, 'logo_id.urlLink', null),
     role: get(user, 'role', ''),
     firstName: get(user, 'firstName', ''),
@@ -27,6 +28,9 @@ function parseUser(user) {
 }
 
 function parseFile(file) {
+  if (!get(file, 'id')) {
+    return null;
+  }
   return {
     id: get(file, 'id', null),
     urlLink: get(file, 'urlLink', null),
@@ -83,7 +87,6 @@ export function login(username, password) {
     .catch(handleError);
 }
 // ----------------------------------------------------------------------------
-
 function parseRoom(object) {
   if (!get(object, 'id')) {
     return null;
@@ -91,6 +94,20 @@ function parseRoom(object) {
   return {
     id: get(object, 'id'),
     name: get(object, 'name'),
+  };
+}
+
+function parseLocation(object) {
+  if (!get(object, 'id')) {
+    return null;
+  }
+  return {
+    id: get(object, 'id'),
+    name: get(object, 'name'),
+    timeTo: get(object, 'timeTo', '00:00'),
+    timeFrom: get(object, 'timeFrom', '00:00'),
+    rooms: get(object, 'room_ids', []).map((r) => parseRoom(r)),
+    logo: parseFile(get(object, 'logo')),
   };
 }
 
@@ -106,7 +123,6 @@ function parseBooking(object) {
     time: get(object, 'time'),
     cost: get(object, 'cost'),
     costOriginal: get(object, 'costOriginal'),
-    status: get(object, 'status'),
   };
 }
 
@@ -118,6 +134,17 @@ export function getBookings(searchData) {
     .then((resp) => ({
       tableSize: get(resp, 'pageInfo.tableSize', 0),
       data: get(resp, 'payload', []).map((o) => parseBooking(o)),
+    }))
+    .catch(handleError);
+}
+
+export function getLocations(searchData) {
+  return api
+    .structure('location')
+    .getData('getLocations', searchData)
+    .then((resp) => ({
+      tableSize: get(resp, 'pageInfo.tableSize', 0),
+      data: get(resp, 'payload', []).map((o) => parseLocation(o)),
     }))
     .catch(handleError);
 }

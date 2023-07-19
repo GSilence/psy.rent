@@ -3,6 +3,7 @@ import moment from 'moment';
 import 'antd/dist/reset.css';
 import ru from 'moment/locale/ru';
 import { ConfigProvider } from 'antd';
+import dayjs from 'dayjs';
 import {
   BrowserRouter as Router,
   Switch,
@@ -13,13 +14,19 @@ import ru_RU from 'antd/es/locale/ru_RU';
 import { config } from './utils/config';
 import PrivateRoute from './utils/privateRoute';
 import { routes } from './utils/routes';
-import SideBar from './components/Sidebar/Sidebar';
-import LoginModule from './pages/Login/LoginModule';
+// import SideBar from './components/Sidebar/Sidebar';
+// import LoginModule from './pages/Login/LoginModule';
+import Header from './components/Header/Header';
 import HomeModule from './pages/Home/HomeModule';
+import Sidebar from './components/Sidebar/Sidebar';
+
+
+require('dayjs/locale/ru');
 
 
 moment.updateLocale('ru', ru);
 export default function App() {
+  dayjs.locale('ru');
   const [isMobile] = useState(window.innerWidth <= config.mobileWidth);
   return (
     <ConfigProvider
@@ -31,15 +38,18 @@ export default function App() {
       }}
     >
       <Router>
-        <div style={{ display: 'flex', flexDirection: 'column', fontFamily: 'Montserrat' }}>
-          <div style={{ display: 'flex', flexDirection: 'row', backgroundColor: '#f8f8f8' }}>
-            {!isMobile && <div className="side-bar__wrapper"><SideBar /></div>}
+        <div className="inside">
+          <Header />
+          <div className="inside-wrapper">
+            <Sidebar />
             <Switch>
-              <Route key="login" path={routes.login} component={LoginModule} />
-              <Redirect exact from={routes.any} to={routes.login} />
-              <PrivateRoute path={routes.home}><HomeModule /></PrivateRoute>
+              {/* <Route key="login" path={routes.login} component={LoginModule} /> */}
+              {/* <Redirect exact from={routes.any} to={routes.login} /> */}
+              {/* <PrivateRoute path={routes.home}><HomeModule /></PrivateRoute> */}
+              <Route key="login" path={routes.home} component={HomeModule} />
             </Switch>
           </div>
+
         </div>
       </Router>
     </ConfigProvider>

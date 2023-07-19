@@ -1,0 +1,186 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
+/* eslint-disable jsx-a11y/control-has-associated-label */
+/* eslint-disable react/button-has-type */
+import React from 'react';
+import PropTypes from 'prop-types';
+import monthNames from '../../../utils/monthNames';
+import getBookingTypeName from '../../../utils/getBookingTypeName';
+
+
+function HomeDesktop({
+  calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings,
+}) {
+  const startDays = (calendarPicker.firstDayDayOfWeek === 0 ? 1 : 8 - calendarPicker.firstDayDayOfWeek);
+  const rows = 1 + Math.ceil((calendarPicker.days - startDays) / 7);
+  const isSameYearAndMonth = calendarPicker.year === calendarPicker.selectedDate.year()
+  && calendarPicker.month === calendarPicker.selectedDate.month();
+  const timeLength = selectedLocation ? selectedLocation.timeTo - selectedLocation.timeFrom + 1 : 0;
+  return (
+    <div className="content">
+      <div className="content-wrapper">
+        <div className="client-header">
+          <div className="table">
+            <div className="table-title">
+              <span>{`${monthNames[calendarPicker.month]} ${calendarPicker.year}`}</span>
+              <ul className="month-navigation">
+                <li className="month-navigation__left" onClick={() => onChangeMonth(-1)} />
+                <li className="month-navigation__right" onClick={() => onChangeMonth(1)} />
+              </ul>
+            </div>
+            <table className="table-calendar">
+              <tr>
+                <th>Пн</th>
+                <th>Вт</th>
+                <th>Ср</th>
+                <th>Чт</th>
+                <th>Пт</th>
+                <th>Сб</th>
+                <th>Вс</th>
+              </tr>
+              {Array(rows).fill(0).map((_, rowIndex) => {
+                if (rowIndex === 0) {
+                  return (
+                    <tr>
+                      {Array(7).fill(0).map((__, colIndex) => {
+                        const date = Math.floor(((rowIndex * 7)) + colIndex - 6 + startDays);
+                        if (date <= 0) {
+                          return <td><span className="date">&nbsp;</span></td>;
+                        }
+                        if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
+                          return <td><span className="date" active current>{date}</span></td>;
+                        }
+                        return <td><span className="date" onClick={() => onSelectDate(date)}>{date}</span></td>;
+                      })}
+                    </tr>
+                  );
+                }
+                return (
+                  <tr>
+                    {Array(7).fill(0).map((__, colIndex) => {
+                      const date = Math.floor(((rowIndex * 7)) + colIndex - 6 + startDays);
+                      if (date <= calendarPicker.days) {
+                        if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
+                          return <td><span className="date active current">{date}</span></td>;
+                        }
+                        return <td><span className="date" onClick={() => onSelectDate(date)}>{date}</span></td>;
+                      }
+                      return <td><span className="date">&nbsp;</span></td>;
+                    })}
+                  </tr>
+                );
+              })}
+            </table>
+          </div>
+          <div className="location">
+            <div className="subcontent-menu">
+              {locations.map((l) => (
+                <div
+                  onClick={() => onSelectLocation(l)}
+                  className={l.id === selectedLocation?.id ? 'subcontent-menu__adress active' : 'subcontent-menu__adress'}
+                >
+                  <div className="subcontent-menu__img">
+                    <img src={l?.logo?.urlLink} alt="лого" />
+                  </div>
+                  <div className="subcontent-menu__title">
+                    <h3>{l.name}</h3>
+                    <div className="work-time">{`с ${l.timeFrom} до ${l.timeTo}`}</div>
+                  </div>
+                  <button className="subcontent-menu__action" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <h2 className="h2_common">{selectedLocation?.name}</h2>
+        {selectedLocation && (
+        <div className="calendar-list__wrapper calendar-list__admin">
+          <div className="calendar-list">
+            <ul className="calendar-list__row calendar-list__time">
+              <li className="calendar-list__cell calendar-list__noborder" />
+              {Array(timeLength).fill(0).map((_, index) => <li className="calendar-list__cell">{`${selectedLocation.timeFrom + index}:00`}</li>) }
+            </ul>
+            {selectedLocation.rooms.map((room) => (
+              <ul className="calendar-list__row calendar-list__office">
+                <li className="calendar-list__title">{room.name}</li>
+                {Array(timeLength).fill(0).map((_, index) => {
+                  const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
+                  const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
+                  if (booking) {
+                    if (booking.type === 'reserv') {
+                      return (
+                        <li className="calendar-list__cell">
+                          <div className="order-active order_reserv">
+                            <span className="order-title">Резерв</span>
+                            <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
+                          </div>
+                        </li>
+                      );
+                    }
+                    return (
+                      <li className="calendar-list__cell">
+                        <div className={`order-active order_${booking.type}`}>
+                          <span>{booking.user?.shortName}</span>
+                          <span className="order-title">{`${getBookingTypeName(booking.type)} (${booking.cost}₽)`}</span>
+                          <span>{`${booking.costOriginal}₽`}</span>
+                        </div>
+                      </li>
+                    );
+                  }
+                  return <li className="calendar-list__cell empty" />;
+                })}
+
+              </ul>
+            ))}
+
+            {/*
+              <li className="calendar-list__cell empty" />
+              <li className="calendar-list__cell">
+                <div className="order-active order_regular">
+                  <span>Кузнецов С.В</span>
+                  <span className="order-title">Еженед. (400₽)</span>
+                  <span>5999₽</span>
+                </div>
+              </li>
+
+              <li className="calendar-list__cell reserv">
+                <div className="order-active order_reserv">
+                  <span className="order-title">Резерв</span>
+                  <span>Самсонова Екатерина</span>
+                </div>
+              </li>
+
+              <li className="calendar-list__cell">
+                <div className="order-active order_group">
+                  <span>Самсонова Д.Д</span>
+                  <span className="order-title">Группа (350₽)</span>
+                  <span>4000₽</span>
+                </div>
+              </li>
+
+              */}
+          </div>
+        </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
+HomeDesktop.propTypes = {
+  calendarPicker: PropTypes.shape().isRequired,
+  onChangeMonth: PropTypes.func.isRequired,
+  selectedLocation: PropTypes.shape(),
+  locations: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  onSelectLocation: PropTypes.func.isRequired,
+  onSelectDate: PropTypes.func.isRequired,
+  bookings: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+};
+
+HomeDesktop.defaultProps = {
+  selectedLocation: null,
+};
+
+
+export default HomeDesktop;

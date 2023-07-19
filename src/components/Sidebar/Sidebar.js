@@ -1,103 +1,30 @@
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-import React from 'react';
-import Cookies from 'universal-cookie';
-import { Tooltip } from 'antd';
-import { LogoutOutlined } from '@ant-design/icons';
-import { withRouter } from 'react-router';
-import PropTypes from 'prop-types';
-import { get } from 'lodash';
-import './Sidebar.css';
-import buttons from './buttons';
-import { routes } from '../../utils/routes';
-import logout from '../../utils/logout';
-// import logo from '../../assets/icons/logo1.png';
+/* eslint-disable jsx-a11y/control-has-associated-label */
+/* eslint-disable jsx-a11y/anchor-has-content */
+/* eslint-disable jsx-a11y/anchor-is-valid */
+import React, { useState } from 'react';
+import { config } from '../../utils/config';
 
 
-const cookies = new Cookies();
-function Sidebar({ history }) {
-  const pathname = get(history, 'location.pathname', '');
-  const routesKeys = Object.keys(routes);
-  const routesValues = [];
-  routesKeys.forEach((k) => routesValues.push(routes[k]));
-  const isVisible = ![routes.login].includes(`/${pathname.split('/')[1]}`) || !routesValues.includes(`/${pathname.split('/')[1]}`);
+function Sidebar() {
+  const [isMobile] = useState(window.innerWidth <= config.mobileWidth);
 
-  const handleButtonClick = (route) => history.push(route);
-
-
-  if (!isVisible || !cookies.get('token')) {
-    return null;
+  if (isMobile) {
+    return <div />;
   }
-
   return (
-    <div className="sidebar-wrapper">
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
-        {/* <img
-          src={logo}
-          alt="logo"
-          className="loginPage-logo"
-          style={{
-            width: '100%', marginLeft: '20px', zIndex: 1, padding: '10px 0px 20px 0px', height: '90px',
-          }}
-        /> */}
-        {buttons.map((button) => {
-          const isActive = pathname === button.path;
-          return (
-            <Tooltip title={button.name} key={button.id}>
-              <div
-                className="sidebar-button-wrapper"
-                style={{
-                  cursor: isActive ? 'initial' : 'pointer',
-                  borderLeft: isActive ? '4px solid #322c92' : 'none',
-                }}
-                onClick={() => handleButtonClick(button.path)}
-              >
-                <div className="sidebar-button-circle-wrapper">
-                  <div
-                    className="sidebar-button-circle"
-                    style={{
-                      color: isActive ? '#fff' : '#afabb9',
-                      backgroundColor: isActive ? '#322c92' : '#f8f8f8',
-                    }}
-                  >
-                    <img
-                      src={button.icon}
-                      alt="logo"
-                      style={{
-                        height: '28px',
-                        color: isActive ? '#fff' : '',
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-            </Tooltip>
-          );
-        })}
-      </div>
-
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div
-          className="sidebar-button-wrapper"
-          style={{ cursor: 'pointer', borderLeft: 'none', marginTop: 0 }}
-          onClick={() => logout(history)}
-        >
-          <div className="sidebar-button-circle-wrapper">
-            <div
-              className="sidebar-button-circle"
-              style={{ color: '#afabb9', backgroundColor: '#f8f8f8' }}
-            >
-              <LogoutOutlined style={{ fontSize: '28px' }} />
-            </div>
-          </div>
-        </div>
-      </div>
-
+    <div className="side-zone">
+      <ul className="sidemenu">
+        <li className="sidemenu__li sidemenu__profile"><a href="manager.html"><span>Профиль</span></a></li>
+        <li className="sidemenu__li sidemenu__calendar"><a href="admin-booked.html" className="active"><span>Календарь</span></a></li>
+        <li className="sidemenu__li sidemenu__payment"><a href="history-manager.html"><span>Платежи за день</span></a></li>
+        <li className="sidemenu__li sidemenu__location"><a href="location.html"><span>Помещения</span></a></li>
+        <li className="sidemenu__li sidemenu__users"><a href="user-lists.html"><span>Пользователи</span></a></li>
+        <li className="sidemenu__li sidemenu__logs"><a href="statistics.html"><span>Статистика и логи</span></a></li>
+        <li className="sidemenu__li sidemenu__support"><a href="#"><span>Поддержка</span></a></li>
+      </ul>
     </div>
   );
 }
 
-Sidebar.propTypes = {
-  history: PropTypes.shape().isRequired,
-};
 
-export default withRouter(Sidebar);
+export default Sidebar;
