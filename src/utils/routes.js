@@ -1,6 +1,6 @@
 export const routes = {
   any: '/',
-  home: '/home',
+  booking: '/booking',
   login: '/login',
 };
 

@@ -17,7 +17,7 @@ import { routes } from './utils/routes';
 // import SideBar from './components/Sidebar/Sidebar';
 // import LoginModule from './pages/Login/LoginModule';
 import Header from './components/Header/Header';
-import HomeModule from './pages/Home/HomeModule';
+import BookingModule from './pages/Booking/BookingModule';
 import Sidebar from './components/Sidebar/Sidebar';
 
 
@@ -46,8 +46,8 @@ export default function App() {
               {/* <Route key="login" path={routes.login} component={LoginModule} /> */}
               {/* <Redirect exact from={routes.any} to={routes.login} /> */}
               {/* <PrivateRoute path={routes.home}><HomeModule /></PrivateRoute> */}
-              <Redirect exact from={routes.any} to={routes.home} />
-              <Route key="login" path={routes.home} component={HomeModule} />
+              <Redirect exact from={routes.any} to={routes.booking} />
+              <Route key="login" path={routes.booking} component={BookingModule} />
             </Switch>
           </div>
 
