@@ -129,6 +129,7 @@ function parseBooking(object) {
     costOriginal: get(object, 'costOriginal'),
     isError: get(object, 'isError', false),
     dateEnd: get(object, 'dateEnd', null) ? dayjs(get(object, 'dateEnd')) : null,
+    editStatus: get(object, 'editStatus'),
   };
 }
 
@@ -159,6 +160,14 @@ export function newBooking(values) {
   return api
     .structure('booking')
     .sendData('newBooking', values)
+    .then((resp) => get(resp, 'result', []).map((r) => parseBooking(r)))
+    .catch(handleError);
+}
+
+export function deleteBooking(values) {
+  return api
+    .structure('booking')
+    .sendData('deleteBooking', values)
     .then((resp) => get(resp, 'result', []).map((r) => parseBooking(r)))
     .catch(handleError);
 }

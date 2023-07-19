@@ -101,7 +101,7 @@ function BookingPage({
           <div className="calendar-list">
             <ul className="calendar-list__row calendar-list__time">
               <li className="calendar-list__cell calendar-list__noborder" />
-              {Array(timeLength).fill(0).map((_, index) => <li key={index} className="calendar-list__cell">{`${selectedLocation.timeFrom + index}:00`}</li>) }
+              {Array(timeLength).fill(0).map((_, index) => <li key={index} className="calendar-list__cell">{`${(selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index}:00`}</li>) }
             </ul>
             {selectedLocation.rooms.map((room) => (
               <ul className="calendar-list__row calendar-list__office" key={room.id}>

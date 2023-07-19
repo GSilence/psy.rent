@@ -6,7 +6,7 @@ import PropTypes from 'prop-types';
 
 
 function BookingModal({
-  booking, onSaveBooking, onCancelBooking, onReservBooking, users, rooms,
+  booking, onSaveBooking, onCancelBooking, onReservBooking, users, rooms, locationTimeOptions, onDeleteBooking,
 }) {
   const [isWeekly, setIsWeekly] = useState(false);
   const [dateEnd, setDateEnd] = useState(null);
@@ -24,7 +24,7 @@ function BookingModal({
   const onDateEnd = (date) => {
     setDateEnd(date);
   };
-  console.log(booking, 'booking');
+
   return (
     <>
       <div className="shadow active" />
@@ -96,19 +96,8 @@ function BookingModal({
             </label>
             <label className="typical-form__label typical-form__label_50">
               <span>Время</span>
-              <select className="typical-form__input input-editable" id="form-time">
-                <option>10:00-11:00</option>
-                <option>11:00-12:00</option>
-                <option>12:00-13:00</option>
-                <option>13:00-14:00</option>
-                <option>14:00-15:00</option>
-                <option>15:00-16:00</option>
-                <option>16:00-17:00</option>
-                <option>17:00-18:00</option>
-                <option>18:00-19:00</option>
-                <option>19:00-20:00</option>
-                <option>20:00-21:00</option>
-                <option>21:00-22:00</option>
+              <select className="typical-form__input input-editable" id="form-time" defaultValue={booking.time}>
+                {locationTimeOptions.map((u) => <option key={u} value={u.split('-')[0]}>{u}</option>)}
               </select>
             </label>
           </div>
@@ -141,7 +130,7 @@ function BookingModal({
           )}
           <div className="modal-btns">
             <button className="action-close btn btn_yes btn_rounded" onClick={onSaveBooking}>{booking.id ? 'Принять' : 'Создать'}</button>
-            {booking.id && <button className="action-close btn btn_no btn_rounded">Удалить бронь</button>}
+            {booking.id && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>Удалить бронь</button>}
             <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
             {!booking.id && !booking.isAuditorium && <button className="action-close btn btn_yes btn_rounded" onClick={onReservBooking}>Зарезервировать</button>}
           </div>
@@ -158,6 +147,8 @@ BookingModal.propTypes = {
   onReservBooking: PropTypes.func.isRequired,
   users: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   rooms: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  locationTimeOptions: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  onDeleteBooking: PropTypes.func.isRequired,
 };
 
 // BookingModal.defaultProps = {
