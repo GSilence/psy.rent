@@ -1,13 +1,30 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable react/button-has-type */
 /* eslint-disable jsx-a11y/control-has-associated-label */
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 
 
 function BookingModal({
   booking, onSaveBooking, onCancelBooking, onReservBooking, users,
 }) {
+  const [isWeekly, setIsWeekly] = useState(false);
+  const [dateEnd, setDateEnd] = useState(null);
+
+  useEffect(() => {
+    setIsWeekly(!!booking.dateEnd);
+    setDateEnd(booking.dateEnd);
+  }, []);
+
+  const onChangeType = (isChecked) => {
+    setIsWeekly(isChecked);
+    setDateEnd(null);
+  };
+
+  const onDateEnd = (date) => {
+    setDateEnd(date);
+  };
+
   return (
     <>
       <div className="shadow active" />
@@ -17,37 +34,75 @@ function BookingModal({
             <h2>Добавить бронь в выбранные слоты</h2>
             <button className="action-close btn__close" onClick={onCancelBooking} />
           </div>
-          {/* <div className="typical-form__2row typical-form__switch">
+          {!booking.isAuditorium && !booking.isMultipleRooms && (
+          <div className="typical-form__2row typical-form__switch">
             <label className="typical-form__label typical-form__label_50">
               <span>Вид бронирования</span>
-              <div className="switch-button switch-button__room">
-                <input className="typical-form__input switch-button-checkbox" type="checkbox" />
+              <div className="switch-button switch-button__booked">
+                <input className="typical-form__input switch-button-checkbox" type="checkbox" checked={isWeekly} onChange={(e) => onChangeType(e.target.checked)} />
                 <div className="switch-button-label">
-                  <div className="switch-button-label-span">Зал</div>
+                  <div className="switch-button-label-span">Одноразовая</div>
                 </div>
               </div>
             </label>
-          </div> */}
+            {isWeekly && (
+            <div className="typical-form__label typical-form__label_50 typical-form__3elm">
+              <span>Длительность</span>
+              <div className="typical-form__3elm-wrapper">
+                <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(365, 'd').format('YYYY-MM-DD'))}>Год</button>
+                <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(184, 'd').format('YYYY-MM-DD'))}>6 мес</button>
+                <label htmlFor="email" className="typical-form__label typical-form__label_3elm">
+                  <input className="typical-form__input input-editable" name="dateEnd" type="date" id="form-dateEnd" onChange={(e) => onDateEnd(e.target.value)} value={dateEnd} />
+                </label>
+              </div>
+            </div>
+            )}
+          </div>
+          )}
           <div className="typical-form__2row">
-            <label htmlFor="phone" className="typical-form__label typical-form__label_50">
+            <label className="typical-form__label typical-form__label_50">
               <span>Пользователь</span>
               <select name="user" className="typical-form__input input-editable" id="form-user">
                 {users.map((u) => <option key={u.id} value={u.id}>{u.fullName}</option>)}
               </select>
             </label>
-            <label htmlFor="phone" className="typical-form__label typical-form__label_50">
+            {!booking.isMultipleRooms && (
+            <label className="typical-form__label typical-form__label_50">
               <span>Индивидуальная стоимость (₽)</span>
-              <input className="typical-form__input input-editable" name="cost" type="number" placeholder={booking.cost} id="form-cost" />
+              <input className="typical-form__input input-editable" name="cost" type="number" id="form-cost" value={booking.cost} />
             </label>
+            )}
           </div>
-          <label htmlFor="phone" className="typical-form__label">
+          {booking.isMultipleRooms && (
+          <div>
+            {booking.selectedDaysAndRooms.map((obj) => (
+              <div className="typical-form__2row" key={obj.room.id + obj.time} style={{ marginBottom: '0px' }}>
+                <label className="typical-form__label typical-form__label_20">
+                  <span>Помещение</span>
+                  <input className="typical-form__input" type="text" value={obj.room.name} disabled />
+                </label>
+                <label className="typical-form__label typical-form__label_20" style={{ width: '15%' }}>
+                  <span>Время</span>
+                  <input className="typical-form__input" type="text" value={obj.time} disabled />
+                </label>
+                <label className="typical-form__label typical-form__label_20" style={{ width: '40%' }}>
+                  <span>Индивидуальная стоимость (₽)</span>
+                  <input className="typical-form__input input-editable" name="cost" type="number" id={`form-cost-${obj.room.id}-${obj.time}`} value={booking.cost} />
+                </label>
+              </div>
+            ))}
+          </div>
+          )}
+          {!booking.isMultipleRooms && (
+          <label className="typical-form__label">
             <span>Комментарий</span>
             <textarea className="typical-form__input" name="comment" placeholder="Комментарий" id="form-comment" />
           </label>
+          )}
           <div className="modal-btns">
             <button className="action-close btn btn_yes btn_rounded" onClick={onSaveBooking}>Создать</button>
             <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
-            <button className="action-close btn btn_yes btn_rounded" onClick={onReservBooking}>Зарезервировать</button>
+            {!booking.isAuditorium && <button className="action-close btn btn_yes btn_rounded" onClick={onReservBooking}>Зарезервировать</button>}
           </div>
         </div>
       </div>

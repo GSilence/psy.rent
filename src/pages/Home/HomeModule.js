@@ -106,37 +106,44 @@ function HomeModule() {
     }
   };
 
-  const onBookClick = () => {
+  const onBookClick = async () => {
+    const isAuditorium = !!selectedDaysAndRooms.find((o) => o.room.type === 'auditorium');
+    const isMultipleRooms = selectedDaysAndRooms.length > 1;
+    let usersRes = users;
     if (users.length === 0) {
       setIsLoading(true);
-      getUsers()
-        .then((res) => {
-          setUsers(res.data);
-          setSelectedBooking({});
-          setIsLoading(false);
-        });
-    } else {
-      setSelectedBooking({});
+      usersRes = await getUsers().data;
+      setIsLoading(false);
     }
+    setUsers(usersRes);
+    setSelectedBooking({
+      dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
+      date: calendarPicker.selectedDate,
+      selectedDaysAndRooms,
+      isAuditorium,
+      isMultipleRooms,
+    });
   };
 
   const onSaveBooking = () => {
-    const user_id = document.getElementById('form-user').value;
-    const cost = document.getElementById('form-cost').value;
-    const comment = document.getElementById('form-comment').value;
+    const user_id = document.getElementById('form-user')?.value || null;
+    const cost = document.getElementById('form-cost')?.value || null;
+    const comment = document.getElementById('form-comment')?.value || null;
+    const dateEnd = document.getElementById('form-dateEnd')?.value || null;
     setIsLoading(true);
     newBooking({
       room_id: selectedDaysAndRooms[0].room.id,
       type: 'normal',
-      time: selectedDaysAndRooms[0].time,
-      dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
-      date: calendarPicker.selectedDate,
+      time: selectedBooking.time,
+      dateString: selectedBooking.dateString,
+      date: selectedBooking.date,
       cost,
       costOriginal: selectedDaysAndRooms[0].room.cost,
       user_id,
       author_id: '',
       createDate: dayjs(),
       comment,
+      dateEnd,
     })
       .then((res) => {
         if (res.id && !res.isError) {

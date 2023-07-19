@@ -1,5 +1,6 @@
 import { createBrowserHistory as createHistory } from 'history';
 import { get } from 'lodash';
+import dayjs from 'dayjs';
 import api from './directualAPI/api';
 
 
@@ -95,6 +96,7 @@ function parseRoom(object) {
     id: get(object, 'id'),
     name: get(object, 'name'),
     cost: get(object, 'cost', 0),
+    type: get(object, 'type', 'room'),
   };
 }
 
@@ -125,6 +127,7 @@ function parseBooking(object) {
     cost: get(object, 'cost'),
     costOriginal: get(object, 'costOriginal'),
     isError: get(object, 'isError', false),
+    dateEnd: get(object, 'dateEnd', null) ? dayjs(get(object, 'dateEnd')) : null,
   };
 }
 

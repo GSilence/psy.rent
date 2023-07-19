@@ -46,6 +46,7 @@ export default function App() {
               {/* <Route key="login" path={routes.login} component={LoginModule} /> */}
               {/* <Redirect exact from={routes.any} to={routes.login} /> */}
               {/* <PrivateRoute path={routes.home}><HomeModule /></PrivateRoute> */}
+              <Redirect exact from={routes.any} to={routes.home} />
               <Route key="login" path={routes.home} component={HomeModule} />
             </Switch>
           </div>
