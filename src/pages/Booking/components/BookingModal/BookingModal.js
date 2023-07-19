@@ -6,7 +6,7 @@ import PropTypes from 'prop-types';
 
 
 function BookingModal({
-  booking, onSaveBooking, onCancelBooking, onReservBooking, users,
+  booking, onSaveBooking, onCancelBooking, onReservBooking, users, rooms,
 }) {
   const [isWeekly, setIsWeekly] = useState(false);
   const [dateEnd, setDateEnd] = useState(null);
@@ -24,17 +24,17 @@ function BookingModal({
   const onDateEnd = (date) => {
     setDateEnd(date);
   };
-
+  console.log(booking, 'booking');
   return (
     <>
       <div className="shadow active" />
-      <div className="modal-order modal-common jsdata__modal-create_room show-block">
+      <div className="modal-order modal-common show-block">
         <div className="modal-mobile">
           <div className="modal-common__header">
-            <h2>Добавить бронь в выбранные слоты</h2>
+            <h2>{booking.id ? 'Редактировать бронь' : 'Добавить бронь в выбранные слоты'}</h2>
             <button className="action-close btn__close" onClick={onCancelBooking} />
           </div>
-          {!booking.isAuditorium && !booking.isMultipleRooms && (
+          {!booking.id && !booking.isAuditorium && !booking.isMultipleRooms && (
           <div className="typical-form__2row typical-form__switch">
             <label className="typical-form__label typical-form__label_50">
               <span>Вид бронирования</span>
@@ -59,20 +59,60 @@ function BookingModal({
             )}
           </div>
           )}
+          {booking.id
+          && (
+          <div className="typical-form__2row">
+            <label className="typical-form__label typical-form__label_50">
+              <span>Помещение</span>
+              <select className="typical-form__input input-editable" id="form-room" defaultValue={booking.room.id}>
+                {rooms.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
+              </select>
+            </label>
+          </div>
+          )}
           <div className="typical-form__2row">
             <label className="typical-form__label typical-form__label_50">
               <span>Пользователь</span>
-              <select name="user" className="typical-form__input input-editable" id="form-user">
+              <select name="user" className="typical-form__input input-editable" id="form-user" defaultValue={booking.user?.id}>
                 {users.map((u) => <option key={u.id} value={u.id}>{u.fullName}</option>)}
               </select>
             </label>
             {!booking.isMultipleRooms && (
             <label className="typical-form__label typical-form__label_50">
               <span>Индивидуальная стоимость (₽)</span>
-              <input className="typical-form__input input-editable" name="cost" type="number" id="form-cost" value={booking.cost} />
+              <input className="typical-form__input input-editable" name="cost" type="number" id="form-cost" defaultValue={booking.cost} />
             </label>
             )}
+            {!booking.isMultipleRooms && (
+              <input type="hidden" id="form-id" defaultValue={booking.id} />
+            )}
           </div>
+          {booking.id
+          && (
+          <div className="typical-form__2row">
+            <label className="typical-form__label typical-form__label_50">
+              <span>Дата</span>
+              <input className="typical-form__input input-editable" name="date" type="date" id="form-date" defaultValue={booking.dateString} />
+            </label>
+            <label className="typical-form__label typical-form__label_50">
+              <span>Время</span>
+              <select className="typical-form__input input-editable" id="form-time">
+                <option>10:00-11:00</option>
+                <option>11:00-12:00</option>
+                <option>12:00-13:00</option>
+                <option>13:00-14:00</option>
+                <option>14:00-15:00</option>
+                <option>15:00-16:00</option>
+                <option>16:00-17:00</option>
+                <option>17:00-18:00</option>
+                <option>18:00-19:00</option>
+                <option>19:00-20:00</option>
+                <option>20:00-21:00</option>
+                <option>21:00-22:00</option>
+              </select>
+            </label>
+          </div>
+          )}
           {booking.isMultipleRooms && (
           <div>
             {booking.selectedDaysAndRooms.map((obj) => (
@@ -87,7 +127,7 @@ function BookingModal({
                 </label>
                 <label className="typical-form__label typical-form__label_20" style={{ width: '40%' }}>
                   <span>Индивидуальная стоимость (₽)</span>
-                  <input className="typical-form__input input-editable" name="cost" type="number" id={`form-cost-${obj.room.id}-${obj.time}`} value={booking.cost} />
+                  <input className="typical-form__input input-editable" name="cost" type="number" id={`form-cost-${obj.room.id}-${obj.time}`} defaultValue={booking.cost} />
                 </label>
               </div>
             ))}
@@ -96,13 +136,14 @@ function BookingModal({
           {!booking.isMultipleRooms && (
           <label className="typical-form__label">
             <span>Комментарий</span>
-            <textarea className="typical-form__input" name="comment" placeholder="Комментарий" id="form-comment" />
+            <textarea className="typical-form__input" name="comment" placeholder="Комментарий" id="form-comment" defaultValue={booking.comment} />
           </label>
           )}
           <div className="modal-btns">
-            <button className="action-close btn btn_yes btn_rounded" onClick={onSaveBooking}>Создать</button>
+            <button className="action-close btn btn_yes btn_rounded" onClick={onSaveBooking}>{booking.id ? 'Принять' : 'Создать'}</button>
+            {booking.id && <button className="action-close btn btn_no btn_rounded">Удалить бронь</button>}
             <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
-            {!booking.isAuditorium && <button className="action-close btn btn_yes btn_rounded" onClick={onReservBooking}>Зарезервировать</button>}
+            {!booking.id && !booking.isAuditorium && <button className="action-close btn btn_yes btn_rounded" onClick={onReservBooking}>Зарезервировать</button>}
           </div>
         </div>
       </div>
@@ -116,6 +157,7 @@ BookingModal.propTypes = {
   onCancelBooking: PropTypes.func.isRequired,
   onReservBooking: PropTypes.func.isRequired,
   users: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  rooms: PropTypes.arrayOf(PropTypes.shape()).isRequired,
 };
 
 // BookingModal.defaultProps = {

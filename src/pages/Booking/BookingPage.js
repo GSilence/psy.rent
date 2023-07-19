@@ -5,11 +5,11 @@
 /* eslint-disable react/button-has-type */
 import React from 'react';
 import PropTypes from 'prop-types';
-import monthNames from '../../../utils/monthNames';
-import getBookingTypeName from '../../../utils/getBookingTypeName';
+import monthNames from '../../utils/monthNames';
+import getBookingTypeName from '../../utils/getBookingTypeName';
 
 
-function HomeDesktop({
+function BookingPage({
   calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings,
   onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick,
 }) {
@@ -149,7 +149,7 @@ function HomeDesktop({
 }
 
 
-HomeDesktop.propTypes = {
+BookingPage.propTypes = {
   calendarPicker: PropTypes.shape().isRequired,
   onChangeMonth: PropTypes.func.isRequired,
   selectedLocation: PropTypes.shape(),
@@ -163,9 +163,9 @@ HomeDesktop.propTypes = {
   onBookClick: PropTypes.func.isRequired,
 };
 
-HomeDesktop.defaultProps = {
+BookingPage.defaultProps = {
   selectedLocation: null,
 };
 
 
-export default HomeDesktop;
+export default BookingPage;

@@ -124,6 +124,7 @@ function parseBooking(object) {
     user: parseUser(get(object, 'user_id')),
     type: get(object, 'type'),
     time: get(object, 'time'),
+    comment: get(object, 'comment'),
     cost: get(object, 'cost'),
     costOriginal: get(object, 'costOriginal'),
     isError: get(object, 'isError', false),
@@ -158,7 +159,7 @@ export function newBooking(values) {
   return api
     .structure('booking')
     .sendData('newBooking', values)
-    .then((resp) => parseBooking(get(resp, 'result[0]')))
+    .then((resp) => get(resp, 'result', []).map((r) => parseBooking(r)))
     .catch(handleError);
 }
 

@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { config } from '../../utils/config';
-import HomeDesktop from './Desktop/HomeDesktop';
-import BookingModal from './Desktop/components/BookingModal/BookingModal';
+import BookingPage from './BookingPage';
+import BookingModal from './components/BookingModal/BookingModal';
 import {
   getBookings, newBooking, getLocations, getUsers,
 } from '../../utils/http';
 
 
-function HomeModule() {
+function BookingModule() {
   const [isMobile] = useState(window.innerWidth <= config.mobileWidth);
   const [isLoading, setIsLoading] = useState(true);
   const [bookings, setBookings] = useState([]);
@@ -89,11 +89,21 @@ function HomeModule() {
       getUsers()
         .then((res) => {
           setUsers(res.data);
-          setSelectedBooking(booking);
+          setSelectedBooking({
+            ...booking,
+            dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
+            date: calendarPicker.selectedDate,
+            isAuditorium: booking.room.type === 'auditorium',
+          });
           setIsLoading(false);
         });
     } else {
-      setSelectedBooking(booking);
+      setSelectedBooking({
+        ...booking,
+        dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
+        date: calendarPicker.selectedDate,
+        isAuditorium: booking.room.type === 'auditorium',
+      });
     }
   };
 
@@ -112,7 +122,8 @@ function HomeModule() {
     let usersRes = users;
     if (users.length === 0) {
       setIsLoading(true);
-      usersRes = await getUsers().data;
+      const res = await getUsers();
+      usersRes = res.data;
       setIsLoading(false);
     }
     setUsers(usersRes);
@@ -126,32 +137,93 @@ function HomeModule() {
   };
 
   const onSaveBooking = () => {
+    setIsLoading(true);
+    const id = document.getElementById('form-id')?.value || null;
     const user_id = document.getElementById('form-user')?.value || null;
     const cost = document.getElementById('form-cost')?.value || null;
     const comment = document.getElementById('form-comment')?.value || null;
     const dateEnd = document.getElementById('form-dateEnd')?.value || null;
-    setIsLoading(true);
-    newBooking({
-      room_id: selectedDaysAndRooms[0].room.id,
-      type: 'normal',
-      time: selectedBooking.time,
-      dateString: selectedBooking.dateString,
-      date: selectedBooking.date,
-      cost,
-      costOriginal: selectedDaysAndRooms[0].room.cost,
-      user_id,
-      author_id: '',
-      createDate: dayjs(),
-      comment,
-      dateEnd,
-    })
-      .then((res) => {
-        if (res.id && !res.isError) {
-          setBookings([...bookings, res]);
+    const date = document.getElementById('form-date')?.value || null;
+
+    if (selectedBooking.isMultipleRooms) {
+      const bookingsArray = [];
+      selectedBooking.selectedDaysAndRooms.forEach((obj) => {
+        const roomCost = document.getElementById(`form-cost-${obj.room.id}-${obj.time}`).value || null;
+        bookingsArray.push({
+          room_id: obj.room.id,
+          type: obj.room.type === 'auditorium' ? 'group' : 'normal',
+          time: obj.time,
+          cost: roomCost,
+          dateString: selectedBooking.dateString,
+          date: selectedBooking.date,
+          costOriginal: obj.room.cost,
+          user_id,
+          author_id: '',
+          createDate: dayjs(),
+        });
+      });
+      newBooking(bookingsArray)
+        .then((result) => {
+          let isError = false;
+          result.forEach((newBookingObj) => {
+            if (!isError) {
+              setBookings([...bookings, newBookingObj]);
+            } else {
+              isError = true;
+            }
+          });
           setSelectedBooking(null);
           setSelectedDaysAndRooms([]);
-        }
-      });
+        });
+    }
+
+    if (!selectedBooking.isMultipleRooms && selectedBooking.isAuditorium) {
+      const bookingToSave = {
+        id,
+        room_id: id ? selectedBooking.room.id : selectedBooking.selectedDaysAndRooms[0].room.id,
+        type: 'group',
+        time: id ? selectedBooking.time : selectedBooking.selectedDaysAndRooms[0].time,
+        dateString: selectedBooking.dateString,
+        date: date || selectedBooking.date,
+        cost,
+        costOriginal: id ? selectedBooking.room.cost : selectedBooking.selectedDaysAndRooms[0].room.cost,
+        user_id,
+        author_id: '',
+        createDate: dayjs(),
+        comment,
+      };
+      newBooking(bookingToSave)
+        .then((result) => {
+          let isError = false;
+          result.forEach((newBookingObj) => {
+            if (!isError) {
+              setBookings(id ? bookings.map((b) => (b.id === id ? newBookingObj : b)) : [...bookings, newBookingObj]);
+            } else {
+              isError = true;
+            }
+          });
+          setSelectedBooking(null);
+          setSelectedDaysAndRooms([]);
+        });
+    }
+
+    if (!selectedBooking.isMultipleRooms && !selectedBooking.isAuditorium) {
+      const bookingToSave = {
+        room_id: selectedBooking.selectedDaysAndRooms[0].room.id,
+        type: dateEnd ? 'regular' : 'normal',
+        time: selectedBooking.selectedDaysAndRooms[0].time,
+        dateString: selectedBooking.dateString,
+        date: date || selectedBooking.date,
+        cost,
+        costOriginal: selectedBooking.selectedDaysAndRooms[0].room.cost,
+        user_id,
+        author_id: '',
+        createDate: dayjs(),
+        comment,
+        dateEnd,
+      };
+      console.log(bookingToSave, 'bookingToSave');
+    }
   };
 
   const onCancelBooking = () => {
@@ -167,7 +239,7 @@ function HomeModule() {
   }
   return (
     <>
-      <HomeDesktop
+      <BookingPage
         calendarPicker={calendarPicker}
         onChangeMonth={onChangeMonth}
         selectedLocation={selectedLocation}
@@ -188,6 +260,7 @@ function HomeModule() {
         onCancelBooking={onCancelBooking}
         onReservBooking={onReservBooking}
         users={users}
+        rooms={selectedLocation.rooms}
       />
       )}
     </>
@@ -195,4 +268,4 @@ function HomeModule() {
 }
 
 
-export default HomeModule;
+export default BookingModule;
