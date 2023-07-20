@@ -1,10 +1,11 @@
+/* eslint-disable no-nested-ternary */
 import React, { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import { config } from '../../utils/config';
 import BookingPage from './BookingPage';
 import BookingModal from './components/BookingModal/BookingModal';
 import {
-  getBookings, newBooking, getLocations, getUsers, deleteBooking,
+  getBookings, newBooking, getLocations, getUsers, deleteBooking, getWeeklyBookings,
 } from '../../utils/http';
 
 
@@ -149,7 +150,7 @@ function BookingModule() {
     });
   };
 
-  const onSaveBooking = () => {
+  const onSaveBooking = (isReserve) => {
     setIsLoading(true);
     const id = document.getElementById('form-id')?.value || null;
     const user_id = document.getElementById('form-user')?.value || null;
@@ -239,34 +240,87 @@ function BookingModule() {
     if (!selectedBooking.isMultipleRooms && !selectedBooking.isAuditorium) {
       const bookingToSave = {
         ...bookingObj,
-        type: dateEnd ? 'regular' : 'normal',
+        type: selectedBooking.type || isReserve ? 'reserv' : dateEnd ? 'regular' : 'normal',
         dateEnd,
       };
-      newBooking(bookingToSave)
-        .then((result) => {
-          let isError = false;
-          result.forEach((newBookingObj) => {
-            if (!newBookingObj.isError && newBookingObj.editStatus !== 'error') {
-              setBookings(id ? bookings.map((b) => (b.id === id ? newBookingObj : b)) : [...bookings, newBookingObj]);
-            } else {
-              isError = true;
-            }
+      if (!dateEnd) {
+        newBooking(bookingToSave)
+          .then((result) => {
+            let isError = false;
+            result.forEach((newBookingObj) => {
+              if (!newBookingObj.isError && newBookingObj.editStatus !== 'error') {
+                setBookings(id ? bookings.map((b) => (b.id === id ? newBookingObj : b)) : [...bookings, newBookingObj]);
+              } else {
+                isError = true;
+              }
+            });
+            setSelectedBooking(null);
+            setSelectedDaysAndRooms([]);
+            setIsLoading(false);
           });
-          setSelectedBooking(null);
-          setSelectedDaysAndRooms([]);
-          setIsLoading(false);
-        });
+      } else {
+        const dateStringArray = [];
+        let dateStartCalc = dayjs(bookingToSave.date.format('YYYY-MM-DD')).add(7, 'd');
+        const dateEndCalc = dayjs(bookingToSave.dateEnd);
+        let safeCount = 0;
+        while (dateEndCalc.diff(dateStartCalc) >= 0 && safeCount < 100) {
+          dateStringArray.push(dateStartCalc.format('YYYY-MM-DD'));
+          dateStartCalc = dateStartCalc.add(7, 'd');
+          safeCount += 1;
+        }
+        getWeeklyBookings({
+          dateStringArray: dateStringArray.join(','), room: bookingObj.room_id, time: bookingObj.time, pageSize: 60,
+        })
+          .then((res) => {
+            let arrayToSave = [];
+            dateStringArray.forEach((dateString) => {
+              const existingBooking = res.data.find((b) => b.dateString === dateString && b.time === bookingToSave.time);
+              if (!existingBooking) {
+                arrayToSave.push({
+                  ...bookingToSave,
+                  dateString,
+                  date: dayjs(dateString),
+                });
+              }
+            });
+            newBooking(bookingToSave)
+              .then((result) => {
+                let isError = false;
+
+                if (!result[0].isError && result[0].editStatus !== 'error') {
+                  setBookings(id ? bookings.map((b) => (b.id === id ? result[0] : b)) : [...bookings, result[0]]);
+                  arrayToSave = arrayToSave.map((e) => ({ ...e, parentBooking_id: result[0].id }));
+                  newBooking(arrayToSave)
+                    .then((saveArrayRes) => {
+                      let isErrorArray = false;
+                      saveArrayRes.forEach((newBookingArrayObj) => {
+                        if (!newBookingArrayObj.isError && newBookingArrayObj.editStatus !== 'error') {
+                          setBookings(id ? bookings.map((b) => (b.id === id ? newBookingArrayObj : b)) : [...bookings, newBookingArrayObj]);
+                        } else {
+                          isErrorArray = true;
+                        }
+                      });
+                      setSelectedBooking(null);
+                      setSelectedDaysAndRooms([]);
+                      setIsLoading(false);
+                    });
+                } else {
+                  isError = true;
+                }
+
+                setSelectedBooking(null);
+                setSelectedDaysAndRooms([]);
+                setIsLoading(false);
+              });
+            setIsLoading(false);
+          });
+      }
     }
   };
 
   const onCancelBooking = () => {
     setSelectedBooking(null);
   };
-
-  const onReservBooking = () => {
-
-  };
-
   const onDeleteBooking = () => {
     setIsLoading(true);
     const id = document.getElementById('form-id')?.value || null;
@@ -303,7 +357,6 @@ function BookingModule() {
         booking={selectedBooking}
         onSaveBooking={onSaveBooking}
         onCancelBooking={onCancelBooking}
-        onReservBooking={onReservBooking}
         users={users}
         rooms={selectedLocation.rooms}
         locationTimeOptions={locationTimeOptions}

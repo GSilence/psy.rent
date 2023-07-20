@@ -6,7 +6,7 @@ import PropTypes from 'prop-types';
 
 
 function BookingModal({
-  booking, onSaveBooking, onCancelBooking, onReservBooking, users, rooms, locationTimeOptions, onDeleteBooking,
+  booking, onSaveBooking, onCancelBooking, users, rooms, locationTimeOptions, onDeleteBooking,
 }) {
   const [isWeekly, setIsWeekly] = useState(false);
   const [dateEnd, setDateEnd] = useState(null);
@@ -129,10 +129,10 @@ function BookingModal({
           </label>
           )}
           <div className="modal-btns">
-            <button className="action-close btn btn_yes btn_rounded" onClick={onSaveBooking}>{booking.id ? 'Принять' : 'Создать'}</button>
+            <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false)}>{booking.id ? 'Принять' : 'Создать'}</button>
             {booking.id && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>Удалить бронь</button>}
             <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
-            {!booking.id && !booking.isAuditorium && <button className="action-close btn btn_yes btn_rounded" onClick={onReservBooking}>Зарезервировать</button>}
+            {!booking.id && !booking.isAuditorium && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true)}>Зарезервировать</button>}
           </div>
         </div>
       </div>
@@ -144,7 +144,6 @@ BookingModal.propTypes = {
   booking: PropTypes.shape().isRequired,
   onSaveBooking: PropTypes.func.isRequired,
   onCancelBooking: PropTypes.func.isRequired,
-  onReservBooking: PropTypes.func.isRequired,
   users: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   rooms: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   locationTimeOptions: PropTypes.arrayOf(PropTypes.shape()).isRequired,

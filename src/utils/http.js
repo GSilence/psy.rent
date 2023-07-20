@@ -130,10 +130,11 @@ function parseBooking(object) {
     isError: get(object, 'isError', false),
     dateEnd: get(object, 'dateEnd', null) ? dayjs(get(object, 'dateEnd')) : null,
     editStatus: get(object, 'editStatus'),
+    dateString: get(object, 'dateString'),
+    date: get(object, 'date', null) ? dayjs(get(object, 'date')) : null,
   };
 }
 
-// getBookings({ pageSize: 10 })
 export function getBookings(searchData) {
   return api
     .structure('booking')
@@ -179,6 +180,17 @@ export function getUsers(searchData) {
     .then((resp) => ({
       tableSize: get(resp, 'pageInfo.tableSize', 0),
       data: get(resp, 'payload', []).map((o) => parseUser(o)),
+    }))
+    .catch(handleError);
+}
+
+export function getWeeklyBookings(searchData) {
+  return api
+    .structure('booking')
+    .getData('getWeeklyBookings', searchData)
+    .then((resp) => ({
+      tableSize: get(resp, 'pageInfo.tableSize', 0),
+      data: get(resp, 'payload', []).map((o) => parseBooking(o)),
     }))
     .catch(handleError);
 }
