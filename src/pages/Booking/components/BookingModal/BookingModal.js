@@ -157,7 +157,7 @@ BookingModal.propTypes = {
   onCancelBooking: PropTypes.func.isRequired,
   users: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   rooms: PropTypes.arrayOf(PropTypes.shape()).isRequired,
-  locationTimeOptions: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  locationTimeOptions: PropTypes.arrayOf(PropTypes.string).isRequired,
   onDeleteBooking: PropTypes.func.isRequired,
 };
 

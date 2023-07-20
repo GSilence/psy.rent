@@ -132,6 +132,7 @@ function parseBooking(object) {
     editStatus: get(object, 'editStatus'),
     dateString: get(object, 'dateString'),
     date: get(object, 'date', null) ? dayjs(get(object, 'date')) : null,
+    parentBooking: get(object, 'parentBooking_id', null),
   };
 }
 
