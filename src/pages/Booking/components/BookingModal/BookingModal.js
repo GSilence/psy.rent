@@ -68,6 +68,17 @@ function BookingModal({
                 {rooms.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
               </select>
             </label>
+            {dateEnd && (
+            <label className="typical-form__label typical-form__label_50">
+              <span>Одноразовый перенос?</span>
+              <div className="switch-button switch-button__multi">
+                <input className="typical-form__input switch-button-checkbox" type="checkbox" id="form-move" />
+                <div className="switch-button-label">
+                  <div className="switch-button-label-span">Одноразовый</div>
+                </div>
+              </div>
+            </label>
+            )}
           </div>
           )}
           <div className="typical-form__2row">

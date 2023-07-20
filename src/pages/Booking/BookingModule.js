@@ -159,6 +159,7 @@ function BookingModule() {
     const dateEnd = document.getElementById('form-dateEnd')?.value || null;
     const date = document.getElementById('form-date')?.value || null;
     const time = document.getElementById('form-time')?.value || null;
+    const moveAll = document.getElementById('form-move')?.checked || null;
     let room = document.getElementById('form-room')?.value || null;
     if (room) {
       room = selectedLocation.rooms.find((r) => r.id === room);
@@ -241,9 +242,9 @@ function BookingModule() {
       const bookingToSave = {
         ...bookingObj,
         type: selectedBooking.type || isReserve ? 'reserv' : dateEnd ? 'regular' : 'normal',
-        dateEnd,
+        dateEnd: selectedBooking.dateEnd || dateEnd,
       };
-      if (!dateEnd) {
+      if (!bookingToSave.dateEnd) {
         newBooking(bookingToSave)
           .then((result) => {
             let isError = false;
@@ -258,6 +259,31 @@ function BookingModule() {
             setSelectedDaysAndRooms([]);
             setIsLoading(false);
           });
+      } else if (id) {
+        if (moveAll) {
+          console.log('all');
+        } else {
+          console.log(isReserve, 'isReserve');
+          newBooking({
+            ...bookingToSave,
+            type: isReserve ? 'reserv' : 'normal',
+            dateEnd: null,
+            parentBooking_id: null,
+          })
+            .then((result) => {
+              let isError = false;
+              result.forEach((newBookingObj) => {
+                if (!newBookingObj.isError && newBookingObj.editStatus !== 'error') {
+                  setBookings(bookings.map((b) => (b.id === id ? newBookingObj : b)));
+                } else {
+                  isError = true;
+                }
+              });
+              setSelectedBooking(null);
+              setSelectedDaysAndRooms([]);
+              setIsLoading(false);
+            });
+        }
       } else {
         const dateStringArray = [];
         let dateStartCalc = dayjs(bookingToSave.date.format('YYYY-MM-DD')).add(7, 'd');
@@ -288,14 +314,14 @@ function BookingModule() {
                 let isError = false;
 
                 if (!result[0].isError && result[0].editStatus !== 'error') {
-                  setBookings(id ? bookings.map((b) => (b.id === id ? result[0] : b)) : [...bookings, result[0]]);
+                  setBookings([...bookings, result[0]]);
                   arrayToSave = arrayToSave.map((e) => ({ ...e, parentBooking_id: result[0].id }));
                   newBooking(arrayToSave)
                     .then((saveArrayRes) => {
                       let isErrorArray = false;
                       saveArrayRes.forEach((newBookingArrayObj) => {
                         if (!newBookingArrayObj.isError && newBookingArrayObj.editStatus !== 'error') {
-                          setBookings(id ? bookings.map((b) => (b.id === id ? newBookingArrayObj : b)) : [...bookings, newBookingArrayObj]);
+                          setBookings([...bookings, newBookingArrayObj]);
                         } else {
                           isErrorArray = true;
                         }
