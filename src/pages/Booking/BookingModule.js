@@ -215,7 +215,7 @@ function BookingModule() {
       comment,
       isEdit: !!id,
       editStatus: '',
-      parentBooking: selectedBooking.parentBooking,
+      parentBooking_id: selectedBooking.parentBooking,
     };
 
     if (!selectedBooking.isMultipleRooms && selectedBooking.isAuditorium) {
@@ -277,7 +277,7 @@ function BookingModule() {
               dateStringArray: dateStringArray.join(','), room: bookingToSave.room_id, time: bookingToSave.time, pageSize: 60,
             }),
             getWeeklyBookings({
-              parentBooking: bookingToSave.parentBooking, pageSize: 60,
+              parentBooking: bookingToSave.parentBooking_id, pageSize: 60,
             }),
           ])
             .then((results) => {
