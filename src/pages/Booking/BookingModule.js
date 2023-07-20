@@ -295,7 +295,6 @@ function BookingModule() {
                   });
                 }
               });
-
               newBooking(arrayToSave)
                 .then((saveArrayRes) => {
                   let isErrorArray = false;
