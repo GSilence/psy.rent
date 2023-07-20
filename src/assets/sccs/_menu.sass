@@ -1,0 +1,295 @@
+// Main Menu
+.sidemenu
+	width: 100%
+	padding: 40px 0 40px 24px
+	@media screen and (max-width: 1000px)
+		padding: 40px 12px
+	&__li
+		margin: 0 0 16px 0
+		a
+			+flexible
+			position: relative
+			padding: 8px 8px
+			font-size: 1em
+			font-weight: 300
+			line-height: 28px
+			color: rgba(255, 255, 255, 0.8)
+			border-radius: 12px 0 0 12px
+			@media screen and (max-width: 1000px)
+				border-radius: 12px
+			&::before
+				content: ""
+				display: block
+				position: relative
+				z-index: 1
+				width: 28px
+				height: 28px
+				margin: 0 16px 0 0
+				@include background("-", 20px, auto, 50%, 50%)
+				@media screen and (max-width: 1000px)
+					margin: 0
+			&:hover
+				color: rgba(255, 255, 255, 1)
+			&.active
+				color: #2c2c2c
+				background-color: #f8f7f1
+				&::after, &::before
+					opacity: 1
+			span
+				@media screen and (max-width: 1000px)
+					display: none
+	&__profile a
+		&::before
+			background-image: url(../images/menu/menu-user.svg)
+		&.active
+			&::before
+				background-image: url(../images/menu/menu-user-active.svg)
+	&__calendar a
+		&::before
+			background-image: url(../images/menu/menu-calendar.svg)
+		&.active
+			&::before
+				background-image: url(../images/menu/menu-calendar-active.svg)
+	&__payment a
+		&::before
+			background-image: url(../images/menu/menu-wallet.svg)
+		&.active
+			&::before
+				background-image: url(../images/menu/menu-wallet-active.svg)
+	&__location a
+		&::before
+			background-image: url(../images/menu/menu-building.svg)
+		&.active
+			&::before
+				background-image: url(../images/menu/menu-building-active.svg)
+	&__logs a
+		&::before
+			background-image: url(../images/menu/menu-statistics.svg)
+		&.active
+			&::before
+				background-image: url(../images/menu/menu-statistics-active.svg)
+	&__support a
+		&::before
+			background-image: url(../images/menu/menu-support.svg)
+		&.active
+			&::before
+				background-image: url(../images/menu/menu-support-active.svg)
+	&__users a
+		&::before
+			background-image: url(../images/menu/menu-users.svg)
+		&.active
+			&::before
+				background-image: url(../images/menu/menu-users-active.svg)
+
+.sidemenu_res
+	width: 100%
+	padding: 40px 40px
+	text-align: center
+	&__li
+		margin: 0 0 48px 0
+		a
+			display: block
+			position: relative
+			font-size: 1em
+			font-weight: 300
+			color: rgba(255, 255, 255, 0.8)
+			&::before
+				content: ""
+				display: block
+				position: relative
+				z-index: 1
+				width: 48px
+				height: 48px
+				margin: 0 auto 8px auto
+				background-color: #373737
+				border-radius: 50%
+				opacity: 0
+			&::after
+				content: ""
+				display: block
+				position: absolute
+				top: 12px
+				left: 50%
+				z-index: 2
+				width: 24px
+				height: 24px
+				margin: 0 0 0 -12px
+				@include background("../images/icon-calendar-white.svg", 24px, auto, 50%, 50%)
+				opacity: 0.5
+			&.active, &:hover
+				color: rgba(255, 255, 2552, 1)
+				&::after, &::before
+					opacity: 1
+
+// Sub Menu
+.sub-menu
+	display: flex
+	margin: 0 0 0 auto
+	padding: 0 40px 0 0
+	@media screen and (max-width: 720px)
+		order: 3
+		flex-shrink: 1
+		width: 24px
+		padding: 0
+	li
+		width: 24px
+		height: 24px
+		margin: 0 0 0 16px
+		@include background("-", 24px, auto, 50%, 50%)
+		@media screen and (max-width: 720px)
+			margin: 0
+		a
+			display: block
+			width: 100%
+			height: 100%
+		&.logout
+			background-image: url("../images/logout.svg")
+		&.stop-work
+			background-image: url("../images/icon-operation-stop.svg")
+			@media screen and (max-width: 720px)
+				display: none
+		&.stop-full
+			margin: 0 16px 0 16px
+			background-image: url("../images/icon-freeze.svg")
+			@media screen and (max-width: 720px)
+				display: none
+
+// Tabs in Main Page with BTN
+.tabs-content
+	+flexible
+	align-items: center
+	gap: 24px
+	margin: 0 0 24px 0
+	@media screen and (max-width: 1000px)
+		gap: 12px
+	&__item
+		display: inline-block
+		padding: 12px 24px
+		background-color: #f4f3ec
+		border-radius: 24px
+		font-size: 1em
+		font-weight: 600
+		color: #2c2c2c
+		&:hover, &.active
+			background-color: #f1eee3
+	&__btn-create
+		position: relative
+		padding: 12px 48px 12px 24px
+		&::after
+			content: ""
+			display: block
+			position: absolute
+			top: 50%
+			right: 16px
+			width: 24px
+			height: 24px
+			margin: -12px 0 0 0
+			@include background("../images/icon-add.svg", 16px, auto, 50%, 50%)
+
+// Menu with Location
+.subcontent-menu
+	+flexible
+	gap: 24px
+	width: 100%
+	@media screen and (max-width: 300px)
+		gap: 8px
+	&__adress
+		+flexible
+		align-items: center
+		position: relative
+		width: calc(33.3333% - 16px)
+		padding: 24px
+		background-color: #f4f3ec
+		border-radius: 24px
+		cursor: pointer
+		border: 1px rgba(0,0,0,.08) solid
+		// box-shadow: 0 3px 14px -1px rgba(0, 0, 0, 0.1), 0 4px 4px -3px rgba(0, 0, 0, 0.1)
+		@media screen and (max-width: 1580px)
+			padding: 16px
+		@media screen and (max-width: 1250px)
+			width: calc(50% - 12px)
+		@media screen and (max-width: 1000px)
+			width: 100%
+		@media screen and (max-width: 300px)
+			border-radius: 0
+		&:hover, &.active
+			background-color: #f1eee3
+			.subcontent-menu__action
+				background-image: url(../images/icon-view.svg)
+				background-color: transparent
+		h3
+			font-size: 1.125em
+			font-weight: 700
+			margin: 0 0 8px 0
+			@media screen and (max-width: 1000px)
+				font-size: 1em
+		.work-time
+			margin: 0
+			font-weight: 300
+			@media screen and (max-width: 1000px)
+				font-size: 0.875em
+		.balance-user
+			margin: 8px 0 0 0
+			font-weight: 600
+		.balance_up
+			color: #8ca473
+		.balance_down
+			color: #ea7a57
+	&__blocked
+		background-color: #eebfac
+		&:hover, &.active
+			background-color: #eebfac
+			.subcontent-menu__action
+				background-image: url(../images/icon-view.svg)
+				background-color: transparent
+	&__img
+		flex-shrink: 0
+		width: 60px
+		border-radius: 50%
+		overflow: hidden
+		@media (max-width: 1580px)
+			width: 48px
+		img
+			width: 100%
+	&__title
+		width: calc(100% - 124px)
+		margin: 0 0 0 24px
+		padding: 0 24px 0 0
+		@media screen and (max-width: 1580px)
+			width: calc(100% - 72px)
+	&__action
+		position: absolute
+		top: 50%
+		left: 42px
+		width: 24px
+		height: 24px
+		margin: -12px 0 0 0
+		@include background("-", 24px, auto, 50%, 50%)
+		@media screen and (max-width: 1580px)
+			left: 28px
+
+// Pagination
+.pagination
+	+flexible
+	gap: 16px
+	margin: 32px 0 0 0
+	padding: 0 24px
+	&__item
+		width: 32px
+		height: 32px
+		border-radius: 50%
+		background-color: #2c2c2c
+		font-size: 0.875em
+		text-align: center
+		line-height: 32px
+		color: #fff
+		&.active, &:hover
+			background-color: #8ca473
+		&-prev
+			@include background("../images/arrow-left-white.svg", auto, 8px, 50%, 50%)
+			&.disable
+				background-color: #8ca473
+		&-next
+			@include background("../images/arrow-right-white.svg", auto, 8px, 50%, 50%)
+			&.disable
+				background-color: #8ca473

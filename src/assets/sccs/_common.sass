@@ -1,0 +1,854 @@
+.inside-wrapper
+	+flexible
+	width: 100%
+	min-height: 100%
+
+.side-zone
+	width: $side_zone
+	min-height: 100%
+	@media screen and (max-width: 1250px)
+		width: 240px
+	@media screen and (max-width: 1000px)
+		width: 68px
+	@media screen and (max-width: 720px)
+		position: absolute
+		left: -68px
+		top: 40px
+		height: 100%
+	
+
+.content
+	width: calc( 100% - $side_zone )
+	min-height: 100%
+	padding: 40px
+	background-color: #f8f7f1
+	border-radius: 24px 0 0 0
+	@media screen and (max-width: 1250px)
+		width: calc( 100% - 240px )
+	@media screen and (max-width: 1000px)
+		width: calc( 100% - 68px)
+		padding: 24px 0 24px 24px
+	@media screen and (max-width: 720px)
+		width: 100%
+		position: relative
+		z-index: 1
+		padding: 0
+		border-radius: 0
+	&__common-header
+		+flexible
+		align-items: center
+		gap: 24px
+
+
+.client-header
+	+flexible
+	margin: 0 0 32px 0
+	padding: 24px
+	border-radius: 24px
+	background-color: #f1eee3
+	@media screen and (max-width: 1000px)
+		border-radius: 24px 0 0 24px
+	@media screen and (max-width: 720px)
+		flex-direction: column
+		border-radius: 0
+	@media screen and (max-width: 300px)
+		padding: 24px 0
+
+.table
+	display: inline-block
+	width: 320px
+	margin: 0 24px 0 0
+	padding: 24px
+	border-radius: 24px
+	background-color: #f4f3ec
+	overflow: hidden
+	@media screen and (max-width: 720px)
+		display: flex
+		flex-direction: column
+		width: 100%
+		order: 2
+		margin: 0
+	&-title
+		+flexible
+		align-items: center
+		justify-content: space-between
+		margin: 0 0 12px 0
+		padding: 0 0 16px 0
+		border-bottom: 2px #f1eee3 solid
+		span
+			display: block
+			position: relative
+			padding: 0 0 0 32px
+			font-weight: 600
+			line-height: 24px
+			&::before
+				content: ""
+				display: block
+				position: absolute
+				left: 0
+				top: 50%
+				width: 24px
+				height: 24px
+				margin: -12px 0 0 0
+				background-image: url(../images/icon-calendar.svg)
+				background-position: 50%
+				background-repeat: no-repeat
+				background-size: 24px auto
+	&-calendar
+		td
+			font-size: 1em
+			font-weight: 500
+			@media screen and (max-width: 720px)
+				text-align: center
+			span
+				display: inline-block
+				width: 40px
+				height: 40px
+				text-align: center
+				line-height: 40px
+				cursor: pointer
+				@media screen and (max-width: 720px)
+					width: 32px
+					height: 32px
+					line-height: 32px
+				&:hover
+					color: #8ca473
+				&.active
+					border-radius: 50%
+					background-color: #8ca473
+					color: #fff
+					&.current
+						position: relative
+						&::after
+							content: ""
+							display: block
+							position: absolute
+							right: 9px
+							top: 8px
+							width: 4px
+							height: 4px
+							border-radius: 50%
+							background-color: #eebfac
+							@media screen and (max-width: 720px)
+								right: 6px
+								top: 6px
+		th
+			padding: 12px 0
+			font-weight: 600
+
+.month-navigation
+	+flexible
+	li
+		width: 32px
+		height: 32px
+		border: 1px #2c2c2c solid
+		border-radius: 50%
+		background-position: 50%
+		background-repeat: no-repeat
+		background-size: 6px auto
+		cursor: pointer
+	&__left
+		margin: 0 8px 0 0
+		background-image: url(../images/arrow-left.svg)
+	&__right
+		background-image: url(../images/arrow-right.svg)	
+
+.location
+	width: calc(100% - 344px)
+	@media screen and (max-width: 720px)
+		order: 1
+		width: 100%
+		margin: 0 0 24px 0
+	.subcontent-menu__adress
+		width: calc(50% - 12px)
+		@media screen and (max-width: 1250px)
+			width: 100%
+		&.active
+			background-color: #8ca473
+	
+.calendar-list
+	display: flex
+	padding: 12px 0 32px 0
+	overflow: auto
+	&__wrapper
+		width: 100%
+		background-color: #f4f3ec
+		border-radius: 24px
+		overflow: hidden
+		@media screen and (max-width: 1000px)
+			border-radius: 24px 0 0 24px
+		@media screen and (max-width: 720px)
+			border-radius: 0
+	&__row
+		flex-shrink: 0
+		width: 150px
+	&__time
+		width: auto
+		padding: 0
+		.calendar-list__cell
+			padding: 12px 24px
+			border-bottom: 0
+		.calendar-list__noborder
+			border: 0
+	&__title
+		height: 64px
+		padding: 12px 0
+		font-weight: 500
+		text-align: center
+		border-bottom: 1px #d3d4cf solid
+	&__cell
+		display: flex
+		flex-direction: column
+		justify-content: center
+		position: relative
+		height: 64px
+		padding: 4px 4px
+		font-size: 0.85em
+		border-bottom: 1px #d3d4cf solid
+		border-right: 1px #d3d4cf solid
+		text-align: center
+		cursor: pointer
+		span
+			display: block
+		&.booked
+			background-image: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxNi4wLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+DQo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4Ig0KCSB3aWR0aD0iNHB4IiBoZWlnaHQ9IjRweCIgdmlld0JveD0iMCAwIDQgNCIgZW5hYmxlLWJhY2tncm91bmQ9Im5ldyAwIDAgNCA0IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxsaW5lIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0FCQUJBQiIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgeDE9IjAiIHkxPSIwIiB4Mj0iNCIgeTI9IjQiLz4NCjwvc3ZnPg0K")
+			background-repeat: repeat
+			background-position: 0 0
+			background-size: 8px 8px
+			cursor: not-allowed
+		&.empty
+			&:hover::after
+				content: ""
+				display: block
+				position: relative
+				z-index: 1
+				width: 100%
+				height: 100%
+				background-color: #8ca473
+				border-radius: 4px
+			&:hover::before
+				content: "Выбрать"
+				display: inline-block
+				position: absolute
+				top: 50%
+				left: 0
+				right: 0
+				z-index: 2
+				margin: -12px 0 0 0
+				font-size: 1.125em
+				font-weight: 500
+				line-height: 24px
+				color: #fff
+		&.pick
+			&::after
+				content: ""
+				display: block
+				position: relative
+				z-index: 1
+				width: 100%
+				height: 100%
+				background-color: #8ca473
+				border-radius: 4px
+			&::before
+				content: "Бронировать"
+				display: inline-block
+				position: absolute
+				top: 50%
+				left: 0
+				right: 0
+				z-index: 2
+				margin: -12px 0 0 0
+				font-size: 1.125em
+				font-weight: 500
+				line-height: 24px
+				color: #fff
+	&__admin
+		.booked
+			cursor: pointer
+
+.order
+	&-active
+		+flexible
+		flex-direction: column
+		align-content: center
+		justify-content: center
+		width: 100%
+		height: 100%
+		border-radius: 4px
+		span
+			display: block
+			line-height: 1.2
+	&-title
+		font-weight: 600
+	&_normal
+		background-color: #c6d0bc
+	&_regular
+		background-color: #8ca473
+	&_group
+		background-color: #eebfac
+	&_contract
+		background-color: #a3a7fc
+	&_reserv
+		background-color: rgba(194, 194, 191,1)
+.profile-header
+	align-items: center
+.profile-ava
+	width: 120px
+	height: 120px
+	margin: 0 32px 0 0
+	border-radius: 50%
+	overflow: hidden
+
+.profile-foto
+	&__fullname
+		margin: 0 0 16px 0
+		font-size: 1.375em
+		font-weight: 600
+		&.edit
+			+editable
+			margin: 0 0 4px 0
+			font-size: 1.125em
+	&__email
+		margin: 0 0 8px 0
+		font-weight: 300
+		&.edit
+			+editable
+			margin: 0 0 4px 0
+			font-size: 0.875em
+	&__phone
+		font-weight: 300
+		&.edit
+			+editable
+			font-size: 0.875em
+	&__role
+		font-weight: 500
+
+		
+
+.profile-wrapper
+	+flexible
+	margin: 0 0 64px 0
+	@media screen and (max-width: 1250px)
+		display: block
+
+.progile-near
+	width: 45%
+	@media screen and (max-width: 1250px)
+		width: 100%
+		margin: 0 0 64px 0
+	.near-item
+		+flexible
+		align-items: center
+		margin: 0 0 24px 0
+		padding: 24px
+		border: 1px #919089 solid
+		border-radius: 24px
+		span
+			display: block
+		&__date
+			width: 64px
+			padding: 0 24px 0 0
+			color: #ea7a57
+			font-size: 1.625em
+			font-weight: 600
+			border-right: 1px #919089 solid
+			span
+				margin: 0 0 4px 0
+				font-size: 0.7691em
+		&__param
+			width: 164px
+			font-size: 0.875em
+			font-weight: 600
+
+		&__time
+			margin: 0 0 8px 0
+			padding: 0 0 0 48px
+			line-height: 16px
+			background-image: url(../images/icon-time.svg)
+			background-position: 24px 50%
+			background-repeat: no-repeat
+			background-size: 16px auto
+		&__price
+			padding: 0 0 0 48px
+			line-height: 16px
+			background-image: url(../images/icon-money.svg)
+			background-position: 24px 50%
+			background-repeat: no-repeat
+			background-size: 16px auto
+
+		&__place
+			width: calc(100% - 228px)
+			&-1
+				margin: 0 0 8px 0
+				font-size: 0.875em
+				font-weight: 600
+				line-height: 16px
+			&-2
+				font-size: 0.875em
+				line-height: 16px
+	&__link
+		margin: 0 0 0 24px
+.profile-balance
+	width: 100%
+	margin: 0 0 24px 0
+	&__wrapper
+		width: calc(100% - 45%)
+		padding: 0 0 0 24px
+		@media screen and (max-width: 1250px)
+			width: 100%
+			padding: 0
+	h2
+		width: 100%
+		margin: 0
+		font-size: 1.25em
+	&__adress
+		+flexible
+		align-items: center
+		width: 100%
+		margin: 0 0 24px 0
+		padding: 24px
+		background-color: #f1eee3
+		border: 1px #f1eee3 solid
+		border-radius: 24px
+		p
+			width: calc(100% - 204px)
+			font-size: 1em
+			line-height: 1.2
+			text-align: center
+	&__title
+		width: 204px
+		h3
+			margin: 0 0 10px 0
+			font-size: 1em
+			font-weight: 400
+		.balance
+			font-size: 1.5em
+			font-weight: 900
+			&_red
+				color: #ea7a57
+			
+			span
+				display: inline-block
+				margin: 0 0 0 4px
+				font-weight: 700
+				color: #92918a
+			
+	&__link
+		margin: 0 0 0 24px
+
+// Contract Style in Client Profile
+.contract-list
+	&__title
+		+flexible
+		justify-content: space-between
+		align-items: center
+		margin: 0 0 24px 0
+		.h2_common
+			margin: 0
+	&__wrapper
+		padding: 24px 0 0 0
+		border-radius: 24px
+	&__item
+		+flexible
+		align-items: center
+		min-height: 48px
+		margin: 0 0 24px 0
+		padding: 24px
+		border-radius: 24px
+		background-color: $bg_gray
+		gap: 24px
+	&__subtitle
+		+title_for_lists
+	&__icon
+		content: ""
+		display: block
+		width: 48px
+		height: 48px
+		background-image: url(../images/menu/menu-wallet-active.svg)
+		background-position: 50%
+		background-size: 16px auto
+		background-repeat: no-repeat
+		background-color: #fff
+		border-radius: 50%
+	&__object
+		position: relative
+		padding: 0 24px 0 0
+		&-1
+			margin: 0 0 4px 0
+			font-weight: 600
+	&__term
+		font-weight: 400
+	&__price
+		margin: 0 0 0 auto
+		font-weight: 600
+
+// Users Lists
+.profile-list
+	&__title
+		+flexible
+		justify-content: space-between
+		align-items: center
+		margin: 0 0 24px 0
+		.h2_common
+			margin: 0
+	&__wrapper
+		padding: 24px 0 0 0
+		border-radius: 24px
+	&__item
+		+flexible
+		min-height: 48px
+		margin: 0 0 24px 0
+		padding: 24px
+		border-radius: 24px
+		background-color: $bg_gray
+		gap: 24px
+		@media screen and (max-width: 1000px)
+			border-radius: 24px 0 0 24px
+	// Sub Title in Item Rows
+	&__subtitle
+		+title_for_lists
+	// Status
+	&__active
+		border-left: 3px #8ca473 solid
+		border-right: 3px #8ca473 solid
+	&__notactive
+		border-left: 3px #ea7a57 solid
+		border-right: 3px #ea7a57 solid
+	&__bloked
+		position: relative
+		border: 3px #ea7a57 solid
+		&::after
+			content: "Blocked"
+			display: inline-block
+			position: absolute
+			right: 8px
+			bottom: 32px
+			font-weight: 700
+			color: #ea7a57
+			transform: rotate(-45deg)
+	// Icons, Active Link and Button
+	&__btns
+		+flexible
+		gap: 16px
+		margin: 16px 0 0 0
+	&__icon
+		width: 24px
+		height: 24px
+		margin: 0 0 8px 0
+		@include background("../images/edit.svg", 24px, auto, 50%, 50%)
+		cursor: pointer
+	&__statistics
+		width: 24px
+		height: 24px
+		margin: 0 0 8px 0
+		@include background("../images/menu/menu-statistics-active.svg", 24px, auto, 50%, 50%)
+		cursor: pointer
+	&__top-up
+		width: 24px
+		height: 24px
+		@include background("../images/icon-send-money.svg", 24px, auto, 50%, 50%)
+		cursor: pointer
+	// Obj Claster
+	&__object
+		position: relative
+		width: 200px
+		flex-shrink: 1
+		padding: 0 24px 0 0
+		&-1
+			margin: 0 0 8px 0
+			font-weight: 600
+		&-2
+			font-size: 0.875em
+			line-height: 1.3
+		&-email
+			overflow: hidden
+			text-overflow: ellipsis
+			cursor: copy
+	// Some Buttons
+	&__activation
+		color: #8ca473
+		border-bottom: 1px #8ca473 solid
+	// Balance in Location
+	&__account
+		font-weight: 400
+	// NOT Block, Only String with Color
+	&__money
+		margin: 0 0 8px 0
+		font-weight: 600
+		&-up
+			color: #8ca473
+		&-down
+			color: #ea7a57
+	// Discount
+	&__discount
+		+flexible
+		align-items: center
+		position: relative
+		font-size: 0.875em
+		&::before
+			content: ""
+			display: block
+			width: 16px
+			height: 16px
+			margin: 0 8px 0 0
+			@include background("../images/icon-discount.svg", 16px, auto, 50%, 50%)
+	// Total Balance
+	&__price
+		&-1
+			font-weight: 600
+	
+
+.search-area
+	+flexible
+	margin: 0 0 24px 0
+	&__input
+		display: inline-block
+		padding: 12px 24px
+		border: 1px #8ca473 solid
+		border-radius: 12px 0 0 12px
+		border-right: 0
+		font-size: 1em
+		line-height: 1
+	&__btn
+		display: inline-block
+		font-size: 1em
+		line-height: 1
+		padding: 12px 24px
+		cursor: pointer
+		border: 1px #8ca473 solid
+		border-radius: 0 12px 12px 0
+		background-color: #8ca473
+		color: #fff
+
+.filter-list
+	+flexible
+	padding: 16px 8px 16px 16px
+	border: 1px #d3d4cf solid
+	border-radius: 8px
+	&__item
+		position: relative
+		margin: 0 0 0 auto
+		padding: 0 24px 0 0
+		font-weight: 500
+		color: #787773
+		&::before
+			content: ""
+			display: block
+			position: absolute
+			top: 50%
+			right: 0
+			width: 24px
+			height: 24px
+			margin: -12px 0 0 0
+			background-image: url(../images/icon-thin-arrow-bottom.svg)
+			background-position: 50%
+			background-size: 8px auto
+			background-repeat: no-repeat
+			
+		span
+			display: inline-block
+			margin: 0 4px 0 0
+			color: #2c2c2c
+			border-bottom: 1px #2c2c2c dashed
+
+.typical-form
+	h3
+		margin: 0 0 16px 0
+		font-size: 1em
+		font-weight: 500
+	.typical-form__2row ~ h3
+		margin: 24px 0 16px 0
+	&__2row
+		+flexible
+		gap: 24px
+		margin: 0 0 24px 0
+	&__input
+		display: block
+		width: 100%
+		padding: 16px 32px 16px 16px
+		background-color: rgba(255, 255, 255, 0.5)
+		border: 1px rgba(0, 0, 0, 0.2) solid
+		border-radius: 8px
+		font-size: 1em
+		appearance: none
+		&::placeholder
+			font-size: 0.875em
+			color: #a7a7a7
+		&.input-editable
+			position: relative
+			@include background("../images/edit.svg", 12px, auto, calc(100% - 16px), 50% )
+
+	&__textarea
+		display: block
+		width: 100%
+		min-height: 120px
+		padding: 16px
+		border: 1px rgba(0, 0, 0, 0.2) solid
+		border-radius: 8px
+		font-size: 1em
+		&::placeholder
+			font-size: 0.875em
+			color: #a7a7a7
+
+	&__label
+		display: block
+		margin: 0 0 24px 0
+		&_margin
+			margin: 0 0 24px 0
+		&_long
+			width: 100%
+		&_50
+			width: calc(50% - 12px)
+			margin: 0
+			@media screen and (max-width: 720px)
+				width: 100%
+		span
+			display: block
+			margin: 0 0 8px 0
+			font-size: 0.874em
+			text-transform: uppercase
+			font-weight: 300
+			@media screen and (max-width: 720px)
+				font-size: 0.75em
+			
+		&_3elm
+			width: auto
+			flex-grow: 1
+			margin: 0
+	&__50
+		width: calc(50% - 6px)
+		@media screen and (max-width: 720px)
+			width: 100%
+	&__discount
+		+flexible
+		gap: 12px
+	&__discount-50
+		width: calc(50% - 6px)
+		@media screen and (max-width: 720px)
+			width: 100%
+	&__kindbooked
+		width: calc(50% - 12px)
+		@media screen and (max-width: 720px)
+			width: 100%
+	
+	&__3elm
+		width: calc(50% - 12px)
+		@media screen and (max-width: 720px)
+			width: 100%
+		&-wrapper
+			+flexible
+			gap: 12px
+			align-items: center
+			flex-wrap: nowrap
+			button
+				flex-shrink: 1
+				white-space: nowrap
+		&.hidden-area
+			display: none
+			&.active
+				display: block
+
+.switch-button
+	position: relative
+	width: 100%
+	padding-right: 50%
+	border-radius: 8px
+	overflow: hidden
+	font-size: 1em
+	text-align: center
+	color: #fff
+	background-color: rgba(140, 164, 115,.6)
+	&:before
+		content: "₽"
+		display: flex
+		align-items: center
+		justify-content: center
+		position: absolute
+		top: 0
+		bottom: 0
+		right: 0
+		width: 50%
+		z-index: 3
+		pointer-events: none
+
+	&-checkbox
+		position: absolute
+		top: 0
+		left: 0
+		bottom: 0
+		width: 100%
+		height: 100%
+		margin: 0
+		padding: 0
+		z-index: 2
+		cursor: pointer
+		opacity: 0
+		&:checked + .switch-button-label:before
+			transform: translateX(100%)
+			transition: transform 300ms linear
+
+		& + .switch-button-label
+			display: block
+			position: relative
+			padding: 18px 0
+			user-select: none
+			pointer-events: none
+			&:before
+				content: ""
+				position: absolute
+				left: 0
+				top: 0
+				height: 100%
+				width: 100%
+				transform: translateX(0)
+				transition: transform 300ms
+				background-color: rgba(140, 164, 115,1)
+				border-radius: 8px
+
+			.switch-button-label-span
+				position: relative
+				margin: 0
+.switch-button__booked
+	&::before
+		content: "Еженедельная"
+.switch-button__room
+	&::before
+		content: "Кабинет"
+.switch-button__multi
+	&::before
+		content: "Навсегда"
+.switch-button__switch-space
+	&::before
+		content: "Зал"
+.switch-button__switch-deactive
+	&::before
+		content: "Деактивировать"
+		
+
+
+
+
+.history-menu
+	+flexible
+	justify-content: space-between
+	&__wrapper
+		flex-grow: 1
+	&__adress
+		width: calc( 33.3333% - 24px )
+		padding: 24px
+		background-color: #f4f3ec
+		border-radius: 24px
+		cursor: pointer
+		&.active, &:hover
+			background-color: #f1eee3
+	&__title
+		h3
+			margin: 0 0 10px 0
+			font-size: 1em
+			font-weight: 400
+		.balance
+			margin: 0 0 24px 0
+			font-size: 1.5em
+			font-weight: 900
+			&_red
+				color: #ea7a57

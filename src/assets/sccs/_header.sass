@@ -1,0 +1,125 @@
+.header
+  .registration-block
+    +flexible
+
+    background-color: $black_color
+
+.menu-authorization
+  +work_area
+  +flexible
+
+  justify-content: flex-end
+  padding: 24px 0
+
+  li
+    span
+      display: inline-block
+      padding: 6px 0 6px 64px
+      font-size: 16px
+      font-weight: 600
+      color: #fff
+
+      &.link-in
+        padding: 6px 64px 6px 0
+        border-right: 2px #008b52 solid
+
+      &:hover
+        cursor: pointer
+
+.adress-block
+  +work_area
+  +flexible
+
+  justify-content: space-between
+  padding: 40px 0
+
+  &__column
+    position: relative
+    max-width: 320px
+    padding: 0 0 0 32px
+
+    &:before
+      +psevdo
+
+      left: 0
+      top: 0
+      width: 24px
+      height: 24px
+      background-image: url(../images/location.svg)
+      background-repeat: no-repeat
+      background-position: 0 0
+      background-size: 24px auto
+
+    p
+      font-size: 18px
+
+.hellow-world
+  padding: 80px 0
+  background-image: url(../images/header-img.jpg)
+  background-repeat: no-repeat
+  background-position: 50%
+  background-size: 100% auto
+  text-align: center
+
+  &__wrapper
+    +flexible
+    +work_area
+
+  h1
+    max-width: 900px
+    margin: 0 auto 40px auto
+    font-size: 40px
+    font-weight: 700
+    line-height: 1.25
+    color: #fff
+
+  &__column
+    width: 33.3333%
+    max-width: 420px
+
+    span
+      display: block
+      position: relative
+      z-index: 1
+      width: 100px
+      height: 100px
+      margin: 0 auto 24px auto
+      background-color: rgba(0, 139, 82, 0.5)
+      border-radius: 50%
+
+      &:before
+        +psevdo
+
+        left: 50%
+        top: 50%
+        z-index: 2
+        width: 80px
+        height: 80px
+        margin: -40px 0 0 -40px
+        border-radius: 50%
+        background-color: rgba(0, 139, 82, 1)
+
+      &:after
+        +psevdo
+
+        z-index: 3
+        width: 100%
+        height: 100%
+        background-repeat: no-repeat
+        background-position: 50%
+        background-size: 40px auto
+
+    &_1:after
+      background-image: url(../images/welcome.svg)
+
+    &_2:after
+      background-image: url(../images/cloud.svg)
+
+    &_3:after
+      background-image: url(../images/calendar.svg)
+
+    p
+      max-width: 300px
+      margin: 0 auto
+      font-weight: 700
+      color: #fff

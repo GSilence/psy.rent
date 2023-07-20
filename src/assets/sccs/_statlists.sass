@@ -1,0 +1,162 @@
+.switch-calendar
+	&__light
+		+flexible
+		align-items: center
+		margin: 0 0 24px 0
+		padding: 0 24px
+		&__month
+			margin: 0 16px 0 0
+			line-height: 24px
+			font-weight: 600
+		&__arrow
+			margin: 0 24px 0 0
+			line-height: 24px
+			font-weight: 600
+			+flexible
+			align-items: center
+			position: relative
+			background-image: url(../images/icon-calendar.svg)
+			background-position: 50% 50%
+			background-repeat: no-repeat
+			background-size: 16px auto
+			cursor: pointer
+			&::after
+				content: ""
+				display: block
+				width: 24px
+				height: 24px
+				margin: 0 0 0 32px
+				background-image: url(../images/arrow-right.svg)
+				background-position: 50%
+				background-repeat: no-repeat
+				background-size: 8px auto
+			&::before
+				content: ""
+				display: block
+				width: 24px
+				height: 24px
+				background-image: url(../images/arrow-left.svg)
+				background-position: 50%
+				background-repeat: no-repeat
+				background-size: 8px auto
+
+.history-list
+	font-size: 1em
+	&__wrapper
+		margin: 0 0 24px 0
+		.h2_common
+			padding: 0
+			
+	&__item
+		+flexible
+		gap: 16px
+		margin: 0 0 16px 0
+		padding: 16px 24px 16px 16px
+		border-radius: 24px
+		background-color: #f1eee3
+		@media screen and (max-width: 1000px)
+			border-radius: 24px 0 0 24px
+		@media screen and (max-width: 720px)
+			flex-direction: column
+			gap: 24px
+			border-radius: 0
+		&:nth-child(2n)
+			background-color: #fff
+	// Lable of Row
+	&__title
+		+title_for_lists
+	&__object
+		+flexible
+		align-items: center
+	&__object-1
+		min-width: 180px
+		padding: 0 24px 0 0
+		font-weight: 600
+	&__object-2
+		min-width: 120px
+		padding: 0 24px 0 0
+		font-weight: 600
+	// Amount
+	&__account
+		margin: 0 0 0 auto
+		@media screen and (max-width: 720px)
+			margin: 0
+		&-1
+			font-weight: 700
+		&_up
+			color: #8ca473
+		&_down
+			color: #ea7a57
+	&__payment
+		width: 120px
+		flex-shrink: 0
+		text-align: right
+		@media screen and (max-width: 720px)
+			text-align: left
+	&__overall
+		font-weight: 900
+	// Date of Booking the Cabinet and When
+	&__date
+		padding: 0 32px 0 0
+		
+	
+	&__info
+		+flexible
+		flex-direction: column
+		width: 260px
+		&-1
+			margin: 0 0 8px 0
+			font-weight: 600
+		&-2
+			font-size: 0.875em
+			line-height: 1.2
+	// Users Name
+	&__target
+		width: 240px
+		flex-shrink: 0
+		&-name
+			font-weight: 600
+		&_descr
+			margin: 8px 0 0 0
+			font-size: 0.875em
+			font-weight: 300
+	// Row of Location Name
+	&__location
+		width: 240px
+		flex-shrink: 0
+		&-1
+			margin: 0 0 8px 0
+			font-weight: 600
+		&-2
+			font-size: 0.875em
+	// Time Events
+	&__time
+		&-1
+			margin: 0 0 8px 0
+		&-2
+			font-size: 0.875em
+	// Date of Users
+	&__param
+		&-1
+			margin: 0 0 8px 0
+		&-2
+			font-size: 0.875em
+	// Type of Event
+	&__system
+		display: block
+	// Цвета кнопок в любой статистике
+	&__sys
+		border-left: 3px #2c2c2c solid
+		border-right: 3px #2c2c2c solid
+	&__process
+		border-left: 3px #ea7a57 solid
+		border-right: 3px #ea7a57 solid
+	&__money
+		border-left: 3px #8ca473 solid
+		border-right: 3px #8ca473 solid
+	&__pay
+		border-left: 3px #ea7a57 solid
+		border-right: 3px #ea7a57 solid
+	&__paid
+		border-left: 3px #8ca473 solid
+		border-right: 3px #8ca473 solid

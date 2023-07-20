@@ -1,0 +1,54 @@
+// Шрифты
+$font_text: 'Inter', sans-serif
+$font_title: "Open Sans", sans-serif
+// Стили элементов
+=flexible
+  display: flex
+  flex-wrap: wrap
+
+
+=psevdo
+  content: ""
+  display: block
+  position: absolute
+
+
+$side_zone: 280px
+
+// Цвета элементов
+$black_color: #000c02
+$bg_gray: #f4f3ec
+$green_color: #8ca473
+// Стили для кнопок и ссылок
+
+// Типичные размеры блоков
+=work_area
+  width: 1240px
+  margin: 0 auto
+
+
+
+
+// Наборы стилей
+@mixin editable
+  padding: 0.6em 40px 0.6em 8px
+  background-color: rgba(255,255,255,.5)
+  border-radius: 12px
+  border: 1px rgba(0,0,0,.1) solid
+  background-image: url(../images/edit.svg)
+  background-size: 12px auto
+  background-position: calc(100% - 16px) 50%
+  background-repeat: no-repeat
+@mixin title_for_lists
+  display: block
+  margin: 0 0 8px 0
+  font-size: 0.75em
+  font-weight: 300
+  text-transform: uppercase
+
+@mixin background($url, $width, $height, $pos-x, $pos-y, $repeat: no-repeat)
+  @if $url != "-"
+    background-image: url(#{$url})
+  background-size: $width $height
+  background-position: $pos-x $pos-y
+  background-repeat: $repeat

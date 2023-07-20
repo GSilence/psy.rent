@@ -263,7 +263,6 @@ function BookingModule() {
         if (moveAll) {
           console.log('all');
         } else {
-          console.log(isReserve, 'isReserve');
           newBooking({
             ...bookingToSave,
             type: isReserve ? 'reserv' : 'normal',

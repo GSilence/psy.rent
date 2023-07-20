@@ -1,0 +1,189 @@
+@import _const
+
+.rent-header
+  +work_area
+  padding: 80px 0
+
+.rent-menu
+  +flexible
+  justify-content: space-between
+
+  &__column
+    display: inline-block
+    position: relative
+    margin: 0 25px
+    padding: 24px 24px 24px 64px
+    border-radius: 48px
+    border: 1px #000 solid
+    cursor: pointer
+
+    span
+      font-size: 18px
+      line-height: 1.25
+      font-weight: 500
+
+    &.active
+      background-color: #000
+      color: #fff
+
+      &:before
+        background-color: #fff
+
+      &:after
+        background-color: #3E604C
+
+    &:before
+      content: ""
+      display: block
+      position: absolute
+      left: 24px
+      top: 50%
+      z-index: 1
+      width: 24px
+      height: 24px
+      margin: -12px 0 0 0
+      border-radius: 50%
+      background-color: #ececec
+
+    &:after
+      content: ""
+      display: block
+      position: absolute
+      left: 31px
+      top: 50%
+      z-index: 2
+      width: 11px
+      height: 11px
+      margin: -5.5px 0 0 0
+      border-radius: 50%
+
+    &:hover
+      background-color: #000
+      color: #fff
+
+      &:before
+        background-color: #fff
+
+      &:after
+        background-color: #3E604C
+
+.rent-offer
+  display: none
+  width: 100%
+
+.js-tab-content
+  &.active
+    display: block
+
+.cabinet-block
+  margin: 0 0 128px 0
+
+.hall-block
+  margin: 0 0 128px 0
+
+.rent-title
+  margin: 0 0 64px 0
+  font-weight: 600
+  text-align: center
+
+.rent-list
+  +flexible
+  +work_area
+
+  &__item
+    width: calc(25% - 13px)
+    margin: 0 16px 40px 0
+    cursor: pointer
+
+    &:nth-child(4n)
+      margin: 0 0 40px 0
+
+    &:hover
+      box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.04), 0px 2px 6px rgba(0, 0, 0, 0.04), 0px 0px 1px rgba(0, 0, 0, 0.04)
+      background-color: #fff
+      border-radius: 0 0 8px 8px
+
+    @media screen and (max-width: 1000px)
+      width: calc( 33.3333% - 12px )
+
+    @media screen and (max-width: 600px)
+      width: calc( 50% - 12px )
+
+    @media screen and (max-width: 400px)
+      width: 100%
+
+.rent-block
+  &__img
+    position: relative
+
+    &-hover
+      display: none
+      align-items: center
+      align-content: center
+      justify-content: center
+
+      button
+        display: block
+        position: relative
+        font-size: 16px
+        color: #fff
+
+        &:before
+          content: ""
+          display: block
+          width: 32px
+          height: 32px
+          margin: 0 auto 8px auto
+          border-radius: 50%
+          border: 1px #fff solid
+
+    &:hover .rent-block__img-hover
+      display: flex
+      position: absolute
+      top: 0
+      right: 0
+      bottom: 0
+      left: 0
+      z-index: 2
+      width: 100%
+      height: 100%
+      background-color: rgba($color: #008b52, $alpha: 0.5)
+
+    img
+      position: relative
+      z-index: 1
+      width: 100%
+
+    span
+      display: block
+      position: absolute
+      right: 0
+      top: 0
+      z-index: 3
+      width: 64px
+      height: 64px
+      padding: 4px 8px
+      border-radius: 0 0 0 100%
+      background-color: rgba(0, 139, 82, 1)
+      font-size: 14px
+      line-height: 48px
+      font-weight: 500
+      color: #fff
+      white-space: nowrap
+      text-align: right
+
+      sup
+        font-size: 12px
+
+  &__content
+    +flexible
+    justify-content: space-between
+    padding: 16px
+
+  &__name
+    font-size: 16px
+    font-weight: 500
+
+  &__cast
+    font-size: 16px
+    font-weight: 500

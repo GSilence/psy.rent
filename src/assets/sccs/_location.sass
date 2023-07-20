@@ -1,0 +1,260 @@
+.edit
+	&-wrapper
+		+flexible
+		gap: 24px
+		@media screen and (max-width: 1000px)
+			flex-direction: column
+	&-left
+		width: 35%
+		@media screen and (max-width: 1000px)
+			width: 100%
+	
+	&-right
+		width: calc(65% - 32px)
+		background-color: #f1eee3
+		border-radius: 24px
+		@media screen and (max-width: 1000px)
+			width: 100%
+	&-room
+		+flexible
+		flex-wrap: nowrap
+		align-items: center
+		padding: 24px 64px 24px 24px
+		border-radius: 24px
+		@media screen and (max-width: 1000px)
+			border-radius: 24px 0 0 24px
+		li
+			font-size: 0.75em
+			text-transform: uppercase
+		li:nth-child(1)
+			width: 160px
+			flex-shrink: 0
+		li:nth-child(2)
+			width: 110px
+			flex-shrink: 0
+		li:nth-child(3)
+			width: 100px
+			flex-shrink: 0
+			text-align: center
+		li:nth-child(4)
+			flex-grow: 1
+		li:nth-child(5)
+			width: 90px
+			flex-shrink: 0
+		&__plus
+			position: relative
+			width: 100%
+			padding: 24px
+			min-height: 24px
+			border-radius: 24px
+			cursor: pointer
+			background-color: #f4f3ec
+			&:hover
+				background-color: #f1eee3
+			&::after
+				content: ""
+				display: block
+				position: absolute
+				top: 50%
+				left: 24px
+				width: 24px
+				height: 2px
+				margin: -1px 0 0 0
+				background-color: #696967
+			&::before
+				content: ""
+				display: block
+				position: absolute
+				top: 50%
+				left: 35px
+				width: 2px
+				height: 24px
+				margin: -12px 0 0 0
+				background-color: #696967
+			p
+				margin: 0 0 0 48px
+				font-size: 1.125em
+				line-height: 32px
+				font-weight: 600
+	&-data
+		+flexible
+		flex-wrap: nowrap
+		align-items: center
+		position: relative
+		padding: 24px 64px 24px 24px
+		&__name
+			flex-shrink: 0
+			position: relative
+			width: 160px
+			padding: 0 0 0 40px
+		&__btn
+			display: block
+			position: absolute
+			left: 0
+			top: 50%
+			width: 24px
+			height: 24px
+			margin: -12px 0 0 0
+			background-image: url(../images/icon-edit.svg)
+			background-position: 50%
+			background-repeat: no-repeat
+			background-size: 18px auto
+			cursor: pointer
+		&__type
+			display: block
+			margin: 0 0 4px 0
+		&__title
+			font-weight: 600
+		&__area
+			flex-shrink: 0
+			width: 110px
+
+		&__price
+			flex-shrink: 0
+			position: relative
+			width: 100px
+			&::before
+				content: ""
+				display: block
+				width: 24px
+				height: 24px
+				margin: 0 auto
+				border-radius: 50%
+				background-image: url(../images/icon-view.svg)
+				background-repeat: no-repeat
+				background-position: 50%
+				background-size: 24px auto
+				cursor: pointer
+		&__description
+			flex-grow: 1
+			padding: 0 24px 0 0
+			p
+				font-size: 0.875em
+				text-transform: none
+		&__img
+			flex-shrink: 0
+			position: relative
+			width: 90px
+			&::before
+				content: "+3"
+				display: block
+				position: absolute
+				z-index: 2
+				top: -8px
+				right: -8px
+				width: 24px
+				height: 24px
+				border-radius: 50%
+				background-color: #8ca473
+				color: #fff
+				line-height: 24px
+				text-align: center
+				font-size: 0.75em
+				font-weight: 600
+				cursor: pointer
+			img
+				position: relative
+				z-index: 1
+				width: 100%
+		
+		&__delete
+			position: absolute
+			right: 24px
+			top: 50%
+			width: 24px
+			height: 24px
+			margin: -12px 0 0 0
+			background-image: url(../images/icon-delete.svg)
+			background-position: 50%
+			background-size: 20px auto
+			background-repeat: no-repeat
+
+.location-block
+	position: relative
+	z-index: 1
+	margin: 0 0 24px 0
+	padding: 24px
+	border-radius: 24px
+	background-color: #f4f3ec
+	cursor: pointer
+	@media screen and (max-width: 1000px)
+		border-radius: 24px 0 0 24px
+	&.active
+		background-color: #f1eee3
+	&:hover
+		background-color: #f1eee3
+	.btn__edit-location
+		position: absolute
+		top: 24px
+		right: 24px
+		z-index: 2
+		width: 24px
+		height: 24px
+		background-image: url(../images/icon-edit.svg)
+		background-position: 50%
+		background-repeat: no-repeat
+		background-size: 18px auto
+	h3
+		font-size: 1.3em
+		font-weight: 700
+		margin: 0 32px 8px 0
+		@media screen and (max-width: 1000px)
+			font-size: 1em
+	h4
+		margin: 0 0 32px 0
+		font-size: 1.125em
+		@media screen and (max-width: 1000px)
+			margin: 0
+			font-size: 1em
+	p
+		margin: 0 0 16px 0
+		@media screen and (max-width: 1000px)
+			display: none
+	&__param
+		+flexible
+		justify-content: space-between
+		@media screen and (max-width: 1000px)
+			display: none
+		li
+			width: 50%
+			margin: 0 0 8px 0
+			padding: 0 16px 0 0
+			font-weight: 500
+			line-height: 1.3
+			color: #696967
+	
+	&__plus
+		position: relative
+		width: 100%
+		min-height: 32px
+		border-radius: 24px
+		cursor: pointer
+		&::after
+			content: ""
+			display: block
+			position: absolute
+			top: 50%
+			left: 0
+			width: 24px
+			height: 2px
+			margin: -1px 0 0 0
+			background-color: #696967
+		&::before
+			content: ""
+			display: block
+			position: absolute
+			top: 50%
+			left: 11px
+			width: 2px
+			height: 24px
+			margin: -12px 0 0 0
+			background-color: #696967
+		p
+			margin: 0 0 0 48px
+			font-size: 1.125em
+			line-height: 32px
+			font-weight: 600
+			@media screen and (max-width: 1000px)
+				display: block
+.location-block:last-child
+	margin: 0
