@@ -1,7 +1,6 @@
 /* eslint-disable no-nested-ternary */
 import React, { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
-import { config } from '../../utils/config';
 import BookingPage from './BookingPage';
 import BookingModal from './components/BookingModal/BookingModal';
 import {
@@ -10,7 +9,6 @@ import {
 
 
 function BookingModule() {
-  const [isMobile] = useState(window.innerWidth <= config.mobileWidth);
   const [isLoading, setIsLoading] = useState(true);
   const [bookings, setBookings] = useState([]);
   const [locations, setLocations] = useState([]);
@@ -416,9 +414,6 @@ function BookingModule() {
       });
   };
 
-  if (isMobile) {
-    return <div />;
-  }
   return (
     <>
       <BookingPage

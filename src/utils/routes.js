@@ -1,7 +1,13 @@
 export const routes = {
   any: '/',
-  booking: '/booking',
   login: '/login',
+  calendar: '/calendar',
+  profile: '/profile',
+  payment: '/payment',
+  location: '/location',
+  users: '/users',
+  logs: '/logs',
+  support: '/support',
 };
 
 
