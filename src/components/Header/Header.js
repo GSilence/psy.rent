@@ -20,9 +20,9 @@ function Header({ history }) {
   const onLogout = () => {
     logout({ token: cookies.get('token'), createDate: dayjs().format('YYYY-MM-DD') })
       .then(() => {
-        cookies.set('token', null);
-        cookies.set('userId', null);
-        cookies.set('role', null);
+        cookies.remove('token');
+        cookies.remove('userId');
+        cookies.remove('role');
         history.push(routes.login);
       });
   };

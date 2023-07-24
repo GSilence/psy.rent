@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 
-function LogsPage({ onSelectLocation, locations, selectedLocation }) {
+function LogsPageManager({ onSelectLocation, locations, selectedLocation }) {
   return (
     <div>
       1
@@ -11,15 +11,15 @@ function LogsPage({ onSelectLocation, locations, selectedLocation }) {
 }
 
 
-LogsPage.propTypes = {
+LogsPageManager.propTypes = {
   onSelectLocation: PropTypes.func.isRequired,
   locations: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   selectedLocation: PropTypes.shape(),
 };
 
-LogsPage.defaultProps = {
+LogsPageManager.defaultProps = {
   selectedLocation: null,
 };
 
 
-export default LogsPage;
+export default LogsPageManager;

@@ -19,7 +19,7 @@ function LoginModule({ history }) {
 
   useEffect(() => {
     if (cookies.get('token')) {
-      history.push(routes.games);
+      history.push(routes.profile);
     }
   }, []);
 
