@@ -25,6 +25,8 @@ function parseUser(user) {
     firstName: get(user, 'firstName', ''),
     lastName: get(user, 'lastName', ''),
     middleName: get(user, 'middleName'),
+    email: get(user, 'email'),
+    phone: get(user, 'phone'),
   };
 }
 
@@ -97,6 +99,7 @@ function parseRoom(object) {
     name: get(object, 'name'),
     cost: get(object, 'cost', 0),
     type: get(object, 'type', 'room'),
+    locationName: get(object, 'location_id.name', ''),
   };
 }
 
