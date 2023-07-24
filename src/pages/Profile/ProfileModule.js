@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { withRouter } from 'react-router';
 import PropTypes from 'prop-types';
 import ProfilePageClient from './ProfilePageClient';
+import ProfilePageManager from './ProfilePageManager';
+import getRole from '../../utils/getRole';
 import {
-  getUserBalance, getFutureUserBookings, getUser, editUser,
+  getUserBalance, getFutureUserBookings, getUser, editUser, getUserActivity,
 } from '../../utils/http';
 
 
@@ -13,15 +15,26 @@ function ProfileModule({ history }) {
   const [bookings, setBookings] = useState([]);
   const [balance, setBalance] = useState([]);
   const [isEdit, setIsEdit] = useState(false);
+  const [activity, setActivity] = useState([]);
 
   useEffect(() => {
-    Promise.all([getUser(), getFutureUserBookings(), getUserBalance()])
-      .then((res) => {
-        setUser(res[0]);
-        setBookings(res[1].data);
-        setBalance(res[2].data);
-        setIsLoading(false);
-      });
+    if (getRole() === 'client') {
+      Promise.all([getUser(), getFutureUserBookings(), getUserBalance()])
+        .then((res) => {
+          setUser(res[0]);
+          setBookings(res[1].data);
+          setBalance(res[2].data);
+          setIsLoading(false);
+        });
+    }
+    if (getRole() === 'manager') {
+      Promise.all([getUser(), getUserActivity()])
+        .then((res) => {
+          setUser(res[0]);
+          setActivity(res[1].data);
+          setIsLoading(false);
+        });
+    }
   }, []);
 
   const onEdit = () => {
@@ -50,6 +63,7 @@ function ProfileModule({ history }) {
 
   return (
     <>
+      {getRole() === 'client' && (
       <ProfilePageClient
         user={user}
         onEdit={onEdit}
@@ -58,6 +72,15 @@ function ProfileModule({ history }) {
         onRedirect={onRedirect}
         isEdit={isEdit}
       />
+      )}
+      {getRole() === 'manager' && (
+      <ProfilePageManager
+        user={user}
+        onEdit={onEdit}
+        isEdit={isEdit}
+        activity={activity}
+      />
+      )}
     </>
   );
 }

@@ -245,5 +245,28 @@ function parseActivity(object) {
   }
   return {
     id: get(object, 'id'),
+    type: get(object, 'type'),
+    time: get(object, 'time'),
+    dateString: get(object, 'dateString'),
+    date: get(object, 'date'),
+    userName: get(object, 'userName'),
+    comment: get(object, 'comment'),
+    roomName: get(object, 'roomName'),
+    locationAddress: get(object, 'locationAddress'),
+    locationName: get(object, 'locationName'),
+    sum: get(object, 'sum'),
+    userEmail: get(object, 'userEmail'),
+    userPhone: get(object, 'userPhone'),
   };
+}
+
+export function getUserActivity(searchData) {
+  return api
+    .structure('activity')
+    .getData('getUserActivity', searchData)
+    .then((resp) => ({
+      tableSize: get(resp, 'pageInfo.tableSize', 0),
+      data: get(resp, 'payload', []).map((o) => parseActivity(o)),
+    }))
+    .catch(handleError);
 }
