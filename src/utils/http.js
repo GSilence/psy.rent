@@ -53,13 +53,6 @@ export function getUser() {
     .catch(handleError);
 }
 
-// Авторизация--------------------------------------------------------------
-function parseUserLogin(user) {
-  return {
-    id: get(user, 'id', null),
-  };
-}
-
 export function uploadFile(file, headers) {
   return api
     .structure('inputFiles')
@@ -68,24 +61,41 @@ export function uploadFile(file, headers) {
     .catch(handleError);
 }
 
-export function getUserAfterLogin(userID, sessionID) {
+// Авторизация--------------------------------------------------------------
+
+
+export function auth(values) {
   return api
-    .structure('WebUser')
-    .getData('getUser', {
-      userID,
-      sessionID,
-    })
-    .then((resp) => parseUserLogin(get(resp, 'payload[0]', {})))
+    .structure('auth')
+    .sendData('auth', values)
+    .then((resp) => ({
+      code: get(resp, 'result[0].rsp_code', null),
+      token: get(resp, 'result[0].token', null),
+      userId: get(resp, 'result[0].user_id.id', null),
+    }))
     .catch(handleError);
 }
 
-export function login(username, password) {
+export function setPassword(values) {
   return api
-    .structure('')
-    .auth(username, password)
-    .then((resp) => resp)
+    .structure('passwordSetup')
+    .sendData('setPassword', values)
+    .then((resp) => ({
+      code: get(resp, 'result[0].rsp_code', null),
+    }))
     .catch(handleError);
 }
+
+export function register(values) {
+  return api
+    .structure('register')
+    .sendData('register', values)
+    .then((resp) => ({
+      code: get(resp, 'result[0].rsp_code', null),
+    }))
+    .catch(handleError);
+}
+
 // ----------------------------------------------------------------------------
 function parseRoom(object) {
   if (!get(object, 'id')) {

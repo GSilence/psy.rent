@@ -22,6 +22,8 @@ import PaymentModule from './pages/Payment/PaymentModule';
 import ProfileModule from './pages/Profile/ProfileModule';
 import SupportModule from './pages/Support/SupportModule';
 import UsersModule from './pages/Users/UsersModule';
+import LoginModule from './pages/Login/LoginModule';
+import PasswordModule from './pages/Password/PasswordModule';
 
 
 require('dayjs/locale/ru');
@@ -45,14 +47,16 @@ export default function App() {
           <div className="inside-wrapper">
             <Sidebar />
             <Switch>
-              <PrivateRoute path={routes.profile}><ProfileModule /></PrivateRoute>
+              <Route key="login" path={routes.login} component={LoginModule} />
               <Redirect exact from={routes.any} to={routes.booking} />
+              <PrivateRoute path={routes.profile}><ProfileModule /></PrivateRoute>
               <Route key="calendar" path={routes.calendar} component={BookingModule} />
               <Route key="location" path={routes.location} component={LocationModule} />
               <Route key="logs" path={routes.logs} component={LogsModule} />
               <Route key="payment" path={routes.payment} component={PaymentModule} />
               <Route key="support" path={routes.support} component={SupportModule} />
               <Route key="users" path={routes.users} component={UsersModule} />
+              <Route path={routes.password} component={PasswordModule} />
             </Switch>
           </div>
 

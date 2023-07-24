@@ -8,6 +8,7 @@ export const routes = {
   users: '/users',
   logs: '/logs',
   support: '/support',
+  password: '/password',
 };
 
 

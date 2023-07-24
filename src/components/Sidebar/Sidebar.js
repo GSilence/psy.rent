@@ -3,17 +3,16 @@
 /* eslint-disable jsx-a11y/control-has-associated-label */
 /* eslint-disable jsx-a11y/anchor-has-content */
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React, { useState } from 'react';
+import React from 'react';
 import { get } from 'lodash';
+import Cookies from 'universal-cookie';
 import { withRouter } from 'react-router';
 import PropTypes from 'prop-types';
-import { config } from '../../utils/config';
 import { routes } from '../../utils/routes';
 
 
+const cookies = new Cookies();
 function Sidebar({ history }) {
-  const [isMobile] = useState(window.innerWidth <= config.mobileWidth);
-
   const buttons = [
     { route: routes.profile, name: 'Профиль' },
     { route: routes.calendar, name: 'Календарь' },
@@ -26,9 +25,10 @@ function Sidebar({ history }) {
 
   const handleButtonClick = (route) => history.push(route);
   const pathname = get(history, 'location.pathname', '');
+  const isVisible = ![routes.login, routes.password].includes(`/${pathname.split('/')[1]}`);
 
-  if (isMobile) {
-    return <div />;
+  if (!isVisible || !cookies.get('token')) {
+    return null;
   }
   return (
     <div className="side-zone">
