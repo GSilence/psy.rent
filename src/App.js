@@ -48,7 +48,6 @@ export default function App() {
             <Sidebar />
             <Switch>
               <Route key="login" path={routes.login} component={LoginModule} />
-              <Redirect exact from={routes.any} to={routes.booking} />
               <PrivateRoute path={routes.profile}><ProfileModule /></PrivateRoute>
               <Route key="calendar" path={routes.calendar} component={BookingModule} />
               <Route key="location" path={routes.location} component={LocationModule} />
@@ -57,6 +56,7 @@ export default function App() {
               <Route key="support" path={routes.support} component={SupportModule} />
               <Route key="users" path={routes.users} component={UsersModule} />
               <Route path={routes.password} component={PasswordModule} />
+              <Redirect exact from={routes.any} to={routes.login} />
             </Switch>
           </div>
 

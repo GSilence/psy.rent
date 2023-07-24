@@ -72,6 +72,7 @@ export function auth(values) {
       code: get(resp, 'result[0].rsp_code', null),
       token: get(resp, 'result[0].token', null),
       userId: get(resp, 'result[0].user_id.id', null),
+      role: get(resp, 'result[0].user_id.role', null),
     }))
     .catch(handleError);
 }
@@ -92,6 +93,16 @@ export function register(values) {
     .sendData('register', values)
     .then((resp) => ({
       code: get(resp, 'result[0].rsp_code', null),
+    }))
+    .catch(handleError);
+}
+
+export function logout(values) {
+  return api
+    .structure('logout')
+    .sendData('logout', values)
+    .then((resp) => ({
+      id: get(resp, 'result[0].id', null),
     }))
     .catch(handleError);
 }

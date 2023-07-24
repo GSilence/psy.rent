@@ -37,6 +37,7 @@ function LoginModule({ history }) {
         if (rsp.code === 'success') {
           cookies.set('token', rsp.token, { maxAge: 60 * 60 * 24 });
           cookies.set('userId', rsp.userId, { maxAge: 60 * 60 * 24 });
+          cookies.set('role', rsp.role, { maxAge: 60 * 60 * 24 });
           history.push(routes.profile);
         }
         if (rsp.code === 'error') {

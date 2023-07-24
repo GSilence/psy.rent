@@ -21,17 +21,17 @@ function ProfileModule({ history }) {
     if (getRole() === 'client') {
       Promise.all([getUser(), getFutureUserBookings(), getUserBalance()])
         .then((res) => {
-          setUser(res[0]);
-          setBookings(res[1].data);
-          setBalance(res[2].data);
+          setUser(res[0] || {});
+          setBookings(res[1]?.data || []);
+          setBalance(res[2]?.data || []);
           setIsLoading(false);
         });
     }
     if (getRole() === 'manager') {
       Promise.all([getUser(), getUserActivity()])
         .then((res) => {
-          setUser(res[0]);
-          setActivity(res[1].data);
+          setUser(res[0] || {});
+          setActivity(res[1]?.data || []);
           setIsLoading(false);
         });
     }
