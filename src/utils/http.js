@@ -45,13 +45,10 @@ function parseFile(file) {
 
 //------------------------------------------------------------------------------------------------------------------------------
 
-export function getUser(userID, sessionID) {
+export function getUser() {
   return api
     .structure('WebUser')
-    .getData('getUser', {
-      userID,
-      sessionID,
-    })
+    .getData('getUser')
     .then((resp) => parseUser(get(resp, 'payload[0]', {})))
     .catch(handleError);
 }
@@ -110,6 +107,7 @@ function parseLocation(object) {
   return {
     id: get(object, 'id'),
     name: get(object, 'name'),
+    address: get(object, 'address'),
     timeTo: get(object, 'timeTo', '00:00'),
     timeFrom: get(object, 'timeFrom', '00:00'),
     rooms: get(object, 'room_ids', []).map((r) => parseRoom(r)),
@@ -197,4 +195,47 @@ export function getWeeklyBookings(searchData) {
       data: get(resp, 'payload', []).map((o) => parseBooking(o)),
     }))
     .catch(handleError);
+}
+
+function parseBalance(object) {
+  if (!get(object, 'id')) {
+    return null;
+  }
+  return {
+    id: get(object, 'id'),
+    user: parseUser(get(object, 'user_id', {})),
+    location: parseLocation(get(object, 'location_id', {})),
+    sum: get(object, 'sum'),
+  };
+}
+
+export function getUserBalance(searchData) {
+  return api
+    .structure('balance')
+    .getData('getUserBalance', searchData)
+    .then((resp) => ({
+      tableSize: get(resp, 'pageInfo.tableSize', 0),
+      data: get(resp, 'payload', []).map((o) => parseBalance(o)),
+    }))
+    .catch(handleError);
+}
+
+export function getFutureUserBookings(searchData) {
+  return api
+    .structure('booking')
+    .getData('getFutureUserBookings', searchData)
+    .then((resp) => ({
+      tableSize: get(resp, 'pageInfo.tableSize', 0),
+      data: get(resp, 'payload', []).map((o) => parseBooking(o)),
+    }))
+    .catch(handleError);
+}
+
+function parseActivity(object) {
+  if (!get(object, 'id')) {
+    return null;
+  }
+  return {
+    id: get(object, 'id'),
+  };
 }

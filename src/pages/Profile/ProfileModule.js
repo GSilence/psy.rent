@@ -2,15 +2,23 @@ import React, { useState, useEffect } from 'react';
 import { withRouter } from 'react-router';
 import PropTypes from 'prop-types';
 import ProfilePageClient from './ProfilePageClient';
+import { getUserBalance, getFutureUserBookings, getUser } from '../../utils/http';
 
 
 function ProfileModule({ history }) {
   const [isLoading, setIsLoading] = useState(true);
   const [user, setUser] = useState({});
   const [bookings, setBookings] = useState([]);
+  const [balance, setBalance] = useState([]);
 
   useEffect(() => {
-    setIsLoading(false);
+    Promise.all([getUser(), getFutureUserBookings(), getUserBalance()])
+      .then((res) => {
+        setUser(res[0]);
+        setBookings(res[1].data);
+        setBalance(res[2].data);
+        setIsLoading(false);
+      });
   }, []);
 
   const onEdit = () => {
@@ -35,6 +43,7 @@ function ProfileModule({ history }) {
         onSave={onSave}
         onCancel={onCancel}
         bookings={bookings}
+        balance={balance}
         onRedirect={onRedirect}
       />
     </>

@@ -6,8 +6,11 @@ import { routes } from '../../utils/routes';
 
 
 function ProfilePageClient({
-  user, onEdit, onSave, onCancel, bookings, onRedirect,
+  user, onEdit, onSave, onCancel, bookings, onRedirect, balance,
 }) {
+  console.log(user, 'user');
+  console.log(bookings, 'bookings');
+  console.log(balance, 'balance');
   return (
     <div className="content">
       <div className="content-wrapper">
@@ -41,32 +44,24 @@ function ProfilePageClient({
             ))}
             <a className="progile-near__link link link_border" onClick={() => onRedirect(routes.calendar)}>Перейти к календарю</a>
           </div>
-          {/* <div className="profile-balance__wrapper">
+          <div className="profile-balance__wrapper">
             <h2 className="h2_common">Баланс</h2>
             <div className="profile-balance">
-              <div className="profile-balance__adress">
-                <div className="profile-balance__title">
-                  <h3>Вознесенский</h3>
-                  <div className="balance">
-                    10000
-                    <span>₽</span>
+              {balance.map((b) => (
+                <div className="profile-balance__adress" key={b.id}>
+                  <div className="profile-balance__title">
+                    <h3>{b.location?.name}</h3>
+                    <div className="balance">
+                      {b.sum}
+                      <span>₽</span>
+                    </div>
                   </div>
+                  <p>{b.location?.address}</p>
                 </div>
-                <p>Вознесенский переулок, дом 20, строение 3</p>
-              </div>
-              <div className="profile-balance__adress">
-                <div className="profile-balance__title">
-                  <h3>МИГиП</h3>
-                  <div className="balance">
-                    5240
-                    <span>₽</span>
-                  </div>
-                </div>
-                <p>Старомонетный переулок, дом 9, строение 2</p>
-              </div>
+              ))}
             </div>
             <a className="profile-balance__link link link_border" href="history-client.html">История записей и изменений баланса</a>
-          </div> */}
+          </div>
         </div>
       </div>
     </div>
@@ -81,6 +76,7 @@ ProfilePageClient.propTypes = {
   onCancel: PropTypes.func.isRequired,
   bookings: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   onRedirect: PropTypes.func.isRequired,
+  balance: PropTypes.arrayOf(PropTypes.shape()).isRequired,
 };
 
 // ProfilePageClient.defaultProps = {
