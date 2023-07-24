@@ -231,6 +231,14 @@ export function getFutureUserBookings(searchData) {
     .catch(handleError);
 }
 
+export function editUser(values) {
+  return api
+    .structure('WebUser')
+    .sendData('editUser', values)
+    .then((resp) => parseUser(get(resp, 'result[0]', {})))
+    .catch(handleError);
+}
+
 function parseActivity(object) {
   if (!get(object, 'id')) {
     return null;

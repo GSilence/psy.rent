@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { withRouter } from 'react-router';
 import PropTypes from 'prop-types';
 import ProfilePageClient from './ProfilePageClient';
-import { getUserBalance, getFutureUserBookings, getUser } from '../../utils/http';
+import {
+  getUserBalance, getFutureUserBookings, getUser, editUser,
+} from '../../utils/http';
 
 
 function ProfileModule({ history }) {
@@ -10,6 +12,7 @@ function ProfileModule({ history }) {
   const [user, setUser] = useState({});
   const [bookings, setBookings] = useState([]);
   const [balance, setBalance] = useState([]);
+  const [isEdit, setIsEdit] = useState(false);
 
   useEffect(() => {
     Promise.all([getUser(), getFutureUserBookings(), getUserBalance()])
@@ -22,15 +25,25 @@ function ProfileModule({ history }) {
   }, []);
 
   const onEdit = () => {
-
-  };
-
-  const onSave = () => {
-
-  };
-
-  const onCancel = () => {
-
+    if (isEdit) {
+      const fullName = document.getElementById('profile-fullName')?.value || null;
+      const email = document.getElementById('profile-email')?.value || null;
+      const phone = document.getElementById('profile-phone')?.value || null;
+      const firstName = fullName.split(' ')[1];
+      const lastName = fullName.split(' ')[0];
+      const middleName = fullName.split(' ')[2];
+      editUser({
+        id: user.id,
+        email,
+        phone,
+        firstName,
+        lastName,
+        middleName,
+      }).then((updatedUser) => {
+        setUser(updatedUser);
+        setIsEdit(false);
+      });
+    } else { setIsEdit(true); }
   };
 
   const onRedirect = (route) => history.push(route);
@@ -40,11 +53,10 @@ function ProfileModule({ history }) {
       <ProfilePageClient
         user={user}
         onEdit={onEdit}
-        onSave={onSave}
-        onCancel={onCancel}
         bookings={bookings}
         balance={balance}
         onRedirect={onRedirect}
+        isEdit={isEdit}
       />
     </>
   );

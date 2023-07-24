@@ -6,22 +6,28 @@ import { routes } from '../../utils/routes';
 
 
 function ProfilePageClient({
-  user, onEdit, onSave, onCancel, bookings, onRedirect, balance,
+  user, onEdit, bookings, onRedirect, balance, isEdit,
 }) {
-  console.log(user, 'user');
-  console.log(bookings, 'bookings');
-  console.log(balance, 'balance');
   return (
     <div className="content">
       <div className="content-wrapper">
         <div className="client-header profile-header">
           <img className="profile-ava" src={user.logoURL} alt="Имя клиента" />
+          {!isEdit && (
           <div className="profile-foto">
-            <div className="profile-foto__fullname editable">{user.fullName}</div>
-            <div className="profile-foto__email editable">{user.email}</div>
-            <div className="profile-foto__phone editable">{user.phone}</div>
+            <div className="profile-foto__fullname">{user.fullName}</div>
+            <div className="profile-foto__email">{user.email}</div>
+            <div className="profile-foto__phone">{user.phone}</div>
           </div>
-          <div className="btn btn_border btn_edit btn_rounded btn_right" onClick={onEdit}>Редактировать</div>
+          )}
+          {isEdit && (
+            <div className="profile-foto" style={{ display: 'flex', flexDirection: 'column' }}>
+              <input className="profile-foto__fullname edit" defaultValue={user.fullName} id="profile-fullName" />
+              <input className="profile-foto__email edit" defaultValue={user.email} id="profile-email" />
+              <input className="profile-foto__phone edit" defaultValue={user.phone} id="profile-phone" />
+            </div>
+          )}
+          <div className="btn btn_border btn_edit btn_rounded btn_right" onClick={onEdit}>{isEdit ? 'Сохранить' : 'Редактировать'}</div>
         </div>
         <div className="profile-wrapper">
           <div className="progile-near">
@@ -72,11 +78,10 @@ function ProfilePageClient({
 ProfilePageClient.propTypes = {
   user: PropTypes.shape().isRequired,
   onEdit: PropTypes.func.isRequired,
-  onSave: PropTypes.func.isRequired,
-  onCancel: PropTypes.func.isRequired,
   bookings: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   onRedirect: PropTypes.func.isRequired,
   balance: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  isEdit: PropTypes.bool.isRequired,
 };
 
 // ProfilePageClient.defaultProps = {
