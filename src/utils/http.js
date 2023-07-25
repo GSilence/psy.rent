@@ -123,6 +123,7 @@ function parseRoom(object) {
     area: get(object, 'area'),
     description: get(object, 'description'),
     orderIndex: get(object, 'orderIndex', 0),
+    status: get(object, 'status'),
   };
 }
 

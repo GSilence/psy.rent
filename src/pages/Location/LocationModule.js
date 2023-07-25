@@ -46,14 +46,27 @@ function LocationModule() {
         setLoctionInEdit(null);
       });
   };
+
   const onSaveRoomInEdit = () => {
     const fields = ['name', 'description', 'orderIndex', 'area', 'people'];
-    const objToSave = { id: locationInEdit.id };
+    const objToSave = { id: roomInEdit.id, location_id: selectedLocationId };
     fields.forEach((field) => {
-      const fieldName = `location-${field}`;
+      const fieldName = `room-${field}`;
       objToSave[field] = document.getElementById(fieldName)?.value || null;
     });
-    setRoomInEdit(null);
+    editRoom(objToSave)
+      .then((resp) => {
+        if (!objToSave.id) {
+          setLocations(locations.map((l) => (l.id === selectedLocationId
+            ? ({ ...l, rooms: [...l.rooms, { ...objToSave, id: resp.id }] })
+            : l)));
+        } else {
+          setLocations(locations.map((l) => (l.id === selectedLocationId
+            ? ({ ...l, rooms: l.rooms.map((r) => (r.id === objToSave.id ? ({ ...r, ...objToSave }) : r)) })
+            : l)));
+        }
+        setRoomInEdit(null);
+      });
   };
 
   return (
