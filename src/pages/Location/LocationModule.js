@@ -29,11 +29,18 @@ function LocationModule() {
   const onCancelRoomInEdit = () => setRoomInEdit(null);
 
   const onSaveLocationInEdit = () => {
-    const fields = ['address', 'name', 'description', 'email', 'phone', 'orderIndex'];
+    const fields = ['address', 'name', 'description', 'email', 'phone', 'orderIndex', 'status'];
     const objToSave = { id: locationInEdit.id };
     fields.forEach((field) => {
       const fieldName = `location-${field}`;
-      objToSave[field] = document.getElementById(fieldName)?.value || null;
+      if (fieldName === 'location-status') {
+        objToSave[field] = document.getElementById(fieldName)?.checked ? '' : 'active';
+      } else if (fieldName === 'location-orderIndex') {
+        objToSave[field] = document.getElementById(fieldName)?.value || null;
+        objToSave[field] = objToSave[field] ? Number(objToSave[field]) : null;
+      } else {
+        objToSave[field] = document.getElementById(fieldName)?.value || null;
+      }
     });
     editLocation(objToSave)
       .then((resp) => {
@@ -48,11 +55,20 @@ function LocationModule() {
   };
 
   const onSaveRoomInEdit = () => {
-    const fields = ['name', 'description', 'orderIndex', 'area', 'people'];
+    const fields = ['name', 'description', 'orderIndex', 'area', 'people', 'status', 'type'];
     const objToSave = { id: roomInEdit.id, location_id: selectedLocationId };
     fields.forEach((field) => {
       const fieldName = `room-${field}`;
-      objToSave[field] = document.getElementById(fieldName)?.value || null;
+      if (fieldName === 'room-status') {
+        objToSave[field] = document.getElementById(fieldName)?.checked ? '' : 'active';
+      } else if (fieldName === 'room-type') {
+        objToSave[field] = document.getElementById(fieldName)?.checked ? 'auditorium' : 'room';
+      } else if (fieldName === 'room-orderIndex') {
+        objToSave[field] = document.getElementById(fieldName)?.value || null;
+        objToSave[field] = objToSave[field] ? Number(objToSave[field]) : null;
+      } else {
+        objToSave[field] = document.getElementById(fieldName)?.value || null;
+      }
     });
     editRoom(objToSave)
       .then((resp) => {

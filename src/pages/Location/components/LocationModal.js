@@ -25,7 +25,7 @@ function LocationModal({
             <label className="typical-form__label typical-form__label_50">
               <span>Состояние</span>
               <div className="switch-button switch-button__switch-deactive">
-                <input className="typical-form__input switch-button-checkbox" type="checkbox" />
+                <input className="typical-form__input switch-button-checkbox" type="checkbox" defaultChecked={location.status !== 'active'} id="location-status" />
                 <div className="switch-button-label">
                   <div className="switch-button-label-span">Активировать</div>
                 </div>

@@ -21,7 +21,7 @@ function RoomModal({
             <label className="typical-form__label typical-form__label_50">
               <span>Вид помещения</span>
               <div className="switch-button switch-button__switch-space">
-                <input className="typical-form__input switch-button-checkbox" type="checkbox" />
+                <input className="typical-form__input switch-button-checkbox" type="checkbox" defaultChecked={room.type !== 'room'} id="room-type" />
                 <div className="switch-button-label">
                   <div className="switch-button-label-span">Кабинет</div>
                 </div>
@@ -56,7 +56,7 @@ function RoomModal({
             <label className="typical-form__label typical-form__label_50">
               <span>Состояние</span>
               <div className="switch-button switch-button__switch-deactive">
-                <input className="typical-form__input switch-button-checkbox" type="checkbox" />
+                <input className="typical-form__input switch-button-checkbox" type="checkbox" defaultChecked={room.status !== 'active'} id="room-status" />
                 <div className="switch-button-label">
                   <div className="switch-button-label-span">Активировать</div>
                 </div>

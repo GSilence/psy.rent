@@ -3,6 +3,7 @@
 /* eslint-disable jsx-a11y/control-has-associated-label */
 import React from 'react';
 import PropTypes from 'prop-types';
+import { orderBy } from 'lodash';
 
 
 function LocationPage({
@@ -13,7 +14,7 @@ function LocationPage({
       <div className="content-wrapper">
         <div className="edit-wrapper">
           <div className="edit-left">
-            {locations.map((location) => (
+            {orderBy(locations, 'orderIndex', ['asc']).map((location) => (
               <div
                 className={`location-block ${location.id === selectedLocationId ? 'active' : ''}`}
                 key={location.id}
@@ -47,7 +48,7 @@ function LocationPage({
               <li>Описание</li>
               <li>Фото</li>
             </ul>
-            {locations.find((l) => l.id === selectedLocationId)?.rooms.map((room) => (
+            {orderBy(locations.find((l) => l.id === selectedLocationId)?.rooms, 'orderIndex', ['asc']).map((room) => (
               <ul className="edit-data" key={room.id}>
                 <li className="edit-data__name">
                   <button className="action-common edit-data__btn" onClick={() => onSetRoomInEdit(room)} />
