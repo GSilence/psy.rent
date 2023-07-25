@@ -117,7 +117,12 @@ function parseRoom(object) {
     name: get(object, 'name'),
     cost: get(object, 'cost', 0),
     type: get(object, 'type', 'room'),
+    logo: parseFile(get(object, 'logo')),
     locationName: get(object, 'location_id.name', ''),
+    people: get(object, 'people'),
+    area: get(object, 'area'),
+    description: get(object, 'description'),
+    orderIndex: get(object, 'orderIndex', 0),
   };
 }
 
@@ -133,6 +138,11 @@ function parseLocation(object) {
     timeFrom: get(object, 'timeFrom', '00:00'),
     rooms: get(object, 'room_ids', []).map((r) => parseRoom(r)),
     logo: parseFile(get(object, 'logo')),
+    email: get(object, 'email'),
+    phone: get(object, 'phone'),
+    description: get(object, 'description'),
+    orderIndex: get(object, 'orderIndex', 0),
+    status: get(object, 'status'),
   };
 }
 
@@ -289,5 +299,13 @@ export function getUserActivity(searchData) {
       tableSize: get(resp, 'pageInfo.tableSize', 0),
       data: get(resp, 'payload', []).map((o) => parseActivity(o)),
     }))
+    .catch(handleError);
+}
+
+export function editLocation(values) {
+  return api
+    .structure('location')
+    .sendData('editLocation', values)
+    .then((resp) => parseLocation(get(resp, 'result[0]', {})))
     .catch(handleError);
 }

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import BookingPage from './BookingPage';
-import BookingModal from './components/BookingModal/BookingModal';
+import BookingModal from './components/BookingModal';
 import {
   getBookings, newBooking, getLocations, getUsers, deleteBooking, getWeeklyBookings,
 } from '../../utils/http';

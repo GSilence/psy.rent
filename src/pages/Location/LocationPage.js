@@ -1,11 +1,85 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable react/button-has-type */
+/* eslint-disable jsx-a11y/control-has-associated-label */
 import React from 'react';
 import PropTypes from 'prop-types';
 
 
-function LocationPage({ onSelectLocation, locations, selectedLocation }) {
+function LocationPage({
+  onSelectLocation, locations, selectedLocationId, onSetRoomInEdit, onSetLocationInEdit,
+}) {
   return (
-    <div>
-      1
+    <div className="content">
+      <div className="content-wrapper">
+        <div className="edit-wrapper">
+          <div className="edit-left">
+            {locations.map((location) => (
+              <div
+                className={`location-block ${location.id === selectedLocationId ? 'active' : ''}`}
+                key={location.id}
+                onClick={() => onSelectLocation(location.id)}
+              >
+                <button className="btn__edit-location action-common" onClick={() => onSetLocationInEdit(location)} />
+                <h3>{location.address}</h3>
+                <h4>{location.name}</h4>
+                <p>{location.description}</p>
+                <ul className="location-block__param">
+                  <li>{location.phone}</li>
+                  <li>{`C ${location.timeFrom} до ${location.timeTo}`}</li>
+                  <li>{location.email}</li>
+                </ul>
+              </div>
+            ))}
+            <div className="location-block action-common" onClick={() => onSetLocationInEdit({})}>
+              <div className="location-block__plus">
+                <p>Добавить новый адрес</p>
+              </div>
+            </div>
+          </div>
+          <div className="edit-right">
+            <ul className="edit-room">
+              <li>Тип/Название</li>
+              <li>
+                Чел. на м
+                <sup>2</sup>
+              </li>
+              <li>Стоимость</li>
+              <li>Описание</li>
+              <li>Фото</li>
+            </ul>
+
+            {locations.find((l) => l.id === selectedLocationId)?.rooms.map((room) => (
+              <ul className="edit-data" key={room.id}>
+                <li className="edit-data__name">
+                  <button className="action-common edit-data__btn" onClick={() => onSetRoomInEdit(room.id)} />
+                  <span className="edit-data__type">{room.name}</span>
+                  {/* <span className="edit-data__title">№1</span> */}
+                </li>
+                <li className="edit-data__area">
+                  <span className="edit-data__count">{room.people}</span>
+                  на
+                  <span className="edit-data__sq">
+                    {room.area}
+                    м
+                    <sup>2</sup>
+                  </span>
+                </li>
+                <li className="edit-data__price action-common" />
+                <li className="edit-data__description">
+                  <p>{room.description}</p>
+                </li>
+                <li className="edit-data__img"><img src={room.logo?.urlLink} alt="Кабинет 1" /></li>
+                <li><button className="action-common edit-data__delete" /></li>
+              </ul>
+            ))}
+            <div className="edit-data action-common" data-popup-data="add-the-cabinet">
+              <div className="edit-room__plus">
+                <p>Добавить кабинет или зал</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -14,11 +88,13 @@ function LocationPage({ onSelectLocation, locations, selectedLocation }) {
 LocationPage.propTypes = {
   onSelectLocation: PropTypes.func.isRequired,
   locations: PropTypes.arrayOf(PropTypes.shape()).isRequired,
-  selectedLocation: PropTypes.shape(),
+  selectedLocationId: PropTypes.string,
+  onSetRoomInEdit: PropTypes.func.isRequired,
+  onSetLocationInEdit: PropTypes.func.isRequired,
 };
 
 LocationPage.defaultProps = {
-  selectedLocation: null,
+  selectedLocationId: null,
 };
 
 
