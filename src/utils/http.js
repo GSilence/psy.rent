@@ -1,9 +1,11 @@
 import { createBrowserHistory as createHistory } from 'history';
 import { get } from 'lodash';
 import dayjs from 'dayjs';
+import Cookies from 'universal-cookie';
 import api from './directualAPI/api';
 
 
+const cookies = new Cookies();
 function handleError(error) {
   if (get(error, 'response.status', null) === 403) {
     return createHistory({ forceRefresh: true }).push('/login');
@@ -72,7 +74,7 @@ export function auth(values) {
       code: get(resp, 'result[0].rsp_code', null),
       token: get(resp, 'result[0].token', null),
       userId: get(resp, 'result[0].user_id.id', null),
-      role: get(resp, 'result[0].user_id.role', null),
+      role: get(resp, 'result[0].user_id.role[0]', null),
     }))
     .catch(handleError);
 }
@@ -306,7 +308,7 @@ export function getUserActivity(searchData) {
 export function editLocation(values) {
   return api
     .structure('location')
-    .sendData('editLocation', values)
+    .sendData('editLocation', { ...values, token: cookies.get('token') })
     .then((resp) => parseLocation(get(resp, 'result[0]', {})))
     .catch(handleError);
 }
@@ -314,7 +316,7 @@ export function editLocation(values) {
 export function editRoom(values) {
   return api
     .structure('room')
-    .sendData('editRoom', values)
+    .sendData('editRoom', { ...values, token: cookies.get('token') })
     .then((resp) => parseRoom(get(resp, 'result[0]', {})))
     .catch(handleError);
 }

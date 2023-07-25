@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { orderBy } from 'lodash';
 import LocationPage from './LocationPage';
 import RoomModal from './components/RoomModal';
 import LocationModal from './components/LocationModal';
@@ -16,7 +17,7 @@ function LocationModule() {
     getLocations()
       .then((results) => {
         setSelectedLocationId(results.data[0]?.id);
-        setLocations(results.data);
+        setLocations(orderBy(results.data, 'orderIndex', ['asc']));
         setIsLoading(false);
       });
   }, []);

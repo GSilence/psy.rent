@@ -3,12 +3,12 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import React from 'react';
 import PropTypes from 'prop-types';
+import Activity from './components/Activity';
 
 
 function ProfilePageManager({
   user, onEdit, isEdit, activity,
 }) {
-  console.log(activity, 'activity');
   return (
     <div className="content">
       <div className="content-wrapper">
@@ -31,50 +31,11 @@ function ProfilePageManager({
         </div>
         <h2 className="h2_common">Последние операции сотрудника</h2>
         <div className="history-list__wrapper">
-          {/* <div className="history-list">
-            <div className="history-list__item history-list__sys">
-              <div className="history-list__info">
-                <span className="history-list__title">Событие</span>
-                <div className="history-list__info-1">
-                  Вход на сайт
-                </div>
-                <div className="history-list__info-2">
-                  23.06.2023. 12:04:20
-                </div>
-              </div>
-            </div>
-            <div className="history-list__item history-list__sys">
-              <div className="history-list__info">
-                <span className="history-list__title">Событие</span>
-                <div className="history-list__info-1">
-                  Редактирование помещения
-                </div>
-                <div className="history-list__info-2">
-                  23.06.2023. 12:04:20
-                </div>
-              </div>
-              <div className="history-list__location">
-                <span className="history-list__title">Кабинет\зал</span>
-                <div className="history-list__location-1">Вознесенский</div>
-                <div className="history-list__location-2">Кабинет 2</div>
-              </div>
-            </div>
-            <div className="history-list__item history-list__sys">
-              <div className="history-list__info">
-                <span className="history-list__title">Событие</span>
-                <div className="history-list__info-1">
-                  Добавление помещения
-                </div>
-                <div className="history-list__info-2">
-                  23.06.2023. 13:04:20
-                </div>
-              </div>
-              <div className="history-list__location">
-                <span className="history-list__title">Кабинет\зал</span>
-                <div className="history-list__location-1">Вознесенский</div>
-                <div className="history-list__location-2">Кабинет 4</div>
-              </div>
-            </div>
+          <div className="history-list">
+            {activity.map((a) => (
+              <Activity activity={a} key={a.id} />
+            ))}
+            {/*
             <div className="history-list__item history-list__process">
               <div className="history-list__info">
                 <span className="history-list__title">Событие</span>
@@ -188,37 +149,6 @@ function ProfilePageManager({
             <div className="history-list__item history-list__process">
               <div className="history-list__info">
                 <span className="history-list__title">Событие</span>
-                <div className="history-list__info-1">
-                  Заключение договора
-                  <br />
-                  {' '}
-                  (функционал под вопросом)
-                </div>
-                <div className="history-list__info-2">
-                  23.06.2023. 12:14:20
-                </div>
-              </div>
-              <div className="history-list__target">
-                <span className="history-list__title">Пользователь</span>
-                <div className="history-list__target-name">Сергеев Константин</div>
-                <div className="history-list__target_descr">
-                  Здесь может быть комментарий насчет заключенного договора
-                </div>
-              </div>
-              <div className="history-list__location">
-                <span className="history-list__title">Локация</span>
-                <div className="history-list__location-1">Вознесенский</div>
-                <div className="history-list__location-2">Кабинет 2, Кабинет 3, Кабинет 4</div>
-              </div>
-              <div className="history-list__time">
-                <span className="history-list__title">Условия договора</span>
-                <div className="history-list__time-1">с 25.06.2023 до 15.08.2023</div>
-                <div className="history-list__time-2">11:00-12:00, 15:00-16:00</div>
-              </div>
-            </div>
-            <div className="history-list__item history-list__process">
-              <div className="history-list__info">
-                <span className="history-list__title">Событие</span>
                 <div className="history-list__info-1">Добавление нового пользователя</div>
                 <div className="history-list__info-2">23.06.2023. 12:14:20</div>
               </div>
@@ -232,18 +162,8 @@ function ProfilePageManager({
                 <div className="history-list__param-2">eleklimo@gmail.com</div>
               </div>
             </div>
-            <div className="history-list__item history-list__sys">
-              <div className="history-list__info">
-                <span className="history-list__title">Событие</span>
-                <div className="history-list__info-1">
-                  Выход из аккаунта
-                </div>
-                <div className="history-list__info-2">
-                  23.06.2023. 18:04:20
-                </div>
-              </div>
-            </div>
-            <div className="pagination">
+             */}
+            {/* <div className="pagination">
               <span className="pagination__item pagination__item-prev disable" />
               <span className="pagination__item active">1</span>
               <a href="#" className="pagination__item">2</a>
@@ -251,8 +171,8 @@ function ProfilePageManager({
               <a href="#" className="pagination__item">4</a>
               <a href="#" className="pagination__item">5</a>
               <a href="#" className="pagination__item pagination__item-next" />
-            </div>
-          </div> */}
+            </div> */}
+          </div>
         </div>
       </div>
     </div>
