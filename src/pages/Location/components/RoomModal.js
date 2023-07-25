@@ -6,7 +6,7 @@ import PropTypes from 'prop-types';
 
 
 function RoomModal({
-  location, onCancelRoomInEdit, onSaveRoomInEdit,
+  room, onCancelRoomInEdit, onSaveRoomInEdit,
 }) {
   return (
     <>
@@ -15,7 +15,7 @@ function RoomModal({
         <div className="modal-mobile">
           <div className="modal-common__header">
             <h2>Редактирование помещения</h2>
-            <button className="action-close btn__close" />
+            <button className="action-close btn__close" onClick={onCancelRoomInEdit} />
           </div>
           <div className="typical-form__2row">
             <label className="typical-form__label typical-form__label_50">
@@ -29,12 +29,12 @@ function RoomModal({
             </label>
             <label htmlFor="phone" className="typical-form__label typical-form__label_50">
               <span>Название кабинета\зала</span>
-              <input className="typical-form__input input-editable" name="users" type="text" placeholder="listusers" value="Кабинет №1" />
+              <input className="typical-form__input input-editable" type="text" defaultValue={room.name} id="room-name" />
             </label>
           </div>
           <label htmlFor="phone" className="typical-form__label">
             <span>Комментарий</span>
-            <textarea className="typical-form__input" name="comment" placeholder="Комментарий">Описаине и возможность его поменять. Длина не зафиксироваана, может быть любой. Желательно сделать как визуальный редактор, чтобы тег P сам прописывался при переносе строки.</textarea>
+            <textarea className="typical-form__input" defaultValue={room.description} id="room-description" />
           </label>
           <div className="typical-form__2row">
             <label htmlFor="phone" className="typical-form__label typical-form__label_50">
@@ -43,15 +43,15 @@ function RoomModal({
                 <sup>2</sup>
                 )
               </span>
-              <input className="typical-form__input input-editable" name="users" type="text" placeholder="Площадь помещения" value="11" />
+              <input className="typical-form__input input-editable" type="number" defaultValue={room.area} id="room-area" />
             </label>
             <label htmlFor="email" className="typical-form__label typical-form__label_50">
               <span>Вместимость (чел)</span>
-              <input className="typical-form__input input-editable" name="date" type="text" placeholder="Количество человек" value="12" />
+              <input className="typical-form__input input-editable" type="number" defaultValue={room.people} id="room-people" />
             </label>
             <label htmlFor="email" className="typical-form__label typical-form__label_50">
               <span>Порядковый номер в выдаче</span>
-              <input className="typical-form__input input-editable" name="date" type="text" placeholder="Порядок в списке" value="1" />
+              <input className="typical-form__input input-editable" type="text" defaultValue={room.orderIndex} id="room-orderIndex" />
             </label>
             <label className="typical-form__label typical-form__label_50">
               <span>Состояние</span>
@@ -64,8 +64,8 @@ function RoomModal({
             </label>
           </div>
           <div className="yes-no">
-            <button className="action-close btn btn_yes btn_rounded">Сохранить</button>
-            <button className="action-close btn btn_no btn_rounded">Отменить</button>
+            <button className="action-close btn btn_yes btn_rounded" onClick={onSaveRoomInEdit}>Сохранить</button>
+            <button className="action-close btn btn_no btn_rounded" onClick={onCancelRoomInEdit}>Отменить</button>
           </div>
         </div>
       </div>
@@ -74,7 +74,7 @@ function RoomModal({
 }
 
 RoomModal.propTypes = {
-  location: PropTypes.shape().isRequired,
+  room: PropTypes.shape().isRequired,
   onCancelRoomInEdit: PropTypes.func.isRequired,
   onSaveRoomInEdit: PropTypes.func.isRequired,
 };

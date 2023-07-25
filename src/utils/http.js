@@ -309,3 +309,11 @@ export function editLocation(values) {
     .then((resp) => parseLocation(get(resp, 'result[0]', {})))
     .catch(handleError);
 }
+
+export function editRoom(values) {
+  return api
+    .structure('room')
+    .sendData('editRoom', values)
+    .then((resp) => parseRoom(get(resp, 'result[0]', {})))
+    .catch(handleError);
+}

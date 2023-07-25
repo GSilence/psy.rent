@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import LocationPage from './LocationPage';
 import RoomModal from './components/RoomModal';
 import LocationModal from './components/LocationModal';
-import { getLocations, editLocation } from '../../utils/http';
+import { getLocations, editLocation, editRoom } from '../../utils/http';
 
 
 function LocationModule() {
@@ -46,7 +46,15 @@ function LocationModule() {
         setLoctionInEdit(null);
       });
   };
-  const onSaveRoomInEdit = () => setRoomInEdit(null);
+  const onSaveRoomInEdit = () => {
+    const fields = ['name', 'description', 'orderIndex', 'area', 'people'];
+    const objToSave = { id: locationInEdit.id };
+    fields.forEach((field) => {
+      const fieldName = `location-${field}`;
+      objToSave[field] = document.getElementById(fieldName)?.value || null;
+    });
+    setRoomInEdit(null);
+  };
 
   return (
     <>

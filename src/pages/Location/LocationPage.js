@@ -47,11 +47,10 @@ function LocationPage({
               <li>Описание</li>
               <li>Фото</li>
             </ul>
-
             {locations.find((l) => l.id === selectedLocationId)?.rooms.map((room) => (
               <ul className="edit-data" key={room.id}>
                 <li className="edit-data__name">
-                  <button className="action-common edit-data__btn" onClick={() => onSetRoomInEdit(room.id)} />
+                  <button className="action-common edit-data__btn" onClick={() => onSetRoomInEdit(room)} />
                   <span className="edit-data__type">{room.name}</span>
                   {/* <span className="edit-data__title">№1</span> */}
                 </li>
@@ -72,7 +71,7 @@ function LocationPage({
                 <li><button className="action-common edit-data__delete" /></li>
               </ul>
             ))}
-            <div className="edit-data action-common" data-popup-data="add-the-cabinet">
+            <div className="edit-data action-common" onClick={() => onSetRoomInEdit({})}>
               <div className="edit-room__plus">
                 <p>Добавить кабинет или зал</p>
               </div>
