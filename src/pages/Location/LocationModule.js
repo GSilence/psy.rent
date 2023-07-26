@@ -4,6 +4,7 @@ import LocationPage from './LocationPage';
 import RoomModal from './components/RoomModal';
 import LocationModal from './components/LocationModal';
 import { getLocations, editLocation, editRoom } from '../../utils/http';
+import Loader from '../../components/Loader/Loader';
 
 
 function LocationModule() {
@@ -109,6 +110,7 @@ function LocationModule() {
         onSaveRoomInEdit={onSaveRoomInEdit}
       />
       )}
+      {isLoading && <Loader />}
     </>
   );
 }

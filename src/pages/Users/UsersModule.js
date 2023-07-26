@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import UsersPage from './UsersPage';
+import Loader from '../../components/Loader/Loader';
 
 
 function UsersModule() {
@@ -12,6 +13,7 @@ function UsersModule() {
   return (
     <>
       <UsersPage />
+      {isLoading && <Loader />}
     </>
   );
 }

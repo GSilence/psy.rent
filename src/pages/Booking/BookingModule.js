@@ -6,6 +6,7 @@ import BookingModal from './components/BookingModal';
 import {
   getBookings, newBooking, getLocations, getUsers, deleteBooking, getWeeklyBookings,
 } from '../../utils/http';
+import Loader from '../../components/Loader/Loader';
 
 
 function BookingModule() {
@@ -441,6 +442,7 @@ function BookingModule() {
         onDeleteBooking={onDeleteBooking}
       />
       )}
+      {isLoading && <Loader />}
     </>
   );
 }

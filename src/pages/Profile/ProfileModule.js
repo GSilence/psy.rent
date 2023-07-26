@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import ProfilePageClient from './ProfilePageClient';
 import ProfilePageManager from './ProfilePageManager';
 import getRole from '../../utils/getRole';
+import Loader from '../../components/Loader/Loader';
 import {
   getUserBalance, getFutureUserBookings, getUser, editUser, getUserActivity,
 } from '../../utils/http';
@@ -81,6 +82,7 @@ function ProfileModule({ history }) {
         activities={activities}
       />
       )}
+      {isLoading && <Loader />}
     </>
   );
 }

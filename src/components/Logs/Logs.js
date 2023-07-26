@@ -7,6 +7,7 @@ import getRole from '../../utils/getRole';
 import LogsPage from './LogsPage';
 import { getUserBalance, getUserActivity, getLocations } from '../../utils/http';
 import { routes } from '../../utils/routes';
+import Loader from '../Loader/Loader';
 
 
 const pageSize = 2;
@@ -99,18 +100,21 @@ function Logs({ history }) {
   };
 
   return (
-    <LogsPage
-      locations={locations}
-      selectedLocationId={selectedLocationId}
-      selectedDate={selectedDate}
-      activities={activities}
-      onChageMonth={onChageMonth}
-      onChangeLocation={onChangeLocation}
-      isShowFilter={isShowFilter}
-      onPaginationClick={onPaginationClick}
-      paginationTotal={paginationTotal}
-      paginationCurrent={paginationCurrent}
-    />
+    <>
+      <LogsPage
+        locations={locations}
+        selectedLocationId={selectedLocationId}
+        selectedDate={selectedDate}
+        activities={activities}
+        onChageMonth={onChageMonth}
+        onChangeLocation={onChangeLocation}
+        isShowFilter={isShowFilter}
+        onPaginationClick={onPaginationClick}
+        paginationTotal={paginationTotal}
+        paginationCurrent={paginationCurrent}
+      />
+      {isLoading && <Loader />}
+    </>
   );
 }
 

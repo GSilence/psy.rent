@@ -7,10 +7,11 @@ import { withRouter } from 'react-router';
 import Password from './Password';
 import { routes } from '../../utils/routes';
 import { setPassword } from '../../utils/http';
+import Loader from '../../components/Loader/Loader';
 
 
 function PasswordModule({ history }) {
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [code, setCode] = useState(null);
 
   useEffect(() => {
@@ -34,24 +35,27 @@ function PasswordModule({ history }) {
       console.log('error');
       return;
     }
-    setLoading(true);
+    setIsLoading(true);
     setPassword({ inputCode: code, password: md5(password), createDate: dayjs().format('YYYY-MM-DD') })
       .then((rsp) => {
         if (rsp.code === 'success') {
           history.push(routes.login);
         }
         if (rsp.code === 'error') {
-          setLoading(false);
+          setIsLoading(false);
           console.log('error');
         }
       });
   };
 
   return (
-    <Password
-      onSetPassword={onSetPassword}
-      isLoading={loading}
-    />
+    <>
+      <Password
+        onSetPassword={onSetPassword}
+        isLoading={isLoading}
+      />
+      {isLoading && <Loader />}
+    </>
   );
 }
 
