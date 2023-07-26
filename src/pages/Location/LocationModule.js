@@ -31,7 +31,7 @@ function LocationModule() {
   const onCancelRoomInEdit = () => setRoomInEdit(null);
 
   const onSaveLocationInEdit = () => {
-    const fields = ['address', 'name', 'description', 'email', 'phone', 'orderIndex', 'status'];
+    const fields = ['address', 'name', 'description', 'email', 'phone', 'orderIndex', 'status', 'timeFrom', 'timeTo'];
     const objToSave = { id: locationInEdit.id };
     fields.forEach((field) => {
       const fieldName = `location-${field}`;

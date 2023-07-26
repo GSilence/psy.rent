@@ -50,8 +50,12 @@ function LocationModal({
               <input className="typical-form__input input-editable" type="text" defaultValue={location.phone} id="location-phone" />
             </label>
             <label htmlFor="time-work" className="typical-form__label typical-form__label_50">
-              <span>Время работы</span>
-              <input className="typical-form__input input-editable" type="text" defaultValue={location.timeFrom} id="location-time" />
+              <span>Время работы с</span>
+              <input className="typical-form__input input-editable" type="number" defaultValue={location.timeFrom} id="location-timeFrom" />
+            </label>
+            <label htmlFor="time-work" className="typical-form__label typical-form__label_50">
+              <span>Время работы по</span>
+              <input className="typical-form__input input-editable" type="number" defaultValue={location.timeTo} id="location-timeTo" />
             </label>
             <label htmlFor="email" className="typical-form__label typical-form__label_50">
               <span>Порядковый номер в выдаче</span>
