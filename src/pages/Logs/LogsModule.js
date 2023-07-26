@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import getRole from '../../utils/getRole';
-import LogsPageClient from './LogsPageClient';
-import LogsPageManager from './LogsPageManager';
-import { getUserBalance, getUserActivity } from '../../utils/http';
+import Logs from '../../components/Logs/Logs';
+import { getUserBalance, getUserActivity, getLocations } from '../../utils/http';
 
 
 function LogsModule() {
@@ -24,7 +23,7 @@ function LogsModule() {
             getUserActivity({ monthYear, location })
               .then((res) => {
                 setSelectedLocationId(location);
-                setActivity(res.data[0] || []);
+                setActivity(res.data || []);
                 setSelectedDate(dayjs());
                 setIsLoading(false);
               });
@@ -32,7 +31,21 @@ function LogsModule() {
         });
     }
     if (getRole() === 'manager') {
-      setIsLoading(false);
+      getLocations()
+        .then((results) => {
+          setLocations(results.data);
+          const locationId = results.data[0]?.id;
+          if (locationId) {
+            const monthYear = dayjs().format('YYYY-MM');
+            getUserActivity({ monthYear, locationId })
+              .then((res) => {
+                setSelectedLocationId(locationId);
+                setActivity(res.data || []);
+                setSelectedDate(dayjs());
+                setIsLoading(false);
+              });
+          }
+        });
     }
   }, []);
 
@@ -41,7 +54,7 @@ function LogsModule() {
     const monthYear = newDate.format('YYYY-MM');
     getUserActivity({ monthYear, location: selectedLocationId })
       .then((res) => {
-        setActivity(res.data[0] || []);
+        setActivity(res.data || []);
         setSelectedDate(newDate);
         setIsLoading(false);
       });
@@ -52,26 +65,35 @@ function LogsModule() {
     const monthYear = selectedDate.format('YYYY-MM');
     getUserActivity({ monthYear, location: newLocationId })
       .then((res) => {
-        setActivity(res.data[0] || []);
+        setActivity(res.data || []);
         setSelectedLocationId(newLocationId);
         setIsLoading(false);
       });
   };
-  console.log(locations, 'locations');
+
   return (
     <>
       {getRole() === 'client' && (
-      <LogsPageClient
+      <Logs
         locations={locations}
         selectedLocationId={selectedLocationId}
         selectedDate={selectedDate}
         activities={activities}
         onChageMonth={onChageMonth}
         onChangeLocation={onChangeLocation}
+        isShowFilter={false}
       />
       )}
       {getRole() === 'manager' && (
-      <LogsPageManager />
+      <Logs
+        locations={locations}
+        selectedLocationId={selectedLocationId}
+        selectedDate={selectedDate}
+        activities={activities}
+        onChageMonth={onChageMonth}
+        onChangeLocation={onChangeLocation}
+        isShowFilter
+      />
       )}
     </>
   );

@@ -1,0 +1,90 @@
+/* eslint-disable jsx-a11y/anchor-is-valid */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable react/button-has-type */
+/* eslint-disable jsx-a11y/control-has-associated-label */
+import React from 'react';
+import PropTypes from 'prop-types';
+import Activity from '../Activity/Activity';
+
+
+function Logs({
+  onChangeLocation, locations, selectedLocationId, selectedDate, onChageMonth, activities, isShowFilter,
+}) {
+  return (
+    <div className="content">
+      <div className="content-wrapper">
+        <div className="profile-wrapper">
+          <div className="statistics-menu">
+            <h2 className="h2_common">Выберите адрес</h2>
+            <div className="subcontent-menu">
+              {locations.map((location) => (
+                <div
+                  className={`subcontent-menu__adress ${selectedLocationId === location.id ? 'active' : ''}`}
+                  key={location.id}
+                  onClick={() => onChangeLocation(location.id)}
+                >
+                  <div className="subcontent-menu__img">
+                    <img src={location.logo?.urlLink} alt="Вознесенский" />
+                  </div>
+                  <div className="subcontent-menu__title">
+                    <h3>{location.address}</h3>
+                    <div className="work-time">{`с ${location.timeFrom} до ${location.timeTo}`}</div>
+                    {location.sum && <div className={`balance-user ${location.sum > 0 ? 'balance_up' : 'balance_down'}`}>{`${location.sum}₽`}</div>}
+                  </div>
+                  <button className="subcontent-menu__action" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <h2 className="h2_common">История операций</h2>
+        {isShowFilter && (
+        <div className="tabs-content">
+          <a className="tabs-content__item" href="#">Системное</a>
+          <a className="tabs-content__item active" href="#">Финансы</a>
+          <a className="tabs-content__item" href="#">Процессы</a>
+        </div>
+        )}
+        <div className="switch-calendar switch-calendar__light">
+          <div className="switch-calendar__light__month">{`${selectedDate.format('MMMM')}, ${selectedDate.format('YYYY')}`}</div>
+          <div className="switch-calendar__light__arrow" />
+        </div>
+        <div className="history-list__wrapper">
+          <div className="history-list__title-str" />
+          <div className="history-list">
+            {activities.map((a) => (
+              <Activity activity={a} key={a.id} />
+            ))}
+            {/* <div className="pagination">
+              <span className="pagination__item pagination__item-prev disable" />
+              <span className="pagination__item active">1</span>
+              <a href="#" className="pagination__item">2</a>
+              <a href="#" className="pagination__item">3</a>
+              <a href="#" className="pagination__item">4</a>
+              <a href="#" className="pagination__item">5</a>
+              <a href="#" className="pagination__item pagination__item-next" />
+            </div> */}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+Logs.propTypes = {
+  onChangeLocation: PropTypes.func.isRequired,
+  locations: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  selectedLocationId: PropTypes.string,
+  selectedDate: PropTypes.shape().isRequired,
+  onChageMonth: PropTypes.func.isRequired,
+  activities: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  isShowFilter: PropTypes.bool.isRequired,
+};
+
+Logs.defaultProps = {
+  selectedLocationId: null,
+};
+
+
+export default Logs;

@@ -3,11 +3,11 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 import React from 'react';
 import PropTypes from 'prop-types';
-import Activity from './components/Activity';
+import Activity from '../../components/Activity/Activity';
 
 
 function ProfilePageManager({
-  user, onEdit, isEdit, activity,
+  user, onEdit, isEdit, activities,
 }) {
   return (
     <div className="content">
@@ -32,7 +32,7 @@ function ProfilePageManager({
         <h2 className="h2_common">Последние операции сотрудника</h2>
         <div className="history-list__wrapper">
           <div className="history-list">
-            {activity.map((a) => (
+            {activities.map((a) => (
               <Activity activity={a} key={a.id} />
             ))}
             {/*
@@ -184,7 +184,7 @@ ProfilePageManager.propTypes = {
   user: PropTypes.shape().isRequired,
   onEdit: PropTypes.func.isRequired,
   isEdit: PropTypes.bool.isRequired,
-  activity: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  activities: PropTypes.arrayOf(PropTypes.shape()).isRequired,
 };
 
 

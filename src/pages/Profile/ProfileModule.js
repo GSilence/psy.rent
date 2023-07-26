@@ -15,7 +15,7 @@ function ProfileModule({ history }) {
   const [bookings, setBookings] = useState([]);
   const [balance, setBalance] = useState([]);
   const [isEdit, setIsEdit] = useState(false);
-  const [activity, setActivity] = useState([]);
+  const [activities, setActivities] = useState([]);
 
   useEffect(() => {
     if (getRole() === 'client') {
@@ -31,7 +31,7 @@ function ProfileModule({ history }) {
       Promise.all([getUser(), getUserActivity()])
         .then((res) => {
           setUser(res[0] || {});
-          setActivity(res[1]?.data || []);
+          setActivities(res[1]?.data || []);
           setIsLoading(false);
         });
     }
@@ -78,7 +78,7 @@ function ProfileModule({ history }) {
         user={user}
         onEdit={onEdit}
         isEdit={isEdit}
-        activity={activity}
+        activities={activities}
       />
       )}
     </>

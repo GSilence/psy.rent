@@ -9,19 +9,32 @@ import Cookies from 'universal-cookie';
 import { withRouter } from 'react-router';
 import PropTypes from 'prop-types';
 import { routes } from '../../utils/routes';
+import getRole from '../../utils/getRole';
 
 
 const cookies = new Cookies();
 function Sidebar({ history }) {
-  const buttons = [
-    { route: routes.profile, name: 'Профиль' },
-    { route: routes.calendar, name: 'Календарь' },
-    { route: routes.payment, name: 'Платежи за день' },
-    { route: routes.location, name: 'Помещения' },
-    { route: routes.users, name: 'Пользователи' },
-    { route: routes.logs, name: 'Статистика и логи' },
-    { route: routes.support, name: 'Поддержка' },
-  ];
+  let buttons = [];
+  if (getRole() === 'client') {
+    buttons = [
+      { route: routes.profile, name: 'Профиль' },
+      { route: routes.calendar, name: 'Бронирования' },
+      { route: routes.logs, name: 'История' },
+      { route: routes.support, name: 'Поддержка' },
+    ];
+  }
+  if (getRole() === 'manager') {
+    buttons = [
+      { route: routes.profile, name: 'Профиль' },
+      { route: routes.calendar, name: 'Календарь' },
+      { route: routes.payment, name: 'Платежи за день' },
+      { route: routes.location, name: 'Помещения' },
+      { route: routes.users, name: 'Пользователи' },
+      { route: routes.logs, name: 'Статистика и логи' },
+      { route: routes.support, name: 'Поддержка' },
+    ];
+  }
+
 
   const handleButtonClick = (route) => history.push(route);
   const pathname = get(history, 'location.pathname', '');

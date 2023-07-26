@@ -238,8 +238,8 @@ function parseBalance(object) {
   return {
     id: get(object, 'id'),
     user: parseUser(get(object, 'user_id', {})),
-    location: parseLocation(get(object, 'location_id', {})),
     sum: get(object, 'sum'),
+    ...parseLocation(get(object, 'location_id', {})),
   };
 }
 
