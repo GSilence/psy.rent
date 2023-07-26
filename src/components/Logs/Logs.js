@@ -1,90 +1,116 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable react/button-has-type */
-/* eslint-disable jsx-a11y/control-has-associated-label */
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import Activity from '../Activity/Activity';
+import { get } from 'lodash';
+import { withRouter } from 'react-router';
+import dayjs from 'dayjs';
+import getRole from '../../utils/getRole';
+import LogsPage from './LogsPage';
+import { getUserBalance, getUserActivity, getLocations } from '../../utils/http';
+import { routes } from '../../utils/routes';
 
 
-function Logs({
-  onChangeLocation, locations, selectedLocationId, selectedDate, onChageMonth, activities, isShowFilter,
-}) {
+function Logs({ history }) {
+  const [isLoading, setIsLoading] = useState(true);
+  const [locations, setLocations] = useState([]);
+  const [selectedDate, setSelectedDate] = useState(dayjs());
+  const [activities, setActivity] = useState([]);
+  const [selectedLocationId, setSelectedLocationId] = useState(null);
+  const [paginationTotal, setPaginationTotal] = useState(1);
+  const [paginationCurrent, setPaginationCurrent] = useState(1);
+  const [isShowFilter, setIsShowFilter] = useState(false);
+
+  useEffect(() => {
+    const pathname = get(history, 'location.pathname', '');
+    if (pathname === routes.logs && getRole() === 'manager') {
+      setIsShowFilter(true);
+    }
+    if (getRole() === 'client') {
+      getUserBalance()
+        .then((results) => {
+          setLocations(results.data);
+          const location = results.data[0]?.id;
+          if (location) {
+            const monthYear = dayjs().format('YYYY-MM');
+            getUserActivity({ monthYear, location })
+              .then((res) => {
+                setSelectedLocationId(location);
+                setActivity(res.data || []);
+                setSelectedDate(dayjs());
+                setIsLoading(false);
+              });
+          }
+        });
+    }
+    if (getRole() === 'manager') {
+      getLocations()
+        .then((results) => {
+          setLocations(results.data);
+          const locationId = results.data[0]?.id;
+          if (locationId) {
+            const monthYear = dayjs().format('YYYY-MM');
+            getUserActivity({ monthYear, locationId })
+              .then((res) => {
+                setSelectedLocationId(locationId);
+                setActivity(res.data || []);
+                setSelectedDate(dayjs());
+                setIsLoading(false);
+              });
+          }
+        });
+    }
+  }, []);
+
+  const onChageMonth = (newDate) => {
+    setIsLoading(true);
+    const monthYear = newDate.format('YYYY-MM');
+    getUserActivity({ monthYear, location: selectedLocationId })
+      .then((res) => {
+        setActivity(res.data || []);
+        setSelectedDate(newDate);
+        setIsLoading(false);
+      });
+  };
+
+  const onChangeLocation = (newLocationId) => {
+    setIsLoading(true);
+    const monthYear = selectedDate.format('YYYY-MM');
+    getUserActivity({ monthYear, location: newLocationId })
+      .then((res) => {
+        setActivity(res.data || []);
+        setSelectedLocationId(newLocationId);
+        setIsLoading(false);
+      });
+  };
+
+  const onPaginationClick = (paginationValue) => {
+    if (paginationValue === 'left') {
+      console.log('left');
+    }
+    if (paginationValue === 'right') {
+      console.log('right');
+    }
+    console.log(paginationValue);
+  };
+
   return (
-    <div className="content">
-      <div className="content-wrapper">
-        <div className="profile-wrapper">
-          <div className="statistics-menu">
-            <h2 className="h2_common">Выберите адрес</h2>
-            <div className="subcontent-menu">
-              {locations.map((location) => (
-                <div
-                  className={`subcontent-menu__adress ${selectedLocationId === location.id ? 'active' : ''}`}
-                  key={location.id}
-                  onClick={() => onChangeLocation(location.id)}
-                >
-                  <div className="subcontent-menu__img">
-                    <img src={location.logo?.urlLink} alt="Вознесенский" />
-                  </div>
-                  <div className="subcontent-menu__title">
-                    <h3>{location.address}</h3>
-                    <div className="work-time">{`с ${location.timeFrom} до ${location.timeTo}`}</div>
-                    {location.sum && <div className={`balance-user ${location.sum > 0 ? 'balance_up' : 'balance_down'}`}>{`${location.sum}₽`}</div>}
-                  </div>
-                  <button className="subcontent-menu__action" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        <h2 className="h2_common">История операций</h2>
-        {isShowFilter && (
-        <div className="tabs-content">
-          <a className="tabs-content__item" href="#">Системное</a>
-          <a className="tabs-content__item active" href="#">Финансы</a>
-          <a className="tabs-content__item" href="#">Процессы</a>
-        </div>
-        )}
-        <div className="switch-calendar switch-calendar__light">
-          <div className="switch-calendar__light__month">{`${selectedDate.format('MMMM')}, ${selectedDate.format('YYYY')}`}</div>
-          <div className="switch-calendar__light__arrow" />
-        </div>
-        <div className="history-list__wrapper">
-          <div className="history-list__title-str" />
-          <div className="history-list">
-            {activities.map((a) => (
-              <Activity activity={a} key={a.id} />
-            ))}
-            {/* <div className="pagination">
-              <span className="pagination__item pagination__item-prev disable" />
-              <span className="pagination__item active">1</span>
-              <a href="#" className="pagination__item">2</a>
-              <a href="#" className="pagination__item">3</a>
-              <a href="#" className="pagination__item">4</a>
-              <a href="#" className="pagination__item">5</a>
-              <a href="#" className="pagination__item pagination__item-next" />
-            </div> */}
-          </div>
-        </div>
-      </div>
-    </div>
+    <LogsPage
+      locations={locations}
+      selectedLocationId={selectedLocationId}
+      selectedDate={selectedDate}
+      activities={activities}
+      onChageMonth={onChageMonth}
+      onChangeLocation={onChangeLocation}
+      isShowFilter={isShowFilter}
+      onPaginationClick={onPaginationClick}
+      paginationTotal={paginationTotal}
+      paginationCurrent={paginationCurrent}
+    />
   );
 }
 
 
 Logs.propTypes = {
-  onChangeLocation: PropTypes.func.isRequired,
-  locations: PropTypes.arrayOf(PropTypes.shape()).isRequired,
-  selectedLocationId: PropTypes.string,
-  selectedDate: PropTypes.shape().isRequired,
-  onChageMonth: PropTypes.func.isRequired,
-  activities: PropTypes.arrayOf(PropTypes.shape()).isRequired,
-  isShowFilter: PropTypes.bool.isRequired,
+  history: PropTypes.shape().isRequired,
 };
 
-Logs.defaultProps = {
-  selectedLocationId: null,
-};
-
-
-export default Logs;
+export default withRouter(Logs);
