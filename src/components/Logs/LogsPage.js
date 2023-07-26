@@ -49,8 +49,13 @@ function LogsPage({
         )}
         <div className="switch-calendar switch-calendar__light">
           <div className="switch-calendar__light__month">{`${selectedDate.format('MMMM')}, ${selectedDate.format('YYYY')}`}</div>
-          <div className="switch-calendar__light__arrow" />
+          <div className="switch-calendar__light__button">
+            <div className="switch-calendar__light__button__left" onClick={() => onChageMonth(selectedDate.add(-1, 'M'))} />
+            <div className="switch-calendar__light__button__calendar" />
+            <div className="switch-calendar__light__button__right" onClick={() => onChageMonth(selectedDate.add(1, 'M'))} />
+          </div>
         </div>
+        {activities.length > 0 && (
         <div className="history-list__wrapper">
           <div className="history-list__title-str" />
           <div className="history-list">
@@ -73,6 +78,7 @@ function LogsPage({
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

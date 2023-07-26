@@ -819,7 +819,7 @@ table {
   line-height: 24px;
   font-weight: 600;
 }
-.switch-calendar__light__arrow {
+.switch-calendar__light__button {
   margin: 0 24px 0 0;
   line-height: 24px;
   font-weight: 600;
@@ -827,32 +827,33 @@ table {
   flex-wrap: wrap;
   align-items: center;
   position: relative;
-  background-image: url(../images/icon-calendar.svg);
+}
+.switch-calendar__light__button__left {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  background-image: url(../images/arrow-left.svg);
+  background-size: 8px auto;
   background-position: 50% 50%;
   background-repeat: no-repeat;
-  background-size: 16px auto;
+}
+.switch-calendar__light__button__calendar {
+  width: 24px;
+  height: 24px;
   cursor: pointer;
+  background-image: url(../images/icon-calendar.svg);
+  background-size: 16px auto;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
 }
-.switch-calendar__light__arrow::after {
-  content: "";
-  display: block;
+.switch-calendar__light__button__right {
   width: 24px;
   height: 24px;
-  margin: 0 0 0 32px;
+  cursor: pointer;
   background-image: url(../images/arrow-right.svg);
-  background-position: 50%;
-  background-repeat: no-repeat;
   background-size: 8px auto;
-}
-.switch-calendar__light__arrow::before {
-  content: "";
-  display: block;
-  width: 24px;
-  height: 24px;
-  background-image: url(../images/arrow-left.svg);
-  background-position: 50%;
+  background-position: 50% 50%;
   background-repeat: no-repeat;
-  background-size: 8px auto;
 }
 
 .history-list {

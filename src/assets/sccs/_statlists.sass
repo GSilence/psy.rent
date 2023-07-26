@@ -8,37 +8,28 @@
 			margin: 0 16px 0 0
 			line-height: 24px
 			font-weight: 600
-		&__arrow
+		&__button
 			margin: 0 24px 0 0
 			line-height: 24px
 			font-weight: 600
 			+flexible
 			align-items: center
 			position: relative
-			background-image: url(../images/icon-calendar.svg)
-			background-position: 50% 50%
-			background-repeat: no-repeat
-			background-size: 16px auto
-			cursor: pointer
-			&::after
-				content: ""
-				display: block
+			&__left
 				width: 24px
 				height: 24px
-				margin: 0 0 0 32px
-				background-image: url(../images/arrow-right.svg)
-				background-position: 50%
-				background-repeat: no-repeat
-				background-size: 8px auto
-			&::before
-				content: ""
-				display: block
+				cursor: pointer
+				@include background("../images/arrow-left.svg", 8px, auto, 50%, 50%)
+			&__calendar
 				width: 24px
 				height: 24px
-				background-image: url(../images/arrow-left.svg)
-				background-position: 50%
-				background-repeat: no-repeat
-				background-size: 8px auto
+				cursor: pointer
+				@include background("../images/icon-calendar.svg", 16px, auto, 50%, 50%)
+			&__right
+				width: 24px
+				height: 24px
+				cursor: pointer
+				@include background("../images/arrow-right.svg", 8px, auto, 50%, 50%)
 
 .history-list
 	font-size: 1em
