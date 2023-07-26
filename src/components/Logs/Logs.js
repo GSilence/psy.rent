@@ -9,6 +9,7 @@ import { getUserBalance, getUserActivity, getLocations } from '../../utils/http'
 import { routes } from '../../utils/routes';
 
 
+const pageSize = 2;
 function Logs({ history }) {
   const [isLoading, setIsLoading] = useState(true);
   const [locations, setLocations] = useState([]);
@@ -19,43 +20,31 @@ function Logs({ history }) {
   const [paginationCurrent, setPaginationCurrent] = useState(1);
   const [isShowFilter, setIsShowFilter] = useState(false);
 
-  useEffect(() => {
+  useEffect(async () => {
     const pathname = get(history, 'location.pathname', '');
     if (pathname === routes.logs && getRole() === 'manager') {
       setIsShowFilter(true);
     }
+    let newLocations = [];
     if (getRole() === 'client') {
-      getUserBalance()
-        .then((results) => {
-          setLocations(results.data);
-          const location = results.data[0]?.id;
-          if (location) {
-            const monthYear = dayjs().format('YYYY-MM');
-            getUserActivity({ monthYear, location })
-              .then((res) => {
-                setSelectedLocationId(location);
-                setActivity(res.data || []);
-                setSelectedDate(dayjs());
-                setIsLoading(false);
-              });
-          }
-        });
+      const clientLocations = await getUserBalance();
+      newLocations = clientLocations.data;
     }
     if (getRole() === 'manager') {
-      getLocations()
-        .then((results) => {
-          setLocations(results.data);
-          const locationId = results.data[0]?.id;
-          if (locationId) {
-            const monthYear = dayjs().format('YYYY-MM');
-            getUserActivity({ monthYear, locationId })
-              .then((res) => {
-                setSelectedLocationId(locationId);
-                setActivity(res.data || []);
-                setSelectedDate(dayjs());
-                setIsLoading(false);
-              });
-          }
+      const managerLocations = await getLocations();
+      newLocations = managerLocations.data;
+    }
+    setLocations(newLocations);
+    const location = newLocations[0]?.id;
+    if (location) {
+      const monthYear = dayjs().format('YYYY-MM');
+      getUserActivity({ monthYear, location, pageSize })
+        .then((res) => {
+          setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+          setSelectedLocationId(location);
+          setActivity(res.data || []);
+          setSelectedDate(dayjs());
+          setIsLoading(false);
         });
     }
   }, []);
@@ -63,8 +52,10 @@ function Logs({ history }) {
   const onChageMonth = (newDate) => {
     setIsLoading(true);
     const monthYear = newDate.format('YYYY-MM');
-    getUserActivity({ monthYear, location: selectedLocationId })
+    getUserActivity({ monthYear, location: selectedLocationId, pageSize })
       .then((res) => {
+        setPaginationCurrent(1);
+        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
         setActivity(res.data || []);
         setSelectedDate(newDate);
         setIsLoading(false);
@@ -74,8 +65,10 @@ function Logs({ history }) {
   const onChangeLocation = (newLocationId) => {
     setIsLoading(true);
     const monthYear = selectedDate.format('YYYY-MM');
-    getUserActivity({ monthYear, location: newLocationId })
+    getUserActivity({ monthYear, location: newLocationId, pageSize })
       .then((res) => {
+        setPaginationCurrent(1);
+        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
         setActivity(res.data || []);
         setSelectedLocationId(newLocationId);
         setIsLoading(false);
@@ -83,13 +76,26 @@ function Logs({ history }) {
   };
 
   const onPaginationClick = (paginationValue) => {
+    const monthYear = selectedDate.format('YYYY-MM');
+    let newPage = 1;
     if (paginationValue === 'left') {
-      console.log('left');
-    }
+      newPage = paginationCurrent - 1;
+    } else
     if (paginationValue === 'right') {
-      console.log('right');
+      newPage = paginationCurrent + 1;
+    } else {
+      newPage = paginationValue;
     }
-    console.log(paginationValue);
+    setIsLoading(true);
+    getUserActivity({
+      monthYear, location: selectedLocationId, pageSize, page: newPage - 1,
+    })
+      .then((res) => {
+        setPaginationCurrent(newPage);
+        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+        setActivity(res.data || []);
+        setIsLoading(false);
+      });
   };
 
   return (

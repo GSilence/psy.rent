@@ -58,14 +58,18 @@ function LogsPage({
               <Activity activity={a} key={a.id} />
             ))}
             <div className="pagination">
-              <span className={`pagination__item pagination__item-prev ${paginationCurrent === 1 ? 'disable' : ''}`} />
+              {paginationCurrent === 1 && <span className="pagination__item pagination__item-prev disable" />}
+              {paginationCurrent !== 1 && <a className="pagination__item pagination__item-prev" onClick={() => onPaginationClick('left')} />}
+
               {Array(paginationTotal).fill(0).map((_, index) => {
                 if (paginationCurrent === index + 1) {
                   return <span className="pagination__item active">{index + 1}</span>;
                 }
-                return <a href="#" className="pagination__item">{index + 1}</a>;
+                return <a className="pagination__item" onClick={() => onPaginationClick(index + 1)}>{index + 1}</a>;
               })}
-              <a href="#" className={`pagination__item pagination__item-next ${paginationCurrent === paginationTotal ? 'disable' : ''}`} />
+
+              {paginationCurrent === paginationTotal && <span className="pagination__item pagination__item-next disable" />}
+              {paginationCurrent !== paginationTotal && <a className="pagination__item pagination__item-next" onClick={() => onPaginationClick('right')} />}
             </div>
           </div>
         </div>
