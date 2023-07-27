@@ -72,7 +72,7 @@ function LocationPage({
                 <li><button className="action-common edit-data__delete" /></li>
               </ul>
             ))}
-            <div className="edit-data action-common" onClick={() => onSetRoomInEdit({})}>
+            <div className="edit-data action-common" onClick={() => onSetRoomInEdit({ roomCosts: [] })}>
               <div className="edit-room__plus">
                 <p>Добавить кабинет или зал</p>
               </div>

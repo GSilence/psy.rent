@@ -110,6 +110,18 @@ export function logout(values) {
 }
 
 // ----------------------------------------------------------------------------
+function parseRoomCost(object) {
+  if (!get(object, 'id')) {
+    return null;
+  }
+  return {
+    id: get(object, 'id'),
+    cost: get(object, 'cost'),
+    time: get(object, 'time'),
+    weekDay: get(object, 'weekDay'),
+  };
+}
+
 function parseRoom(object) {
   if (!get(object, 'id')) {
     return null;
@@ -117,7 +129,6 @@ function parseRoom(object) {
   return {
     id: get(object, 'id'),
     name: get(object, 'name'),
-    cost: get(object, 'cost', 0),
     type: get(object, 'type', 'room'),
     logo: parseFile(get(object, 'logo')),
     locationName: get(object, 'location_id.name', ''),
@@ -126,6 +137,7 @@ function parseRoom(object) {
     description: get(object, 'description'),
     orderIndex: get(object, 'orderIndex', 0),
     status: get(object, 'status'),
+    roomCosts: get(object, 'roomCost_ids', []).map((c) => parseRoomCost(c)),
   };
 }
 
@@ -318,5 +330,13 @@ export function editRoom(values) {
     .structure('room')
     .sendData('editRoom', { ...values, token: cookies.get('token') })
     .then((resp) => parseRoom(get(resp, 'result[0]', {})))
+    .catch(handleError);
+}
+
+export function editRoomCost(values) {
+  return api
+    .structure('roomCost')
+    .sendData('editRoomCost', values.map((v) => ({ ...v, token: cookies.get('token') })))
+    .then((resp) => get(resp, 'result', []).map((r) => parseRoomCost(r)))
     .catch(handleError);
 }

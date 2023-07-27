@@ -3,8 +3,11 @@ import { orderBy } from 'lodash';
 import LocationPage from './LocationPage';
 import RoomModal from './components/RoomModal';
 import LocationModal from './components/LocationModal';
-import { getLocations, editLocation, editRoom } from '../../utils/http';
+import {
+  getLocations, editLocation, editRoom, editRoomCost,
+} from '../../utils/http';
 import Loader from '../../components/Loader/Loader';
+import weekDays from '../../utils/weekDays';
 
 
 function LocationModule() {
@@ -44,6 +47,7 @@ function LocationModule() {
         objToSave[field] = document.getElementById(fieldName)?.value || null;
       }
     });
+    setIsLoading(true);
     editLocation(objToSave)
       .then((resp) => {
         if (!objToSave.id) {
@@ -53,6 +57,7 @@ function LocationModule() {
           setLocations(locations.map((l) => (l.id === objToSave.id ? ({ ...l, ...objToSave }) : l)));
         }
         setLoctionInEdit(null);
+        setIsLoading(false);
       });
   };
 
@@ -72,18 +77,42 @@ function LocationModule() {
         objToSave[field] = document.getElementById(fieldName)?.value || null;
       }
     });
+    const roomCosts = [];
+    weekDays.forEach((day) => {
+      const fieldId17 = `17:00-id-${day.value}`;
+      const fieldId18 = `18:00-id-${day.value}`;
+      const id17 = document.getElementById(fieldId17)?.value || null;
+      const id18 = document.getElementById(fieldId18)?.value || null;
+
+      const field17 = `17:00-${day.value}`;
+      const field18 = `18:00-${day.value}`;
+      const cost17 = document.getElementById(field17)?.value || null;
+      const cost18 = document.getElementById(field18)?.value || null;
+
+      roomCosts.push({
+        id: id17, time: '17:00', weekDay: day.value, cost: cost17,
+      });
+      roomCosts.push({
+        id: id18, time: '18:00', weekDay: day.value, cost: cost18,
+      });
+    });
+    setIsLoading(true);
     editRoom(objToSave)
       .then((resp) => {
-        if (!objToSave.id) {
-          setLocations(locations.map((l) => (l.id === selectedLocationId
-            ? ({ ...l, rooms: [...l.rooms, { ...objToSave, id: resp.id }] })
-            : l)));
-        } else {
-          setLocations(locations.map((l) => (l.id === selectedLocationId
-            ? ({ ...l, rooms: l.rooms.map((r) => (r.id === objToSave.id ? ({ ...r, ...objToSave }) : r)) })
-            : l)));
-        }
-        setRoomInEdit(null);
+        editRoomCost(roomCosts.map((r) => ({ ...r, room_id: resp.id })))
+          .then((newRoomCosts) => {
+            if (!objToSave.id) {
+              setLocations(locations.map((l) => (l.id === selectedLocationId
+                ? ({ ...l, rooms: [...l.rooms, { ...objToSave, id: resp.id, roomCosts: newRoomCosts }] })
+                : l)));
+            } else {
+              setLocations(locations.map((l) => (l.id === selectedLocationId
+                ? ({ ...l, rooms: l.rooms.map((r) => (r.id === objToSave.id ? ({ ...r, ...objToSave, roomCosts: newRoomCosts }) : r)) })
+                : l)));
+            }
+            setRoomInEdit(null);
+            setIsLoading(false);
+          });
       });
   };
 
@@ -108,6 +137,7 @@ function LocationModule() {
         room={roomInEdit}
         onCancelRoomInEdit={onCancelRoomInEdit}
         onSaveRoomInEdit={onSaveRoomInEdit}
+        selectedLocation={locations.find((l) => l.id === selectedLocationId)}
       />
       )}
       {isLoading && <Loader />}

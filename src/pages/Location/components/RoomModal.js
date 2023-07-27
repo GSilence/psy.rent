@@ -3,10 +3,11 @@
 /* eslint-disable jsx-a11y/control-has-associated-label */
 import React from 'react';
 import PropTypes from 'prop-types';
+import weekDays from '../../../utils/weekDays';
 
 
 function RoomModal({
-  room, onCancelRoomInEdit, onSaveRoomInEdit,
+  room, onCancelRoomInEdit, onSaveRoomInEdit, selectedLocation,
 }) {
   return (
     <>
@@ -63,6 +64,47 @@ function RoomModal({
               </div>
             </label>
           </div>
+          <div className="typical-form__label typical-form__price">
+            <span>Стоимость слотов</span>
+            <div className="price-row">
+              <div className="price-row__title">{`С ${selectedLocation.timeFrom} до 17:00`}</div>
+              {weekDays.map((day) => {
+                const roomCost = room.roomCosts.find((r) => r.time === '17:00' && r.weekDay === day.value);
+                return (
+                  <div className="price-row__item" key={day.value}>
+                    <input type="hidden" defaultValue={roomCost?.id} id={`17:00-id-${day.value}`} />
+                    <span>{day.label}</span>
+                    <input
+                      className="price-row__cell input-editable"
+                      type="number"
+                      placeholder="руб\час"
+                      defaultValue={roomCost?.cost}
+                      id={`17:00-${day.value}`}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+            <div className="price-row">
+              <div className="price-row__title">{`С 18:00 до ${selectedLocation.timeTo} `}</div>
+              {weekDays.map((day) => {
+                const roomCost = room.roomCosts.find((r) => r.time === '18:00' && r.weekDay === day.value);
+                return (
+                  <div className="price-row__item" key={day.value}>
+                    <input type="hidden" defaultValue={roomCost?.id} id={`18:00-id-${day.value}`} />
+                    <span>{day.label}</span>
+                    <input
+                      className="price-row__cell input-editable"
+                      type="number"
+                      placeholder="руб\час"
+                      defaultValue={room.roomCosts.find((r) => r.time === '18:00' && r.weekDay === day.value)?.cost}
+                      id={`18:00-${day.value}`}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
           <div className="yes-no">
             <button className="action-close btn btn_yes btn_rounded" onClick={onSaveRoomInEdit}>Сохранить</button>
             <button className="action-close btn btn_no btn_rounded" onClick={onCancelRoomInEdit}>Отменить</button>
@@ -77,6 +119,7 @@ RoomModal.propTypes = {
   room: PropTypes.shape().isRequired,
   onCancelRoomInEdit: PropTypes.func.isRequired,
   onSaveRoomInEdit: PropTypes.func.isRequired,
+  selectedLocation: PropTypes.shape().isRequired,
 };
 
 
