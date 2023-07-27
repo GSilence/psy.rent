@@ -1,3 +1,3 @@
-const weekDays = [{ value: 'mo', label: 'ПН' }, { value: 'tu', label: 'ВТ' }, { value: 'we', label: 'СР' }, { value: 'th', label: 'ЧТ' }, { value: 'fr', label: 'ПТ' }, { value: 'sa', label: 'Выходные' }];
+const weekDays = [{ value: '1', label: 'ПН' }, { value: '2', label: 'ВТ' }, { value: '3', label: 'СР' }, { value: '4', label: 'ЧТ' }, { value: '5', label: 'ПТ' }, { value: '6', label: 'Выходные' }];
 
 export default weekDays;

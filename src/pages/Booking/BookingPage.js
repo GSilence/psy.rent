@@ -47,12 +47,12 @@ function BookingPage({
                       {Array(7).fill(0).map((__, colIndex) => {
                         const date = Math.floor(((rowIndex * 7)) + colIndex - 6 + startDays);
                         if (date <= 0) {
-                          return <td><span className="date">&nbsp;</span></td>;
+                          return <td key={colIndex}><span className="date">&nbsp;</span></td>;
                         }
                         if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
-                          return <td><span className="date" active current>{date}</span></td>;
+                          return <td key={colIndex}><span className="date" active current>{date}</span></td>;
                         }
-                        return <td><span className="date" onClick={() => onSelectDate(date)}>{date}</span></td>;
+                        return <td key={colIndex}><span className="date" onClick={() => onSelectDate(date)}>{date}</span></td>;
                       })}
                     </tr>
                   );
@@ -126,7 +126,7 @@ function BookingPage({
                         <div className={`order-active order_${booking.type}`} onClick={() => onSelectBooking(booking)}>
                           <span>{booking.user?.shortName}</span>
                           <span className="order-title">{`${getBookingTypeName(booking.type)} (${booking.cost}₽)`}</span>
-                          <span>{`${booking.costOriginal}₽`}</span>
+                          {/* <span>{`${booking.costOriginal}₽`}</span> */}
                         </div>
                       </li>
                     );

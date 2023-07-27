@@ -25,6 +25,7 @@ function BookingModal({
     setDateEnd(date);
   };
 
+  const weekDay = booking.date.day().toString();
   return (
     <>
       <div className="shadow active" />
@@ -91,7 +92,14 @@ function BookingModal({
             {!booking.isMultipleRooms && (
             <label className="typical-form__label typical-form__label_50">
               <span>Индивидуальная стоимость (₽)</span>
-              <input className="typical-form__input input-editable" name="cost" type="number" id="form-cost" defaultValue={booking.cost} />
+              <input
+                className="typical-form__input input-editable"
+                name="cost"
+                type="number"
+                id="form-cost"
+                defaultValue={booking.cost
+                  || booking.selectedDaysAndRooms[0].room?.roomCosts.find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost}
+              />
             </label>
             )}
             {!booking.isMultipleRooms && (
@@ -115,22 +123,32 @@ function BookingModal({
           )}
           {booking.isMultipleRooms && (
           <div>
-            {booking.selectedDaysAndRooms.map((obj) => (
-              <div className="typical-form__2row" key={obj.room.id + obj.time} style={{ marginBottom: '0px' }}>
-                <label className="typical-form__label typical-form__label_20">
-                  <span>Помещение</span>
-                  <input className="typical-form__input" type="text" value={obj.room.name} disabled />
-                </label>
-                <label className="typical-form__label typical-form__label_20" style={{ width: '15%' }}>
-                  <span>Время</span>
-                  <input className="typical-form__input" type="text" value={obj.time} disabled />
-                </label>
-                <label className="typical-form__label typical-form__label_20" style={{ width: '40%' }}>
-                  <span>Индивидуальная стоимость (₽)</span>
-                  <input className="typical-form__input input-editable" name="cost" type="number" id={`form-cost-${obj.room.id}-${obj.time}`} defaultValue={booking.cost} />
-                </label>
-              </div>
-            ))}
+            {booking.selectedDaysAndRooms.map((obj) => {
+              const objTime = Number(obj.time.split(':')[0]);
+              const defaultCost = booking.cost || obj?.room?.roomCosts.find((r) => (objTime <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost;
+              return (
+                <div className="typical-form__2row" key={obj.room.id + obj.time} style={{ marginBottom: '0px' }}>
+                  <label className="typical-form__label typical-form__label_20">
+                    <span>Помещение</span>
+                    <input className="typical-form__input" type="text" value={obj.room.name} disabled />
+                  </label>
+                  <label className="typical-form__label typical-form__label_20" style={{ width: '15%' }}>
+                    <span>Время</span>
+                    <input className="typical-form__input" type="text" value={obj.time} disabled />
+                  </label>
+                  <label className="typical-form__label typical-form__label_20" style={{ width: '40%' }}>
+                    <span>Индивидуальная стоимость (₽)</span>
+                    <input
+                      className="typical-form__input input-editable"
+                      name="cost"
+                      type="number"
+                      id={`form-cost-${obj.room.id}-${obj.time}`}
+                      defaultValue={defaultCost}
+                    />
+                  </label>
+                </div>
+              );
+            })}
           </div>
           )}
           {!booking.isMultipleRooms && (
