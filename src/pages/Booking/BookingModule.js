@@ -1,6 +1,7 @@
 /* eslint-disable no-nested-ternary */
 import React, { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
+import Cookies from 'universal-cookie';
 import BookingPage from './BookingPage';
 import BookingModal from './components/BookingModal';
 import {
@@ -9,6 +10,7 @@ import {
 import Loader from '../../components/Loader/Loader';
 
 
+const cookies = new Cookies();
 function BookingModule() {
   const [isLoading, setIsLoading] = useState(true);
   const [bookings, setBookings] = useState([]);
@@ -103,19 +105,23 @@ function BookingModule() {
         .then((res) => {
           setUsers(res.data);
           setSelectedBooking({
-            ...booking,
             dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
             date: calendarPicker.selectedDate,
             isAuditorium: booking.room.type === 'auditorium',
+            isMultipleRooms: false,
+            selectedDaysAndRooms: [booking],
+            isEdit: true,
           });
           setIsLoading(false);
         });
     } else {
       setSelectedBooking({
-        ...booking,
         dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
         date: calendarPicker.selectedDate,
         isAuditorium: booking.room.type === 'auditorium',
+        isMultipleRooms: false,
+        selectedDaysAndRooms: [booking],
+        isEdit: true,
       });
     }
   };
@@ -143,9 +149,9 @@ function BookingModule() {
     setSelectedBooking({
       dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
       date: calendarPicker.selectedDate,
-      selectedDaysAndRooms,
       isAuditorium,
       isMultipleRooms,
+      selectedDaysAndRooms,
     });
   };
 
@@ -164,6 +170,7 @@ function BookingModule() {
       room = selectedLocation.rooms.find((r) => r.id === room);
     }
 
+    // новая бронь сразу нескольких помещений
     if (selectedBooking.isMultipleRooms) {
       const bookingsArray = [];
       selectedBooking.selectedDaysAndRooms.forEach((obj) => {
@@ -174,10 +181,9 @@ function BookingModule() {
           time: obj.time,
           cost: roomCost,
           dateString: selectedBooking.dateString,
-          date: selectedBooking.date.format('YYYY-MM-DD'),
-          costOriginal: obj.room.cost,
+          date: selectedBooking.date,
           user_id,
-          author_id: '',
+          token: cookies.get('token'),
           createDate: dayjs().format('YYYY-MM-DD'),
         });
       });
@@ -197,54 +203,31 @@ function BookingModule() {
           setSelectedDaysAndRooms([]);
           setIsLoading(false);
         });
-    }
-
-    const bookingObj = {
-      id,
-      room_id: room?.id || selectedBooking.selectedDaysAndRooms[0].room.id,
-      time: time || selectedBooking.selectedDaysAndRooms[0].time,
-      dateString: selectedBooking.dateString,
-      date: date || selectedBooking.date.format('YYYY-MM-DD'),
-      cost,
-      costOriginal: room?.cost || selectedBooking.selectedDaysAndRooms[0].room.cost,
-      user_id,
-      author_id: '',
-      createDate: id ? undefined : dayjs().format('YYYY-MM-DD'),
-      changeDate: dayjs().format('YYYY-MM-DD'),
-      comment,
-      isEdit: !!id,
-      editStatus: '',
-      parentBooking_id: selectedBooking.parentBooking,
-    };
-
-    if (!selectedBooking.isMultipleRooms && selectedBooking.isAuditorium) {
-      const bookingToSave = {
-        ...bookingObj,
-        type: 'group',
+    } else {
+      // Объект для бронирования/переноса одной брони
+      const bookingObj = {
+        id,
+        room_id: selectedBooking.selectedDaysAndRooms[0].room?.id,
+        time,
+        dateString: date,
+        date,
+        cost,
+        user_id,
+        token: cookies.get('token'),
+        createDate: id ? undefined : dayjs().format('YYYY-MM-DD'),
+        changeDate: dayjs().format('YYYY-MM-DD'),
+        comment,
+        isEdit: !!id,
+        editStatus: '',
+        parentBooking_id: selectedBooking.parentBooking,
       };
-      newBooking(bookingToSave)
-        .then((result) => {
-          let isError = false;
-          result.forEach((newBookingObj) => {
-            if (!newBookingObj.isError && newBookingObj.editStatus !== 'error') {
-              setBookings(id ? bookings.map((b) => (b.id === id ? newBookingObj : b)) : [...bookings, newBookingObj]);
-            } else {
-              isError = true;
-            }
-          });
-          setSelectedBooking(null);
-          setSelectedDaysAndRooms([]);
-          setIsLoading(false);
-        });
-    }
 
-    if (!selectedBooking.isMultipleRooms && !selectedBooking.isAuditorium) {
-      const bookingToSave = {
-        ...bookingObj,
-        type: selectedBooking.type || (isReserve ? 'reserv' : dateEnd ? 'regular' : 'normal'),
-        dateEnd: selectedBooking.dateEnd?.format('YYYY-MM-DD') || dateEnd,
-      };
-      if (!bookingToSave.dateEnd) {
+      // Создание и редактирование ЗАЛА
+      if (selectedBooking.isAuditorium) {
+        const bookingToSave = {
+          ...bookingObj,
+          type: 'group',
+        };
         newBooking(bookingToSave)
           .then((result) => {
             let isError = false;
@@ -259,8 +242,88 @@ function BookingModule() {
             setSelectedDaysAndRooms([]);
             setIsLoading(false);
           });
-      } else if (id) {
-        if (moveAll) {
+      } else {
+        const bookingToSave = {
+          ...bookingObj,
+          type: selectedBooking.type || (isReserve ? 'reserv' : dateEnd ? 'regular' : 'normal'),
+          dateEnd,
+        };
+
+        // если обычная разовая бронь (и создание, и редактирование)
+        if (!bookingToSave.dateEnd) {
+          newBooking(bookingToSave)
+            .then((result) => {
+              let isError = false;
+              result.forEach((newBookingObj) => {
+                if (!newBookingObj.isError && newBookingObj.editStatus !== 'error') {
+                  setBookings(id ? bookings.map((b) => (b.id === id ? newBookingObj : b)) : [...bookings, newBookingObj]);
+                } else {
+                  isError = true;
+                }
+              });
+              setSelectedBooking(null);
+              setSelectedDaysAndRooms([]);
+              setIsLoading(false);
+            });
+        } else if (!id) {
+          // создание новой недельной
+          const dateStringArray = [];
+          let dateStartCalc = dayjs(bookingToSave.date).add(7, 'd');
+          const dateEndCalc = dayjs(bookingToSave.dateEnd);
+          let safeCount = 0;
+          while (dateEndCalc.diff(dateStartCalc) >= 0 && safeCount < 100) {
+            dateStringArray.push(dateStartCalc.format('YYYY-MM-DD'));
+            dateStartCalc = dateStartCalc.add(7, 'd');
+            safeCount += 1;
+          }
+          getWeeklyBookings({
+            dateStringArray: dateStringArray.join(','), room: bookingObj.room_id, time: bookingObj.time, pageSize: 60,
+          })
+            .then((res) => {
+              let arrayToSave = [];
+              dateStringArray.forEach((dateString) => {
+                const existingBooking = res.data.find((b) => b.dateString === dateString && b.time === bookingToSave.time);
+                if (!existingBooking) {
+                  arrayToSave.push({
+                    ...bookingToSave,
+                    dateString,
+                    date: dayjs(dateString).format('YYYY-MM-DD'),
+                  });
+                }
+              });
+              newBooking(bookingToSave)
+                .then((result) => {
+                  let isError = false;
+                  if (!result[0].isError && result[0].editStatus !== 'error') {
+                    setBookings([...bookings, result[0]]);
+                    arrayToSave = arrayToSave.map((e) => ({ ...e, parentBooking_id: result[0].id }));
+                    newBooking(arrayToSave)
+                      .then((saveArrayRes) => {
+                        let isErrorArray = false;
+                        const arrayToAdd = [];
+                        saveArrayRes.forEach((newBookingArrayObj) => {
+                          if (!newBookingArrayObj.isError && newBookingArrayObj.editStatus !== 'error') {
+                            arrayToAdd.push(newBookingArrayObj);
+                          } else {
+                            isErrorArray = true;
+                          }
+                        });
+                        setBookings([...bookings, ...arrayToAdd]);
+                        setSelectedBooking(null);
+                        setSelectedDaysAndRooms([]);
+                        setIsLoading(false);
+                      });
+                  } else {
+                    isError = true;
+                  }
+                  setSelectedBooking(null);
+                  setSelectedDaysAndRooms([]);
+                  setIsLoading(false);
+                });
+              setIsLoading(false);
+            });
+        } else if (moveAll) {
+          // редактируем недельную. Переносим все
           const dateStringArray = [];
           const dateDiff = dayjs(bookingToSave.date).startOf('d').diff(selectedBooking.date.startOf('d'), 'd');
           let dateStartCalc = dayjs(bookingToSave.date);
@@ -282,6 +345,7 @@ function BookingModule() {
             .then((results) => {
               const bookingsToMove = [bookingToSave, ...results[1].data];
               const arrayToSave = [];
+              // добавить изменение цен
               dateStringArray.forEach((dateString) => {
                 const existingBooking = results[0].data.find((b) => b.dateString === dateString && b.time === bookingToSave.time);
                 if (!existingBooking) {
@@ -318,6 +382,7 @@ function BookingModule() {
                 });
             });
         } else {
+          // редактируем недельную. Переносим только одну
           newBooking({
             ...bookingToSave,
             type: isReserve ? 'reserv' : 'normal',
@@ -338,64 +403,6 @@ function BookingModule() {
               setIsLoading(false);
             });
         }
-      } else {
-        const dateStringArray = [];
-        let dateStartCalc = dayjs(bookingToSave.date).add(7, 'd');
-        const dateEndCalc = dayjs(bookingToSave.dateEnd);
-        let safeCount = 0;
-        while (dateEndCalc.diff(dateStartCalc) >= 0 && safeCount < 100) {
-          dateStringArray.push(dateStartCalc.format('YYYY-MM-DD'));
-          dateStartCalc = dateStartCalc.add(7, 'd');
-          safeCount += 1;
-        }
-        getWeeklyBookings({
-          dateStringArray: dateStringArray.join(','), room: bookingObj.room_id, time: bookingObj.time, pageSize: 60,
-        })
-          .then((res) => {
-            let arrayToSave = [];
-            dateStringArray.forEach((dateString) => {
-              const existingBooking = res.data.find((b) => b.dateString === dateString && b.time === bookingToSave.time);
-              if (!existingBooking) {
-                arrayToSave.push({
-                  ...bookingToSave,
-                  dateString,
-                  date: dayjs(dateString).format('YYYY-MM-DD'),
-                });
-              }
-            });
-            newBooking(bookingToSave)
-              .then((result) => {
-                let isError = false;
-
-                if (!result[0].isError && result[0].editStatus !== 'error') {
-                  setBookings([...bookings, result[0]]);
-                  arrayToSave = arrayToSave.map((e) => ({ ...e, parentBooking_id: result[0].id }));
-                  newBooking(arrayToSave)
-                    .then((saveArrayRes) => {
-                      let isErrorArray = false;
-                      const arrayToAdd = [];
-                      saveArrayRes.forEach((newBookingArrayObj) => {
-                        if (!newBookingArrayObj.isError && newBookingArrayObj.editStatus !== 'error') {
-                          arrayToAdd.push(newBookingArrayObj);
-                        } else {
-                          isErrorArray = true;
-                        }
-                      });
-                      setBookings([...bookings, ...arrayToAdd]);
-                      setSelectedBooking(null);
-                      setSelectedDaysAndRooms([]);
-                      setIsLoading(false);
-                    });
-                } else {
-                  isError = true;
-                }
-
-                setSelectedBooking(null);
-                setSelectedDaysAndRooms([]);
-                setIsLoading(false);
-              });
-            setIsLoading(false);
-          });
       }
     }
   };
