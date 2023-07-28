@@ -345,7 +345,6 @@ function BookingModule() {
             .then((results) => {
               const bookingsToMove = [bookingToSave, ...results[1].data];
               const arrayToSave = [];
-              // добавить изменение цен
               dateStringArray.forEach((dateString) => {
                 const existingBooking = results[0].data.find((b) => b.dateString === dateString && b.time === bookingToSave.time);
                 if (!existingBooking) {
@@ -353,6 +352,7 @@ function BookingModule() {
                   arrayToSave.push({
                     id: bookingToMove.id,
                     dateString,
+                    cost,
                     date: dayjs(dateString).format('YYYY-MM-DD'),
                     time: bookingToSave.time,
                   });
