@@ -59,6 +59,31 @@ function Activity({
       </div>
     );
   }
+  if (activity.type === 'Создание брони' || activity.type === 'Удаление брони') {
+    return (
+      <div className="history-list__item history-list__process">
+        <div className="history-list__info">
+          <span className="history-list__title">Событие</span>
+          <div className="history-list__info-1">
+            {activity.type}
+          </div>
+          <div className="history-list__info-2">
+            {`${activity.dateString} ${activity.time}`}
+          </div>
+        </div>
+        <div className="history-list__location">
+          <span className="history-list__title">Кабинет\зал</span>
+          <div className="history-list__location-1">{activity.locationName}</div>
+          <div className="history-list__location-2">{activity.roomName}</div>
+        </div>
+        <div className="history-list__time">
+          <span className="history-list__title">Дата и время</span>
+          <div className="history-list__time-1">{activity.bookingDateString}</div>
+          <div className="history-list__time-2">{activity.bookingTime}</div>
+        </div>
+      </div>
+    );
+  }
   return null;
 }
 

@@ -303,6 +303,10 @@ function parseActivity(object) {
     sum: get(object, 'sum'),
     userEmail: get(object, 'userEmail'),
     userPhone: get(object, 'userPhone'),
+    bookingDateString: get(object, 'bookingDateString'),
+    bookingTime: get(object, 'bookingTime'),
+    newBookingDateString: get(object, 'newBookingDateString'),
+    newBookingTime: get(object, 'newBookingTime'),
   };
 }
 

@@ -10,7 +10,7 @@ import { routes } from '../../utils/routes';
 import Loader from '../Loader/Loader';
 
 
-const pageSize = 2;
+const pageSize = 5;
 function Logs({ history }) {
   const [isLoading, setIsLoading] = useState(true);
   const [locations, setLocations] = useState([]);
