@@ -5,6 +5,7 @@
 /* eslint-disable react/button-has-type */
 import React from 'react';
 import PropTypes from 'prop-types';
+import dayjs from 'dayjs';
 import monthNames from '../../utils/monthNames';
 import getBookingTypeName from '../../utils/getBookingTypeName';
 
@@ -50,9 +51,9 @@ function BookingPage({
                           return <td key={colIndex}><span className="date">&nbsp;</span></td>;
                         }
                         if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
-                          return <td key={colIndex}><span className="date" active current>{date}</span></td>;
+                          return <td key={colIndex}><span className={`date active ${date === dayjs().date() ? 'current' : ''}`}>{date}</span></td>;
                         }
-                        return <td key={colIndex}><span className="date" onClick={() => onSelectDate(date)}>{date}</span></td>;
+                        return <td key={colIndex}><span className={`date ${isSameYearAndMonth && date === dayjs().date() ? 'current' : ''}`} onClick={() => onSelectDate(date)}>{date}</span></td>;
                       })}
                     </tr>
                   );
@@ -63,9 +64,9 @@ function BookingPage({
                       const date = Math.floor(((rowIndex * 7)) + colIndex - 6 + startDays);
                       if (date <= calendarPicker.days) {
                         if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
-                          return <td key={colIndex}><span className="date active current">{date}</span></td>;
+                          return <td key={colIndex}><span className={`date active ${date === dayjs().date() ? 'current' : ''}`}>{date}</span></td>;
                         }
-                        return <td key={colIndex}><span className="date" onClick={() => onSelectDate(date)}>{date}</span></td>;
+                        return <td key={colIndex}><span className={`date ${isSameYearAndMonth && date === dayjs().date() ? 'current' : ''}`} onClick={() => onSelectDate(date)}>{date}</span></td>;
                       }
                       return <td key={colIndex}><span className="date">&nbsp;</span></td>;
                     })}

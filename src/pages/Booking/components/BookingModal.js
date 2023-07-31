@@ -55,7 +55,7 @@ function BookingModal({
                 <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(365, 'd').format('YYYY-MM-DD'))}>Год</button>
                 <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(184, 'd').format('YYYY-MM-DD'))}>6 мес</button>
                 <label htmlFor="email" className="typical-form__label typical-form__label_3elm">
-                  <input className="typical-form__input input-editable" name="dateEnd" type="date" id="form-dateEnd" onChange={(e) => onDateEnd(e.target.value)} value={dateEnd} />
+                  <input style={{ backgroundImage: 'none', paddingRight: '12px' }} className="typical-form__input input-editable" name="dateEnd" type="date" id="form-dateEnd" onChange={(e) => onDateEnd(e.target.value)} value={dateEnd} />
                 </label>
               </div>
             </div>
@@ -115,7 +115,7 @@ function BookingModal({
           <div className="typical-form__2row">
             <label className="typical-form__label typical-form__label_50">
               <span>Дата</span>
-              <input className="typical-form__input input-editable" type="date" id="form-date" defaultValue={booking.dateString} />
+              <input style={{ backgroundImage: 'none', paddingRight: '12px' }} className="typical-form__input input-editable" type="date" id="form-date" defaultValue={booking.dateString} />
             </label>
             <label className="typical-form__label typical-form__label_50">
               <span>Время</span>

@@ -248,7 +248,6 @@ function BookingModule() {
           type: selectedBooking.type || (isReserve ? 'reserv' : dateEnd ? 'regular' : 'normal'),
           dateEnd,
         };
-
         // если обычная разовая бронь (и создание, и редактирование)
         if (!bookingToSave.dateEnd) {
           newBooking(bookingToSave)
@@ -256,7 +255,11 @@ function BookingModule() {
               let isError = false;
               result.forEach((newBookingObj) => {
                 if (!newBookingObj.isError && newBookingObj.editStatus !== 'error') {
-                  setBookings(id ? bookings.map((b) => (b.id === id ? newBookingObj : b)) : [...bookings, newBookingObj]);
+                  if (calendarPicker.selectedDate.format('YYYY-MM-DD') === bookingToSave.dateString) {
+                    setBookings(id ? bookings.map((b) => (b.id === id ? newBookingObj : b)) : [...bookings, newBookingObj]);
+                  } else if (calendarPicker.selectedDate.format('YYYY-MM-DD') !== bookingToSave.dateString && id) {
+                    setBookings(bookings.filter((b) => b.id !== id));
+                  }
                 } else {
                   isError = true;
                 }

@@ -1571,10 +1571,10 @@ table {
   background-color: #8ca473;
   color: #fff;
 }
-.table-calendar td span.active.current {
+.table-calendar td span.current {
   position: relative;
 }
-.table-calendar td span.active.current::after {
+.table-calendar td span.current::after {
   content: "";
   display: block;
   position: absolute;
@@ -1586,7 +1586,7 @@ table {
   background-color: #eebfac;
 }
 @media screen and (max-width: 720px) {
-  .table-calendar td span.active.current::after {
+  .table-calendar td span.current::after {
     right: 6px;
     top: 6px;
   }

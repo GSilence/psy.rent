@@ -10,6 +10,7 @@ import { withRouter } from 'react-router';
 import PropTypes from 'prop-types';
 import { routes } from '../../utils/routes';
 import { logout } from '../../utils/http';
+import getRole from '../../utils/getRole';
 
 
 const cookies = new Cookies();
@@ -27,13 +28,34 @@ function Header({ history }) {
       });
   };
 
+  let routeName = '';
+  if (getRole() === 'client') {
+    routeName = [
+      { route: routes.profile, name: 'Профиль' },
+      { route: routes.calendar, name: 'Бронирования' },
+      { route: routes.logs, name: 'История' },
+      { route: routes.support, name: 'Поддержка' },
+    ].find((r) => r.route === pathname)?.name;
+  }
+  if (getRole() === 'manager') {
+    routeName = [
+      { route: routes.profile, name: 'Профиль' },
+      { route: routes.calendar, name: 'Календарь' },
+      { route: routes.payment, name: 'Платежи за день' },
+      { route: routes.location, name: 'Помещения' },
+      { route: routes.users, name: 'Пользователи' },
+      { route: routes.logs, name: 'Статистика и логи' },
+      { route: routes.support, name: 'Поддержка' },
+    ].find((r) => r.route === pathname)?.name;
+  }
+
   if (!isVisible || !cookies.get('token')) {
     return null;
   }
   return (
     <div className="header-inside">
       <div className="header-inside__logo" />
-      <div className="header-inside__content">Управление календарем</div>
+      <div className="header-inside__content">{routeName}</div>
       <div className="send-money action-common" data-popup-data="jsdata__top-up-account"><a href="#" title="Пополнить счет" /></div>
       <ul className="sub-menu">
         <li className="stop-work"><a href="#" title="Остановить операции" /></li>
