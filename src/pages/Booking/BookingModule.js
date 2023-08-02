@@ -121,6 +121,7 @@ function BookingModule() {
         setBookings(res.data);
         setIsLoading(false);
         setCalendarPicker({ ...calendarPicker, selectedDate: newDate });
+        setSelectedDaysAndRooms([]);
       });
   };
 
@@ -350,6 +351,7 @@ function BookingModule() {
               });
               setSelectedBooking(null);
               setIsShowError(true);
+              setIsLoading(false);
             }
           });
       }
@@ -415,6 +417,7 @@ function BookingModule() {
                 });
                 setSelectedBooking(null);
                 setIsShowError(true);
+                setIsLoading(false);
               }
             });
         }
