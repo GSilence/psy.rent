@@ -8,11 +8,13 @@ import Password from './Password';
 import { routes } from '../../utils/routes';
 import { setPassword } from '../../utils/http';
 import Loader from '../../components/Loader/Loader';
+import Notification from '../../components/Notification/Notification';
 
 
 function PasswordModule({ history }) {
   const [isLoading, setIsLoading] = useState(false);
   const [code, setCode] = useState(null);
+  const [isShowError, setIsShowError] = useState(false);
 
   useEffect(() => {
     const setPasswordCode = get(history, 'location.pathname', '').split('/')[2];
@@ -24,15 +26,15 @@ function PasswordModule({ history }) {
     const passwordRepeat = document.getElementById('password-passwordRepeat')?.value || null;
 
     if (!password) {
-      console.log('error');
+      setIsShowError(true);
       return;
     }
     if (!passwordRepeat) {
-      console.log('error');
+      setIsShowError(true);
       return;
     }
     if (password !== passwordRepeat) {
-      console.log('error');
+      setIsShowError(true);
       return;
     }
     setIsLoading(true);
@@ -43,7 +45,7 @@ function PasswordModule({ history }) {
         }
         if (rsp.code === 'error') {
           setIsLoading(false);
-          console.log('error');
+          setIsShowError(true);
         }
       });
   };
@@ -55,6 +57,7 @@ function PasswordModule({ history }) {
         isLoading={isLoading}
       />
       {isLoading && <Loader />}
+      <Notification isError={isShowError} handleClose={setIsShowError} />
     </>
   );
 }

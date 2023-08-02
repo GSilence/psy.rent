@@ -1,8 +1,9 @@
 import React from 'react';
-import PropTypes from 'prop-types';
+// import PropTypes from 'prop-types';
 
 
-function UsersPage({ onSelectLocation, locations, selectedLocation }) {
+function UsersPage() {
+// function UsersPage({ onSelectLocation, locations, selectedLocation }) {
   return (
     <div>
       1
@@ -11,15 +12,15 @@ function UsersPage({ onSelectLocation, locations, selectedLocation }) {
 }
 
 
-UsersPage.propTypes = {
-  onSelectLocation: PropTypes.func.isRequired,
-  locations: PropTypes.arrayOf(PropTypes.shape()).isRequired,
-  selectedLocation: PropTypes.shape(),
-};
+// UsersPage.propTypes = {
+//   onSelectLocation: PropTypes.func.isRequired,
+//   locations: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+//   selectedLocation: PropTypes.shape(),
+// };
 
-UsersPage.defaultProps = {
-  selectedLocation: null,
-};
+// UsersPage.defaultProps = {
+//   selectedLocation: null,
+// };
 
 
 export default UsersPage;

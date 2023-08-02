@@ -176,7 +176,6 @@ function parseBooking(object) {
     costOriginal: get(object, 'costOriginal'),
     isError: get(object, 'isError', false),
     dateEnd: get(object, 'dateEnd', null) ? dayjs(get(object, 'dateEnd')) : null,
-    editStatus: get(object, 'editStatus'),
     dateString: get(object, 'dateString'),
     date: get(object, 'date', null) ? dayjs(get(object, 'date')) : null,
     parentBooking: get(object, 'parentBooking_id', null),
@@ -186,7 +185,7 @@ function parseBooking(object) {
 export function getBookings(searchData) {
   return api
     .structure('booking')
-    .getData('getBookings', searchData)
+    .getData('getBookings', { ...searchData, pageSize: 30 })
     .then((resp) => ({
       tableSize: get(resp, 'pageInfo.tableSize', 0),
       data: get(resp, 'payload', []).map((o) => parseBooking(o)),
@@ -342,5 +341,18 @@ export function editRoomCost(values) {
     .structure('roomCost')
     .sendData('editRoomCost', values.map((v) => ({ ...v, token: cookies.get('token') })))
     .then((resp) => get(resp, 'result', []).map((r) => parseRoomCost(r)))
+    .catch(handleError);
+}
+
+export function bookingInput(values) {
+  return api
+    .structure('bookingInput')
+    .sendData('bookingInput', values)
+    .then((resp) => get(resp, 'result', []).map((r) => ({
+      existingBookingId: get(r, 'existingBooking_id', null),
+      editBooking_id: get(r, 'editBooking_id', null),
+      newBooking_id: get(r, 'newBooking_id', null),
+      dateString: get(r, 'dateString', null),
+    })))
     .catch(handleError);
 }

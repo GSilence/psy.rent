@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import SupportPage from './SupportPage';
+import Loader from '../../components/Loader/Loader';
 
 
 function SupportModule() {
@@ -12,6 +13,7 @@ function SupportModule() {
   return (
     <>
       <SupportPage />
+      {isLoading && <Loader />}
     </>
   );
 }

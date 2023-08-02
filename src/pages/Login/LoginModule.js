@@ -10,12 +10,14 @@ import { routes } from '../../utils/routes';
 import {
   auth, register,
 } from '../../utils/http';
+import Notification from '../../components/Notification/Notification';
 
 
 const cookies = new Cookies();
 function LoginModule({ history }) {
   const [loading, setLoading] = useState(false);
   const [isLogin, setIsLogin] = useState(true);
+  const [isShowError, setIsShowError] = useState(false);
 
   useEffect(() => {
     if (cookies.get('token')) {
@@ -28,7 +30,7 @@ function LoginModule({ history }) {
     const password = document.getElementById('login-password')?.value || null;
 
     if (!email || !password) {
-      console.log('error');
+      setIsShowError(true);
       return;
     }
     setLoading(true);
@@ -42,7 +44,7 @@ function LoginModule({ history }) {
         }
         if (rsp.code === 'error') {
           setLoading(false);
-          console.log('error');
+          setIsShowError(true);
         }
       });
   };
@@ -53,7 +55,7 @@ function LoginModule({ history }) {
     const firstName = document.getElementById('register-firstName')?.value || null;
 
     if (!email || !phone || !firstName) {
-      console.log('error');
+      setIsShowError(true);
       return;
     }
     setLoading(true);
@@ -62,13 +64,12 @@ function LoginModule({ history }) {
     })
       .then((rsp) => {
         if (rsp.code === 'success') {
-          console.log('success');
           setLoading(false);
           setIsLogin(true);
         }
         if (rsp.code === 'error') {
           setLoading(false);
-          console.log('error');
+          setIsShowError(true);
         }
       });
   };
@@ -77,19 +78,25 @@ function LoginModule({ history }) {
 
   if (isLogin) {
     return (
-      <Login
-        onLogin={onLogin}
-        isLoading={loading}
-        switchPage={switchPage}
-      />
+      <>
+        <Login
+          onLogin={onLogin}
+          isLoading={loading}
+          switchPage={switchPage}
+        />
+        <Notification isError={isShowError} handleClose={setIsShowError} />
+      </>
     );
   }
   return (
-    <Register
-      onRegister={onRegister}
-      isLoading={loading}
-      switchPage={switchPage}
-    />
+    <>
+      <Register
+        onRegister={onRegister}
+        isLoading={loading}
+        switchPage={switchPage}
+      />
+      <Notification isError={isShowError} handleClose={setIsShowError} />
+    </>
   );
 }
 

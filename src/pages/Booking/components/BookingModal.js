@@ -6,12 +6,16 @@ import PropTypes from 'prop-types';
 
 
 function BookingModal({
-  booking, onSaveBooking, onCancelBooking, users, rooms, locationTimeOptions, onDeleteBooking,
+  booking, onSaveBooking, onCancelBooking, users, rooms, locationTimeOptions, onDeleteBooking, getEmptySlots,
 }) {
   const [isWeekly, setIsWeekly] = useState(false);
   const [dateEnd, setDateEnd] = useState(null);
+  const [bookingRoomId, setBookingRoomId] = useState(null);
+  const [bookingDate, setBookingDate] = useState(null);
 
   useEffect(() => {
+    setBookingRoomId(booking.selectedDaysAndRooms[0].room.id);
+    setBookingDate(booking.selectedDaysAndRooms[0].dateString);
     setIsWeekly(booking.isEdit && booking.selectedDaysAndRooms[0].dateEnd);
     setDateEnd(booking.isEdit && booking.selectedDaysAndRooms[0].dateEnd ? booking.selectedDaysAndRooms[0].dateEnd.format('YYYY-MM-DD') : null);
   }, []);
@@ -25,19 +29,43 @@ function BookingModal({
     setDateEnd(date);
   };
 
+  const onChangeRoom = (roomId) => {
+    setBookingRoomId(roomId);
+    getEmptySlots(bookingDate, roomId, booking.time);
+  };
+
+  const onChangeDate = (date) => {
+    setBookingDate(date);
+    getEmptySlots(date, bookingRoomId, booking.time);
+  };
+
   const weekDay = booking.date.day().toString();
 
-  console.log(booking);
   return (
     <>
       <div className="shadow active" />
       <div className="modal-order modal-common show-block">
         <div className="modal-mobile">
           <div className="modal-common__header">
-            <h2>{booking.id ? 'Редактировать бронь' : 'Добавить бронь в выбранные слоты'}</h2>
+            <h2>{booking.isEdit ? 'Редактировать бронь' : 'Добавить бронь в выбранные слоты'}</h2>
             <button className="action-close btn__close" onClick={onCancelBooking} />
           </div>
-          {!booking.id && !booking.isAuditorium && !booking.isMultipleRooms && (
+
+          {!booking.isEdit && booking.isAuditorium && !booking.isMultipleRooms && (
+          <div className="typical-form__2row typical-form__switch">
+            <label className="typical-form__label typical-form__label_50">
+              <span>Вид бронирования</span>
+              <div className="switch-button switch-button__room">
+                <input className="typical-form__input switch-button-checkbox" type="checkbox" id="form-isAuditorium" />
+                <div className="switch-button-label">
+                  <div className="switch-button-label-span">Зал</div>
+                </div>
+              </div>
+            </label>
+          </div>
+          )}
+
+          {!booking.isEdit && !booking.isAuditorium && !booking.isMultipleRooms && (
           <div className="typical-form__2row typical-form__switch">
             <label className="typical-form__label typical-form__label_50">
               <span>Вид бронирования</span>
@@ -62,12 +90,32 @@ function BookingModal({
             )}
           </div>
           )}
+
+          {!booking.isEdit && <input className="typical-form__input input-editable" type="hidden" id="form-date" defaultValue={booking.dateString} />}
+          {!booking.isEdit && !booking.isMultipleRooms && <input className="typical-form__input input-editable" type="hidden" id={`form-time-${booking.selectedDaysAndRooms[0].id}`} defaultValue={booking.selectedDaysAndRooms[0].time} />}
+          {booking.isEdit
+          && (
+          <div className="typical-form__2row">
+            <label className="typical-form__label typical-form__label_50">
+              <span>Дата</span>
+              <input style={{ backgroundImage: 'none', paddingRight: '12px' }} className="typical-form__input input-editable" type="date" id="form-date" defaultValue={booking.dateString} onChange={(e) => onChangeDate(e.target.value)} />
+            </label>
+            <label className="typical-form__label typical-form__label_50">
+              <span>Время</span>
+              <select className="typical-form__input input-editable" id={`form-time-${booking.selectedDaysAndRooms[0].id}`} defaultValue={booking.selectedDaysAndRooms[0].time}>
+                {locationTimeOptions.map((u) => <option key={u} value={u.split('-')[0]}>{u}</option>)}
+              </select>
+            </label>
+          </div>
+          )}
+
+          {!booking.isEdit && !booking.isMultipleRooms && <input className="typical-form__input input-editable" type="hidden" id={`form-room-${booking.selectedDaysAndRooms[0].id}`} defaultValue={booking.selectedDaysAndRooms[0].room.id} />}
           {booking.isEdit
           && (
           <div className="typical-form__2row">
             <label className="typical-form__label typical-form__label_50">
               <span>Помещение</span>
-              <select className="typical-form__input input-editable" id="form-room" defaultValue={booking.selectedDaysAndRooms[0].room.id}>
+              <select className="typical-form__input input-editable" id={`form-room-${booking.selectedDaysAndRooms[0].id}`} defaultValue={booking.selectedDaysAndRooms[0].room.id} onChange={(e) => onChangeRoom(e.target.value)}>
                 {rooms.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
               </select>
             </label>
@@ -84,6 +132,7 @@ function BookingModal({
             )}
           </div>
           )}
+
           <div className="typical-form__2row">
             <label className="typical-form__label typical-form__label_50">
               <span>Пользователь</span>
@@ -98,33 +147,14 @@ function BookingModal({
                 className="typical-form__input input-editable"
                 name="cost"
                 type="number"
-                id="form-cost"
+                id={`form-cost-${booking.selectedDaysAndRooms[0].id}`}
                 defaultValue={booking.selectedDaysAndRooms[0].cost
                   || booking.selectedDaysAndRooms[0].room?.roomCosts.find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost}
               />
             </label>
             )}
-            {!booking.isMultipleRooms && (
-              <input type="hidden" id="form-id" defaultValue={booking.selectedDaysAndRooms[0].id} />
-            )}
           </div>
-          {!booking.isEdit && <input className="typical-form__input input-editable" type="hidden" id="form-date" defaultValue={booking.dateString} />}
-          {!booking.isEdit && <input className="typical-form__input input-editable" type="hidden" id="form-time" defaultValue={booking.selectedDaysAndRooms[0].time} />}
-          {booking.isEdit
-          && (
-          <div className="typical-form__2row">
-            <label className="typical-form__label typical-form__label_50">
-              <span>Дата</span>
-              <input style={{ backgroundImage: 'none', paddingRight: '12px' }} className="typical-form__input input-editable" type="date" id="form-date" defaultValue={booking.dateString} />
-            </label>
-            <label className="typical-form__label typical-form__label_50">
-              <span>Время</span>
-              <select className="typical-form__input input-editable" id="form-time" defaultValue={booking.selectedDaysAndRooms[0].time}>
-                {locationTimeOptions.map((u) => <option key={u} value={u.split('-')[0]}>{u}</option>)}
-              </select>
-            </label>
-          </div>
-          )}
+
           {booking.isMultipleRooms && (
           <div>
             {booking.selectedDaysAndRooms.map((obj) => {
@@ -135,10 +165,12 @@ function BookingModal({
                   <label className="typical-form__label typical-form__label_20">
                     <span>Помещение</span>
                     <input className="typical-form__input" type="text" value={obj.room.name} disabled />
+                    <input className="typical-form__input" type="hidden" value={obj.room.id} id={`form-room-${obj.id}`} />
                   </label>
                   <label className="typical-form__label typical-form__label_20" style={{ width: '15%' }}>
                     <span>Время</span>
                     <input className="typical-form__input" type="text" value={obj.time} disabled />
+                    <input className="typical-form__input" type="hidden" value={obj.time} id={`form-time-${obj.id}`} />
                   </label>
                   <label className="typical-form__label typical-form__label_20" style={{ width: '40%' }}>
                     <span>Индивидуальная стоимость (₽)</span>
@@ -146,7 +178,7 @@ function BookingModal({
                       className="typical-form__input input-editable"
                       name="cost"
                       type="number"
-                      id={`form-cost-${obj.room.id}-${obj.time}`}
+                      id={`form-cost-${obj.id}`}
                       defaultValue={defaultCost}
                     />
                   </label>
@@ -155,14 +187,16 @@ function BookingModal({
             })}
           </div>
           )}
+
           {!booking.isMultipleRooms && (
           <label className="typical-form__label">
             <span>Комментарий</span>
             <textarea className="typical-form__input" name="comment" placeholder="Комментарий" id="form-comment" defaultValue={booking.selectedDaysAndRooms[0].comment} />
           </label>
           )}
+
           <div className="modal-btns">
-            <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false)}>{booking.id ? 'Принять' : 'Создать'}</button>
+            <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false)}>{booking.isEdit ? 'Принять' : 'Создать'}</button>
             {booking.isEdit && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>Удалить бронь</button>}
             <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
             {!booking.isEdit && !booking.isAuditorium && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true)}>Зарезервировать</button>}
@@ -181,6 +215,7 @@ BookingModal.propTypes = {
   rooms: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   locationTimeOptions: PropTypes.arrayOf(PropTypes.string).isRequired,
   onDeleteBooking: PropTypes.func.isRequired,
+  getEmptySlots: PropTypes.func.isRequired,
 };
 
 // BookingModal.defaultProps = {
