@@ -32,47 +32,49 @@ function BookingPage({
               </ul>
             </div>
             <table className="table-calendar">
-              <tr>
-                <th>Пн</th>
-                <th>Вт</th>
-                <th>Ср</th>
-                <th>Чт</th>
-                <th>Пт</th>
-                <th>Сб</th>
-                <th>Вс</th>
-              </tr>
-              {Array(rows).fill(0).map((_, rowIndex) => {
-                if (rowIndex === 0) {
+              <tbody>
+                <tr>
+                  <th>Пн</th>
+                  <th>Вт</th>
+                  <th>Ср</th>
+                  <th>Чт</th>
+                  <th>Пт</th>
+                  <th>Сб</th>
+                  <th>Вс</th>
+                </tr>
+                {Array(rows).fill(0).map((_, rowIndex) => {
+                  if (rowIndex === 0) {
+                    return (
+                      <tr key={rowIndex}>
+                        {Array(7).fill(0).map((__, colIndex) => {
+                          const date = Math.floor(((rowIndex * 7)) + colIndex - 6 + startDays);
+                          if (date <= 0) {
+                            return <td key={colIndex}><span className="date">&nbsp;</span></td>;
+                          }
+                          if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
+                            return <td key={colIndex}><span className={`date active ${date === dayjs().date() ? 'current' : ''}`}>{date}</span></td>;
+                          }
+                          return <td key={colIndex}><span className={`date ${isSameYearAndMonth && date === dayjs().date() ? 'current' : ''}`} onClick={() => onSelectDate(date)}>{date}</span></td>;
+                        })}
+                      </tr>
+                    );
+                  }
                   return (
                     <tr key={rowIndex}>
                       {Array(7).fill(0).map((__, colIndex) => {
                         const date = Math.floor(((rowIndex * 7)) + colIndex - 6 + startDays);
-                        if (date <= 0) {
-                          return <td key={colIndex}><span className="date">&nbsp;</span></td>;
+                        if (date <= calendarPicker.days) {
+                          if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
+                            return <td key={colIndex}><span className={`date active ${date === dayjs().date() ? 'current' : ''}`}>{date}</span></td>;
+                          }
+                          return <td key={colIndex}><span className={`date ${isSameYearAndMonth && date === dayjs().date() ? 'current' : ''}`} onClick={() => onSelectDate(date)}>{date}</span></td>;
                         }
-                        if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
-                          return <td key={colIndex}><span className={`date active ${date === dayjs().date() ? 'current' : ''}`}>{date}</span></td>;
-                        }
-                        return <td key={colIndex}><span className={`date ${isSameYearAndMonth && date === dayjs().date() ? 'current' : ''}`} onClick={() => onSelectDate(date)}>{date}</span></td>;
+                        return <td key={colIndex}><span className="date">&nbsp;</span></td>;
                       })}
                     </tr>
                   );
-                }
-                return (
-                  <tr>
-                    {Array(7).fill(0).map((__, colIndex) => {
-                      const date = Math.floor(((rowIndex * 7)) + colIndex - 6 + startDays);
-                      if (date <= calendarPicker.days) {
-                        if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
-                          return <td key={colIndex}><span className={`date active ${date === dayjs().date() ? 'current' : ''}`}>{date}</span></td>;
-                        }
-                        return <td key={colIndex}><span className={`date ${isSameYearAndMonth && date === dayjs().date() ? 'current' : ''}`} onClick={() => onSelectDate(date)}>{date}</span></td>;
-                      }
-                      return <td key={colIndex}><span className="date">&nbsp;</span></td>;
-                    })}
-                  </tr>
-                );
-              })}
+                })}
+              </tbody>
             </table>
           </div>
           <div className="location">
