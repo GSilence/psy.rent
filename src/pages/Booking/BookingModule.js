@@ -1,6 +1,4 @@
-/* eslint-disable react/button-has-type */
-/* eslint-disable jsx-a11y/control-has-associated-label */
-/* eslint-disable no-nested-ternary */
+
 import React, { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import Cookies from 'universal-cookie';
@@ -11,6 +9,8 @@ import {
 } from '../../utils/http';
 import Loader from '../../components/Loader/Loader';
 import getNewId from '../../utils/getNewId';
+import Notification from '../../components/Notification/Notification';
+import BookingAlternativesModal from './components/BookingAlternativesModal';
 
 
 const cookies = new Cookies();
@@ -189,16 +189,17 @@ function BookingModule() {
     return returnObj;
   };
 
-  const confirmSave = (bookingsArray, isEdit) => {
+  const confirmSave = (bookingsArray) => {
+    const isEdit = !!bookingsArray[0].editBooking_id;
     bookingInput(bookingsArray)
       .then((result) => {
         let isError = false;
         let bookingsToState = [...bookings];
         result.forEach((newBookingObj) => {
-          const bookingToUpdate = parseBookingSave(newBookingObj, bookingsArray, isEdit || selectedBooking.isEdit);
+          const bookingToUpdate = parseBookingSave(newBookingObj, bookingsArray, isEdit);
           if (!newBookingObj.existingBookingId) {
             if (calendarPicker.selectedDate.format('YYYY-MM-DD') === newBookingObj.dateString) {
-              if (isEdit || selectedBooking.isEdit) {
+              if (isEdit) {
                 bookingsToState = bookingsToState.map((b) => (b.id === bookingToUpdate.id ? bookingToUpdate : b));
               } else {
                 bookingsToState.push(bookingToUpdate);
@@ -319,25 +320,26 @@ function BookingModule() {
             const busyDays = [];
             dateStringArray.forEach((dateString) => {
               const existingBooking = res.data.find((b) => b.dateString === dateString && b.time === time);
+              const bookObj = {
+                dateEnd,
+                dateString,
+                date: dayjs(dateString).format('YYYY-MM-DD'),
+                time,
+                user_id,
+                cost,
+                room_id: roomId,
+                token: cookies.get('token'),
+                changeDate: dayjs().format('YYYY-MM-DD'),
+                comment,
+                type: 'regular',
+                newBooking_id: dateString === date ? selectedBooking.selectedDaysAndRooms[0].id : getNewId(),
+                parentBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
+                isAuditorium: false,
+              };
               if (!existingBooking) {
-                bookingsArray.push({
-                  dateEnd,
-                  dateString,
-                  date: dayjs(dateString).format('YYYY-MM-DD'),
-                  time,
-                  user_id,
-                  cost,
-                  room_id: roomId,
-                  token: cookies.get('token'),
-                  changeDate: dayjs().format('YYYY-MM-DD'),
-                  comment,
-                  type: 'regular',
-                  newBooking_id: dateString === date ? selectedBooking.selectedDaysAndRooms[0].id : getNewId(),
-                  parentBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
-                  isAuditorium: false,
-                });
+                bookingsArray.push(bookObj);
               } else {
-                busyDays.push(dateString);
+                busyDays.push(bookObj);
               }
             });
 
@@ -388,22 +390,23 @@ function BookingModule() {
               const busyDays = [];
               dateStringArray.forEach((dateString) => {
                 const existingBooking = results[0].data.find((b) => b.dateString === dateString && b.time === time);
+                const bookingToMove = bookingsToMove.find((b) => dayjs(b.dateString).add(dateDiff, 'd').format('YYYY-MM-DD') === dateString);
+                const bookObj = {
+                  editBooking_id: bookingToMove.id,
+                  dateString,
+                  cost,
+                  date: dayjs(dateString).format('YYYY-MM-DD'),
+                  time,
+                  user_id,
+                  comment,
+                  room_id: roomId,
+                  dateEnd: dateEndCalc.format('YYYY-MM-DD'),
+                  type: 'regular',
+                };
                 if (!existingBooking) {
-                  const bookingToMove = bookingsToMove.find((b) => dayjs(b.dateString).add(dateDiff, 'd').format('YYYY-MM-DD') === dateString);
-                  bookingsArray.push({
-                    editBooking_id: bookingToMove.id,
-                    dateString,
-                    cost,
-                    date: dayjs(dateString).format('YYYY-MM-DD'),
-                    time,
-                    user_id,
-                    comment,
-                    room_id: roomId,
-                    dateEnd: dateEndCalc.format('YYYY-MM-DD'),
-                    type: 'regular',
-                  });
+                  bookingsArray.push(bookObj);
                 } else {
-                  busyDays.push(dateString);
+                  busyDays.push(bookObj);
                 }
               });
 
@@ -474,58 +477,14 @@ function BookingModule() {
       )}
       {isLoading && <Loader />}
       {isShowError && (
-        <>
-          <div className="shadow active" />
-          <div className="modal-create-user modal-common jsdata__top-up-account show-block">
-            <div className="modal-mobile">
-              <div className="modal-common__header">
-                <h2>Оповещение</h2>
-                <button className="action-close btn__close" onClick={() => setIsShowError(false)} />
-              </div>
-              <div className="typical-form__note">
-                <p>
-                  <strong>Внимание!</strong>
-                  {' '}
-                  Некоторые бронирования не удалось сохранить
-                </p>
-              </div>
-              {bookingsToSave.busy.length > 0 && (
-              <div>
-                <div>Занятые слоты</div>
-                <div>{bookingsToSave.busy.join(', ')}</div>
-              </div>
-              )}
-              <div className="modal-btns">
-                {bookingsToSave.busy.length > 0 && (<button className="action-close btn btn_yes btn_rounded" onClick={() => confirmSave(bookingsToSave.empty, true)}>Сохранить доступные</button>)}
-                <button className="action-close btn btn_yes btn_rounded" onClick={() => setIsShowError(false)}>Закрыть</button>
-              </div>
-            </div>
-          </div>
-        </>
+      <BookingAlternativesModal
+        onCloseAlternativesModal={() => { setIsShowError(false); setBookingsToSave({ empty: [], busy: [] }); }}
+        onSaveAlternativesModal={(saveArray) => confirmSave(saveArray)}
+        bookingsToSave={bookingsToSave}
+        selectedLocation={selectedLocation}
+      />
       )}
-      {isShowSuccess && (
-        <>
-          <div className="shadow active" />
-          <div className="modal-create-user modal-common jsdata__top-up-account show-block">
-            <div className="modal-mobile">
-              <div className="modal-common__header">
-                <h2>Оповещение</h2>
-                <button className="action-close btn__close" onClick={() => setIsShowSuccess(false)} />
-              </div>
-              <div className="typical-form__note">
-                <p>
-                  <strong>Внимание!</strong>
-                  {' '}
-                  Бронирования успешно сохранены
-                </p>
-              </div>
-              <div className="modal-btns">
-                <button className="action-close btn btn_yes btn_rounded" onClick={() => setIsShowSuccess(false)}>Закрыть</button>
-              </div>
-            </div>
-          </div>
-        </>
-      )}
+      <Notification isSuccess={isShowSuccess} handleClose={setIsShowSuccess} />
     </>
   );
 }
