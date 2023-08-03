@@ -117,21 +117,21 @@
 					border-radius: 50%
 					background-color: #8ca473
 					color: #fff
-				&.current
-					position: relative
-					&::after
-						content: ""
-						display: block
-						position: absolute
-						right: 9px
-						top: 8px
-						width: 4px
-						height: 4px
-						border-radius: 50%
-						background-color: #eebfac
-						@media screen and (max-width: 720px)
-							right: 6px
-							top: 6px
+					&.current
+						position: relative
+						&::after
+							content: ""
+							display: block
+							position: absolute
+							right: 9px
+							top: 8px
+							width: 4px
+							height: 4px
+							border-radius: 50%
+							background-color: #eebfac
+							@media screen and (max-width: 720px)
+								right: 6px
+								top: 6px
 		th
 			padding: 12px 0
 			font-weight: 600
@@ -652,6 +652,13 @@
 			border-bottom: 1px #2c2c2c dashed
 
 .typical-form
+	&__note
+		margin: 0 0 32px 0
+		padding: 24px
+		border-radius: 24px
+		background-color: #F4F3EC
+		p
+			margin: 0
 	h3
 		margin: 0 0 16px 0
 		font-size: 1em
@@ -662,6 +669,11 @@
 		+flexible
 		gap: 24px
 		margin: 0 0 24px 0
+	&__3row
+		+flexible
+		align-items: center
+		gap: 24px
+		margin: 0
 	&__input
 		display: block
 		width: 100%
@@ -712,6 +724,10 @@
 			width: auto
 			flex-grow: 1
 			margin: 0
+		&_3long
+			width: calc(30% - 24px)
+		&_3half
+			width: 40%
 	&__50
 		width: calc(50% - 6px)
 		@media screen and (max-width: 720px)
@@ -765,9 +781,22 @@
 			border-bottom: 1px #8ca473 solid
 			&:hover
 				border: 0
+.no-slots
+	color: #ea7a57
+.label-text
+	margin: 0
+	&__title
+		margin: 0 0 8px 0
+		font-weight: 600
+	&__sub
+		font-size: 0.875em
 .input-editable
 	position: relative
 	@include background("../images/edit.svg", 12px, auto, calc(100% - 16px), 50% )
+.input-arrow
+	position: relative
+	@include background("../images/arrow-bottom.svg", 12px, auto, calc(100% - 16px), 50% )
+	cursor: pointer
 .price-row
 	+flexible
 	align-items: flex-end
@@ -857,21 +886,25 @@
 			.switch-button-label-span
 				position: relative
 				margin: 0
-.switch-button__booked
-	&::before
-		content: "Еженедельная"
-.switch-button__room
-	&::before
-		content: "Кабинет"
-.switch-button__multi
-	&::before
-		content: "Навсегда"
-.switch-button__switch-space
-	&::before
-		content: "Зал"
-.switch-button__switch-deactive
-	&::before
-		content: "Деактивировать"
+	&__booked
+		&::before
+			content: "Еженедельная"
+	&__room
+		&::before
+			content: "Кабинет"
+	&__multi
+		&::before
+			content: "Навсегда"
+	&__switch-space
+		&::before
+			content: "Зал"
+	&__switch-deactive
+		&::before
+			content: "Деактивировать"
+	&__change
+		&::before
+			content: "Да"
+
 		
 
 

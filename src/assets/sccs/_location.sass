@@ -201,7 +201,6 @@
 		@media screen and (max-width: 1000px)
 			font-size: 1em
 	h4
-		margin: 0 0 32px 0
 		font-size: 1.125em
 		@media screen and (max-width: 1000px)
 			margin: 0
@@ -256,5 +255,45 @@
 			font-weight: 600
 			@media screen and (max-width: 1000px)
 				display: block
+	&__header
+		+flexible
+		align-items: center
+		width: 100%
+		margin: 0 0 24px 0
+	&__img
+		position: relative
+		width: 80px
+		height: auto
+		margin: 0 24px 0 0
+		border-radius: 50%
+		overflow: hidden
+		img
+			width: 100%
+		&:hover::after
+			content: ""
+			display: block
+			position: absolute
+			top: 0
+			left: 0
+			right: 0
+			z-index: 2
+			width: 80px
+			height: 80px
+			border-radius: 50%
+			background-color: rgba(0,0,0,.6)
+		&:hover::before
+			content: ""
+			display: block
+			position: absolute
+			top: 50%
+			left: 50%
+			z-index: 3
+			transform: translate(-50%,-50%)
+			width: 24px
+			height: 24px
+			@include background("../images/icon-edit-white.svg",18px, auto, 50%, 50%)
+				
+	&__title
+		width: calc( 100% - 104px )
 .location-block:last-child
 	margin: 0

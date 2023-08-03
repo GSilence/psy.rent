@@ -23,6 +23,8 @@
 			justify-content: space-between
 			gap: 48px
 			margin: 0 0 32px 0
+			&_nomargin
+				margin: 0 0 16px 0
 			h2
 				font-size: 1.375em
 				line-height: 32px
@@ -37,6 +39,35 @@
 			font-weight: 400
 		p
 			margin: 0 0 16px 0
+		
+		&__trigger
+			+flexible
+			align-items: center
+			gap: 8px
+			.trigger__title
+				font-size: 1.125em
+				font-weight: 600
+			.trigger-item
+				padding: 8px 16px
+				background-color: rgba(140, 164, 115,0.4)
+				color: #fff
+				cursor: pointer
+				border-radius: 16px
+				&.active, &:hover
+					background-color: rgba(140, 164, 115,1)
+
+		&__text-zone
+			p
+				margin: 0 0 16px 0
+			ol
+				list-style: outside decimal
+			ul
+				margin: 0 0 16px 24px
+				list-style: outside
+				li
+					line-height: 1.4
+					margin: 0 0 8px 0
+					list-style: inherit
 
 	// Под вопросом. Скорее всего, нужно будет удалить
 	&-delete
@@ -96,3 +127,35 @@
 	background-color: rgba(44, 44, 44, .6)
 	&.active
 		display: block
+
+.sliders
+	overflow: hidden
+	&-cab
+		+flexible
+		flex-wrap: nowrap
+		transition: transform 0.3s ease
+		white-space: nowrap
+		align-items: center
+		touch-action: none
+		user-select: none
+		touch-action: pan-y
+		.slide-cab-item
+			width: 340px
+			height: auto
+			margin: 0 24px 0 0
+			poiner-events: none
+
+.nav-dots-container
+	+flexible
+	align-items: center
+	justify-content: center
+	padding: 16px 0
+	.nav-dot
+		width: 16px
+		height: 16px
+		margin: 0 8px
+		border-radius: 50%
+		background-color: rgba(0,0,0,.3)
+		cursor: pointer
+		&.active
+			background-color: rgba(0,0,0,1)
