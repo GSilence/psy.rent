@@ -125,6 +125,19 @@ function BookingModule() {
       });
   };
 
+  const onSelectToday = () => {
+    setIsLoading(true);
+    const dateString = getProperDateString(dayjs().year(), dayjs().month() + 1, dayjs().date());
+    const newDate = dayjs(dateString);
+    getBookings({ dateString, location: selectedLocation?.id })
+      .then((res) => {
+        setBookings(res.data);
+        setIsLoading(false);
+        setCalendarPicker({ ...calendarPicker, selectedDate: newDate });
+        setSelectedDaysAndRooms([]);
+      });
+  };
+
   const onSelectBooking = async (booking) => {
     let usersList = users;
     if (usersList.length === 0) {
@@ -183,8 +196,8 @@ function BookingModule() {
       room: selectedLocation.rooms.find((r) => r.id === savedObj.room_id),
       user: users.find((u) => u.id === savedObj.user_id),
       isAuditorium: savedObj.isAuditorium,
-      dateEnd: dayjs(savedObj.dateEnd),
-      parentBooking: newBookingObj.parentBooking_id,
+      dateEnd: savedObj.dateEnd ? dayjs(savedObj.dateEnd) : null,
+      parentBooking: savedObj.parentBooking_id,
     };
     return returnObj;
   };
@@ -431,22 +444,49 @@ function BookingModule() {
   const onCancelBooking = () => {
     setSelectedBooking(null);
   };
-  const onDeleteBooking = () => {
+  const onDeleteBooking = async () => {
     setIsLoading(true);
-    bookingInput({
-      editBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
-      isDeleted: true,
-      token: cookies.get('token'),
-      changeDate: dayjs().format('YYYY-MM-DD'),
-    })
+    const moveAll = document.getElementById('form-move')?.checked || null;
+    const bookingsToDel = [
+      {
+        editBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
+        isDeleted: true,
+        token: cookies.get('token'),
+        changeDate: dayjs().format('YYYY-MM-DD'),
+      },
+    ];
+    if (moveAll) {
+      const futureBookinsRes = await getWeeklyBookings({
+        parentBooking: selectedBooking.selectedDaysAndRooms[0].parentBooking, pageSize: 30,
+      });
+      futureBookinsRes.data.forEach((b) => {
+        bookingsToDel.push(
+          {
+            editBooking_id: b.id,
+            isDeleted: true,
+            token: cookies.get('token'),
+            changeDate: dayjs().format('YYYY-MM-DD'),
+          },
+        );
+      });
+    }
+    bookingInput(bookingsToDel)
       .then(() => {
-        setBookings(bookings.filter((b) => b.id !== selectedBooking.selectedDaysAndRooms[0].id));
+        setBookings(bookings.filter((b) => !bookingsToDel.map((book) => book.editBooking_id).includes(b.id)));
         setSelectedBooking(null);
         setSelectedDaysAndRooms([]);
         setIsLoading(false);
       });
   };
 
+  let rooms = [];
+  if (selectedLocation && selectedBooking) {
+    if (selectedBooking.isAuditorium) {
+      rooms = selectedLocation.rooms.filter((r) => r.type === 'auditorium');
+    } else {
+      rooms = selectedLocation.rooms.filter((r) => r.type !== 'auditorium');
+    }
+  }
   return (
     <>
       <BookingPage
@@ -462,6 +502,7 @@ function BookingModule() {
         selectedDaysAndRooms={selectedDaysAndRooms}
         onSelectDaysAndRooms={onSelectDaysAndRooms}
         onBookClick={onBookClick}
+        onSelectToday={onSelectToday}
       />
       {selectedBooking && (
       <BookingModal
@@ -469,7 +510,7 @@ function BookingModule() {
         onSaveBooking={onSaveBooking}
         onCancelBooking={onCancelBooking}
         users={users}
-        rooms={selectedLocation.rooms}
+        rooms={rooms}
         locationTimeOptions={locationTimeOptions}
         onDeleteBooking={onDeleteBooking}
         getEmptySlots={getEmptySlots}

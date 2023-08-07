@@ -4,7 +4,10 @@ import './Loader.css';
 
 function Sidebar() {
   return (
-    <span className="loader" />
+    <>
+      <div className="shadow active" />
+      <span className="loader" style={{ zIndex: 101 }} />
+    </>
   );
 }
 

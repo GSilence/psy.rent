@@ -23,7 +23,7 @@ function BookingAlternativesModal({
       .then((res) => {
         const result = bookingsToSave.busy.map((b) => {
           const busyRooms = res.data.filter((r) => r.dateString === b.dateString && r.time === b.time).map((r) => r.room.id);
-          const emptyRooms = selectedLocation.rooms.filter((r) => !busyRooms.includes(r.id));
+          const emptyRooms = selectedLocation.rooms.filter((r) => !busyRooms.includes(r.id) && r.type !== 'auditorium');
           return { ...b, emptyRooms };
         });
         setDisplayData(result);

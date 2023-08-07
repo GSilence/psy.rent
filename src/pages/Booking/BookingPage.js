@@ -12,20 +12,23 @@ import getBookingTypeName from '../../utils/getBookingTypeName';
 
 function BookingPage({
   calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings,
-  onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick,
+  onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick, onSelectToday,
 }) {
   const startDays = (calendarPicker.firstDayDayOfWeek === 0 ? 1 : 8 - calendarPicker.firstDayDayOfWeek);
   const rows = 1 + Math.ceil((calendarPicker.days - startDays) / 7);
   const isSameYearAndMonth = calendarPicker.year === calendarPicker.selectedDate.year()
   && calendarPicker.month === calendarPicker.selectedDate.month();
-  const timeLength = selectedLocation ? selectedLocation.timeTo - selectedLocation.timeFrom + 1 : 0;
+  const timeLength = selectedLocation ? selectedLocation.timeTo - selectedLocation.timeFrom : 0;
   return (
     <div className="content">
       <div className="content-wrapper">
         <div className="client-header">
           <div className="table">
             <div className="table-title">
-              <span>{`${monthNames[calendarPicker.month]} ${calendarPicker.year}`}</span>
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <span>{`${monthNames[calendarPicker.month]} ${calendarPicker.year}`}</span>
+                <div className="go-today" style={{ marginTop: '5px', cursor: 'pointer' }} onClick={onSelectToday}>Сегодня</div>
+              </div>
               <ul className="month-navigation">
                 <li className="month-navigation__left" onClick={() => onChangeMonth(-1)} />
                 <li className="month-navigation__right" onClick={() => onChangeMonth(1)} />
@@ -164,6 +167,7 @@ BookingPage.propTypes = {
   selectedDaysAndRooms: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   onSelectDaysAndRooms: PropTypes.func.isRequired,
   onBookClick: PropTypes.func.isRequired,
+  onSelectToday: PropTypes.func.isRequired,
 };
 
 BookingPage.defaultProps = {
