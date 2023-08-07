@@ -128,12 +128,18 @@ function BookingModule() {
   const onSelectToday = () => {
     setIsLoading(true);
     const dateString = getProperDateString(dayjs().year(), dayjs().month() + 1, dayjs().date());
-    const newDate = dayjs(dateString);
     getBookings({ dateString, location: selectedLocation?.id })
       .then((res) => {
         setBookings(res.data);
         setIsLoading(false);
-        setCalendarPicker({ ...calendarPicker, selectedDate: newDate });
+        setCalendarPicker({
+          year: dayjs().year(),
+          month: dayjs().month(),
+          date: dayjs().date(),
+          days: dayjs().daysInMonth(),
+          firstDayDayOfWeek: dayjs(`${dayjs().year()}-${dayjs().month() + 1}-1`).day(),
+          selectedDate: dayjs(),
+        });
         setSelectedDaysAndRooms([]);
       });
   };
@@ -316,7 +322,7 @@ function BookingModule() {
         let dateStartCalc = dayjs(date).startOf('d');
         const dateEndCalc = dayjs(dateEnd).startOf('d');
         let safeCount = 0;
-        while (dateEndCalc.diff(dateStartCalc) >= 0 && safeCount < 100) {
+        while (dateEndCalc.diff(dateStartCalc, 'd') >= 0 && safeCount < 100) {
           dateStringArray.push(dateStartCalc.format('YYYY-MM-DD'));
           dateStartCalc = dateStartCalc.add(7, 'd');
           safeCount += 1;
@@ -398,12 +404,11 @@ function BookingModule() {
             }),
           ])
             .then((results) => {
-              const bookingsToMove = [{ id: selectedBooking.selectedDaysAndRooms[0].id, dateString: date }, ...results[1].data];
               const bookingsArray = [];
               const busyDays = [];
               dateStringArray.forEach((dateString) => {
                 const existingBooking = results[0].data.find((b) => b.dateString === dateString && b.time === time);
-                const bookingToMove = bookingsToMove.find((b) => dayjs(b.dateString).add(dateDiff, 'd').format('YYYY-MM-DD') === dateString);
+                const bookingToMove = results[1].data.find((b) => dayjs(b.dateString).add(dateDiff, 'd').format('YYYY-MM-DD') === dateString);
                 const bookObj = {
                   editBooking_id: bookingToMove.id,
                   dateString,
@@ -415,6 +420,7 @@ function BookingModule() {
                   room_id: roomId,
                   dateEnd: dateEndCalc.format('YYYY-MM-DD'),
                   type: 'regular',
+                  parentBooking_id: bookingToMove.parentBooking,
                 };
                 if (!existingBooking) {
                   bookingsArray.push(bookObj);

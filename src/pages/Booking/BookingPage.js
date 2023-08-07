@@ -116,6 +116,7 @@ function BookingPage({
                   const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
                   const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
                   const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
+                  const isDisabled = (!calendarPicker.selectedDate.isAfter(dayjs()) && !dayjs().isSame(calendarPicker.selectedDate, 'D')) || (dayjs().isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= dayjs().hour());
                   if (booking) {
                     if (booking.type === 'reserv') {
                       return (
@@ -137,10 +138,13 @@ function BookingPage({
                       </li>
                     );
                   }
-                  if (picked) {
-                    return <li className="calendar-list__cell pick" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index} />;
+                  if (!isDisabled) {
+                    if (picked) {
+                      return <li className="calendar-list__cell pick" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index} />;
+                    }
+                    return <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index} />;
                   }
-                  return <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index} />;
+                  return <li className="calendar-list__cell" style={{ cursor: 'initial' }} key={index} />;
                 })}
 
               </ul>

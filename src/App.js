@@ -35,12 +35,12 @@ export default function App() {
           <Switch>
             <Route key="login" path={routes.login} component={LoginModule} />
             <PrivateRoute path={routes.profile}><ProfileModule /></PrivateRoute>
-            <Route key="calendar" path={routes.calendar} component={BookingModule} />
-            <Route key="location" path={routes.location} component={LocationModule} />
-            <Route key="logs" path={routes.logs} component={LogsModule} />
-            <Route key="payment" path={routes.payment} component={PaymentModule} />
-            <Route key="support" path={routes.support} component={SupportModule} />
-            <Route key="users" path={routes.users} component={UsersModule} />
+            <PrivateRoute key="calendar" path={routes.calendar} component={BookingModule} />
+            <PrivateRoute key="location" path={routes.location} component={LocationModule} />
+            <PrivateRoute key="logs" path={routes.logs} component={LogsModule} />
+            <PrivateRoute key="payment" path={routes.payment} component={PaymentModule} />
+            <PrivateRoute key="support" path={routes.support} component={SupportModule} />
+            <PrivateRoute key="users" path={routes.users} component={UsersModule} />
             <Route path={routes.password} component={PasswordModule} />
             <Redirect exact from={routes.any} to={routes.login} />
           </Switch>
