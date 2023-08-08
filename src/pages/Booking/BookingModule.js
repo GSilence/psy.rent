@@ -260,6 +260,16 @@ function BookingModule() {
         const roomCost = document.getElementById(`form-cost-${obj.id}`).value || null;
         const roomTime = document.getElementById(`form-time-${obj.id}`).value || null;
         const roomId = document.getElementById(`form-room-${obj.id}`).value || null;
+        let type = 'normal';
+        if (!selectedBooking.isEdit) {
+          if (selectedBooking.isMultipleRooms) {
+            type = 'normal';
+          } else {
+            type = obj.room.type === 'auditorium' && isAuditorium ? 'group' : 'normal';
+          }
+        } else {
+          type = 'normal';
+        }
 
         bookingsArray.push({
           isReserve,
@@ -272,7 +282,7 @@ function BookingModule() {
           token: cookies.get('token'),
           changeDate: dayjs().format('YYYY-MM-DD'),
           comment,
-          type: obj.room.type === 'auditorium' && isAuditorium ? 'group' : 'normal',
+          type,
           editBooking_id: selectedBooking.isEdit ? obj.id : null,
           newBooking_id: selectedBooking.isEdit ? null : obj.id,
           isAuditorium,
@@ -497,10 +507,10 @@ function BookingModule() {
 
   let rooms = [];
   if (selectedLocation && selectedBooking) {
-    if (selectedBooking.isAuditorium) {
-      rooms = selectedLocation.rooms.filter((r) => r.type === 'auditorium');
+    if (selectedBooking.selectedDaysAndRooms[0].type === 'group') {
+      rooms = selectedLocation.rooms.filter((r) => r.type === 'auditorium' || r.id === selectedBooking.selectedDaysAndRooms[0].room.id);
     } else {
-      rooms = selectedLocation.rooms.filter((r) => r.type !== 'auditorium');
+      rooms = selectedLocation.rooms.filter((r) => r.type !== 'auditorium' || r.id === selectedBooking.selectedDaysAndRooms[0].room.id);
     }
   }
   return (
