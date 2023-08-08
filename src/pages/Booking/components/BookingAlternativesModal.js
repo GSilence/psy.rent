@@ -31,7 +31,6 @@ function BookingAlternativesModal({
       });
   }, []);
 
-
   const onSaveModal = () => {
     const resultArray = [...bookingsToSave.empty];
     bookingsToSave.busy.forEach((busy) => {

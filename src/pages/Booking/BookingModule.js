@@ -204,6 +204,9 @@ function BookingModule() {
       isAuditorium: savedObj.isAuditorium,
       dateEnd: savedObj.dateEnd ? dayjs(savedObj.dateEnd) : null,
       parentBooking: savedObj.parentBooking_id,
+      isReserve: savedObj.isReserve,
+      dateString: savedObj.dateString,
+      date: savedObj.dateString,
     };
     return returnObj;
   };
@@ -258,14 +261,8 @@ function BookingModule() {
         const roomTime = document.getElementById(`form-time-${obj.id}`).value || null;
         const roomId = document.getElementById(`form-room-${obj.id}`).value || null;
 
-        let type = 'normal';
-        if (isReserve) {
-          type = 'reserv';
-        } else if (obj.room.type === 'auditorium') {
-          type = 'group';
-        }
-
         bookingsArray.push({
+          isReserve,
           date,
           dateString: date,
           time: roomTime,
@@ -275,7 +272,7 @@ function BookingModule() {
           token: cookies.get('token'),
           changeDate: dayjs().format('YYYY-MM-DD'),
           comment,
-          type,
+          type: obj.room.type === 'auditorium' && isAuditorium ? 'group' : 'normal',
           editBooking_id: selectedBooking.isEdit ? obj.id : null,
           newBooking_id: selectedBooking.isEdit ? null : obj.id,
           isAuditorium,
@@ -288,6 +285,8 @@ function BookingModule() {
         .then((result) => {
           let isError = false;
           let bookingsToState = [...bookings];
+          const emptyBookings = [];
+          const busyBookings = [];
           result.forEach((newBookingObj) => {
             const bookingToUpdate = parseBookingSave(newBookingObj, bookingsArray, selectedBooking.isEdit);
             if (!newBookingObj.existingBookingId) {
@@ -301,8 +300,13 @@ function BookingModule() {
                 bookingsToState = bookingsToState.filter((b) => b.id !== bookingToUpdate.id);
               }
             } else {
+              busyBookings.push(bookingsArray.find((ba) => (selectedBooking.isEdit ? ba.editBooking_id : ba.newBooking_id) === bookingToUpdate.id));
               isError = true;
             }
+          });
+          setBookingsToSave({
+            empty: emptyBookings,
+            busy: busyBookings,
           });
           setBookings(bookingsToState);
           setSelectedBooking(null);
@@ -354,6 +358,7 @@ function BookingModule() {
                 newBooking_id: dateString === date ? selectedBooking.selectedDaysAndRooms[0].id : getNewId(),
                 parentBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
                 isAuditorium: false,
+                isReserve,
               };
               if (!existingBooking) {
                 bookingsArray.push(bookObj);
@@ -421,6 +426,7 @@ function BookingModule() {
                   dateEnd: dateEndCalc.format('YYYY-MM-DD'),
                   type: 'regular',
                   parentBooking_id: bookingToMove.parentBooking,
+                  isReserve: bookingToMove.isReserve,
                 };
                 if (!existingBooking) {
                   bookingsArray.push(bookObj);
@@ -453,28 +459,32 @@ function BookingModule() {
   const onDeleteBooking = async () => {
     setIsLoading(true);
     const moveAll = document.getElementById('form-move')?.checked || null;
-    const bookingsToDel = [
-      {
-        editBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
-        isDeleted: true,
-        token: cookies.get('token'),
-        changeDate: dayjs().format('YYYY-MM-DD'),
-      },
-    ];
+    const bookingsToDel = [];
     if (moveAll) {
       const futureBookinsRes = await getWeeklyBookings({
         parentBooking: selectedBooking.selectedDaysAndRooms[0].parentBooking, pageSize: 30,
       });
       futureBookinsRes.data.forEach((b) => {
-        bookingsToDel.push(
-          {
-            editBooking_id: b.id,
-            isDeleted: true,
-            token: cookies.get('token'),
-            changeDate: dayjs().format('YYYY-MM-DD'),
-          },
-        );
+        if (dayjs(b.dateString).isAfter(selectedBooking.date) || dayjs(b.dateString).isSame(selectedBooking.date, 'd')) {
+          bookingsToDel.push(
+            {
+              editBooking_id: b.id,
+              isDeleted: true,
+              token: cookies.get('token'),
+              changeDate: dayjs().format('YYYY-MM-DD'),
+            },
+          );
+        }
       });
+    } else {
+      bookingsToDel.push(
+        {
+          editBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
+          isDeleted: true,
+          token: cookies.get('token'),
+          changeDate: dayjs().format('YYYY-MM-DD'),
+        },
+      );
     }
     bookingInput(bookingsToDel)
       .then(() => {

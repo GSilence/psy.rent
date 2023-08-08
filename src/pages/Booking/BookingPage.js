@@ -118,11 +118,11 @@ function BookingPage({
                   const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
                   const isDisabled = (!calendarPicker.selectedDate.isAfter(dayjs()) && !dayjs().isSame(calendarPicker.selectedDate, 'D')) || (dayjs().isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= dayjs().hour());
                   if (booking) {
-                    if (booking.type === 'reserv') {
+                    if (booking.isReserve) {
                       return (
                         <li className="calendar-list__cell" key={index}>
                           <div className="order-active order_reserv" onClick={() => onSelectBooking(booking)}>
-                            <span className="order-title">Резерв</span>
+                            <span className="order-title">{booking.type === 'normal' ? 'Резерв' : 'Еженед.'}</span>
                             <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
                           </div>
                         </li>
