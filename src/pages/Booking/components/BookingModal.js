@@ -42,7 +42,7 @@ function BookingModal({
 
   const weekDay = booking.date.day().toString();
 
-  const isDisabled = dayjs().isAfter(booking.date) || (dayjs().isSame(booking.date) && booking.date.hour() <= dayjs().hour());
+  const isDisabled = dayjs().startOf('d').isAfter(booking.date.startOf('d')) || (dayjs().isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= dayjs().hour());
 
   return (
     <>

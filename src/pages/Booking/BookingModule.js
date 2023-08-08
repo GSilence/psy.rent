@@ -405,7 +405,7 @@ function BookingModule() {
               dateStringArray: dateStringArray.join(','), room: roomId, time, pageSize: 30,
             }),
             getWeeklyBookings({
-              parentBooking: selectedBooking.selectedDaysAndRooms[0].parentBooking, pageSize: 30,
+              parentBooking: selectedBooking.selectedDaysAndRooms[0].parentBooking, pageSize: 30, date,
             }),
           ])
             .then((results) => {
@@ -462,7 +462,7 @@ function BookingModule() {
     const bookingsToDel = [];
     if (moveAll) {
       const futureBookinsRes = await getWeeklyBookings({
-        parentBooking: selectedBooking.selectedDaysAndRooms[0].parentBooking, pageSize: 30,
+        parentBooking: selectedBooking.selectedDaysAndRooms[0].parentBooking, pageSize: 30, date: selectedBooking.date.format('YYYY-MM-DD'),
       });
       futureBookinsRes.data.forEach((b) => {
         if (dayjs(b.dateString).isAfter(selectedBooking.date) || dayjs(b.dateString).isSame(selectedBooking.date, 'd')) {
