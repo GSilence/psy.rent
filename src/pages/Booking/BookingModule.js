@@ -214,6 +214,7 @@ function BookingModule() {
       isReserve: savedObj.isReserve,
       dateString: savedObj.dateString,
       date: savedObj.dateString,
+      isWasRegular: savedObj.isWasRegular,
     };
     return returnObj;
   };
@@ -297,6 +298,7 @@ function BookingModule() {
           isAuditorium,
           dateEnd: null,
           parentBooking_id: null,
+          isWasRegular: !!selectedBooking.selectedDaysAndRooms[0].parentBooking,
         });
       });
 
@@ -433,24 +435,26 @@ function BookingModule() {
               dateStringArray.forEach((dateString) => {
                 const existingBooking = results[0].data.find((b) => b.dateString === dateString && b.time === time);
                 const bookingToMove = results[1].data.find((b) => dayjs(b.dateString).add(dateDiff, 'd').format('YYYY-MM-DD') === dateString);
-                const bookObj = {
-                  editBooking_id: bookingToMove.id,
-                  dateString,
-                  cost,
-                  date: dayjs(dateString).format('YYYY-MM-DD'),
-                  time,
-                  user_id,
-                  comment,
-                  room_id: roomId,
-                  dateEnd: dateEndCalc.format('YYYY-MM-DD'),
-                  type: 'regular',
-                  parentBooking_id: bookingToMove.parentBooking,
-                  isReserve: bookingToMove.isReserve,
-                };
-                if (!existingBooking) {
-                  bookingsArray.push(bookObj);
-                } else {
-                  busyDays.push(bookObj);
+                if (bookingToMove) {
+                  const bookObj = {
+                    editBooking_id: bookingToMove.id,
+                    dateString,
+                    cost,
+                    date: dayjs(dateString).format('YYYY-MM-DD'),
+                    time,
+                    user_id,
+                    comment,
+                    room_id: roomId,
+                    dateEnd: dateEndCalc.format('YYYY-MM-DD'),
+                    type: 'regular',
+                    parentBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
+                    isReserve: bookingToMove.isReserve,
+                  };
+                  if (!existingBooking || existingBooking.id === bookingToMove.id) {
+                    bookingsArray.push(bookObj);
+                  } else {
+                    busyDays.push(bookObj);
+                  }
                 }
               });
 

@@ -130,7 +130,7 @@ function BookingPage({
                     }
                     return (
                       <li className="calendar-list__cell" key={index}>
-                        <div className={`order-active order_${booking.type}`} onClick={() => onSelectBooking(booking)}>
+                        <div className={`order-active order_${booking.type}`} style={{ backgroundColor: booking.isWasRegular ? 'yellow' : '' }} onClick={() => onSelectBooking(booking)}>
                           <span>{booking.user?.shortName}</span>
                           <span className="order-title">{`${getBookingTypeName(booking.type)} (${booking.cost}₽)`}</span>
                           {/* <span>{`${booking.costOriginal}₽`}</span> */}

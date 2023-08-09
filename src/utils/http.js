@@ -180,6 +180,7 @@ function parseBooking(object) {
     date: get(object, 'date', null) ? dayjs(get(object, 'date')) : null,
     parentBooking: get(object, 'parentBooking_id', null),
     isReserve: get(object, 'isReserve', false),
+    isWasRegular: get(object, 'isWasRegular', false),
   };
 }
 
