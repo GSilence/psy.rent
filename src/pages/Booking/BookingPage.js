@@ -144,7 +144,7 @@ function BookingPage({
                     }
                     return <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index} />;
                   }
-                  return <li className="calendar-list__cell" style={{ cursor: 'initial' }} key={index} />;
+                  return <li className="calendar-list__cell expired" style={{ cursor: 'initial', backgroundColor: '#bcbcbc' }} key={index} />;
                 })}
 
               </ul>

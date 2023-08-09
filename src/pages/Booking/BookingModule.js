@@ -180,6 +180,12 @@ function BookingModule() {
     }
     const isAuditorium = !!selectedDaysAndRooms.find((o) => o.room.type === 'auditorium');
     const isMultipleRooms = selectedDaysAndRooms.length > 1;
+    let isAllAuditorium = true;
+    selectedDaysAndRooms.forEach((r) => {
+      if (r.room.type !== 'auditorium') {
+        isAllAuditorium = false;
+      }
+    });
     setSelectedBooking({
       dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
       date: calendarPicker.selectedDate,
@@ -187,6 +193,7 @@ function BookingModule() {
       isEdit: false,
       isAuditorium,
       isMultipleRooms,
+      isAllAuditorium,
     });
   };
 
@@ -262,11 +269,13 @@ function BookingModule() {
         const roomId = document.getElementById(`form-room-${obj.id}`).value || null;
         let type = 'normal';
         if (!selectedBooking.isEdit) {
-          if (selectedBooking.isMultipleRooms) {
+          if (selectedBooking.isMultipleRooms && !selectedBooking.isAllAuditorium) {
             type = 'normal';
           } else {
             type = obj.room.type === 'auditorium' && isAuditorium ? 'group' : 'normal';
           }
+        } else if (selectedBooking.selectedDaysAndRooms[0].type === 'group') {
+          type = 'group';
         } else {
           type = 'normal';
         }
@@ -510,7 +519,7 @@ function BookingModule() {
     if (selectedBooking.selectedDaysAndRooms[0].type === 'group') {
       rooms = selectedLocation.rooms.filter((r) => r.type === 'auditorium' || r.id === selectedBooking.selectedDaysAndRooms[0].room.id);
     } else {
-      rooms = selectedLocation.rooms.filter((r) => r.type !== 'auditorium' || r.id === selectedBooking.selectedDaysAndRooms[0].room.id);
+      rooms = selectedLocation.rooms;
     }
   }
   return (
