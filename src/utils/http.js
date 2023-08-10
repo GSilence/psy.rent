@@ -1,5 +1,5 @@
 import { createBrowserHistory as createHistory } from 'history';
-import { get } from 'lodash';
+import { get, orderBy } from 'lodash';
 import dayjs from 'dayjs';
 import Cookies from 'universal-cookie';
 import api from './directualAPI/api';
@@ -14,24 +14,6 @@ function handleError(error) {
 }
 
 
-function parseUser(user) {
-  if (!get(user, 'id')) {
-    return null;
-  }
-  return {
-    id: get(user, 'id', null),
-    fullName: `${get(user, 'lastName', '')} ${get(user, 'firstName', '')} ${get(user, 'middleName', '')}`,
-    shortName: `${get(user, 'lastName', '')} ${Array.from(get(user, 'firstName', ''))[0]}. ${Array.from(get(user, 'middleName', ''))[0]}.`,
-    logoURL: get(user, 'logo_id.urlLink', null),
-    role: get(user, 'role', ''),
-    firstName: get(user, 'firstName', ''),
-    lastName: get(user, 'lastName', ''),
-    middleName: get(user, 'middleName'),
-    email: get(user, 'email'),
-    phone: get(user, 'phone'),
-  };
-}
-
 function parseFile(file) {
   if (!get(file, 'id')) {
     return null;
@@ -44,6 +26,98 @@ function parseFile(file) {
     size: get(file, 'size', null),
   };
 }
+
+function parseRoomCost(object) {
+  if (!get(object, 'id')) {
+    return null;
+  }
+  return {
+    id: get(object, 'id'),
+    cost: get(object, 'cost'),
+    time: get(object, 'time'),
+    weekDay: get(object, 'weekDay'),
+  };
+}
+
+function parseRoom(object) {
+  if (!get(object, 'id')) {
+    return null;
+  }
+  return {
+    id: get(object, 'id'),
+    name: get(object, 'name'),
+    type: get(object, 'type', 'room'),
+    logo: parseFile(get(object, 'logo')),
+    locationName: get(object, 'location_id.name', ''),
+    people: get(object, 'people'),
+    area: get(object, 'area'),
+    description: get(object, 'description'),
+    orderIndex: get(object, 'orderIndex', 0),
+    status: get(object, 'status'),
+    roomCosts: get(object, 'roomCost_ids', []).map((c) => parseRoomCost(c)),
+  };
+}
+
+function parseLocation(object) {
+  if (!get(object, 'id')) {
+    return null;
+  }
+  return {
+    id: get(object, 'id'),
+    name: get(object, 'name'),
+    address: get(object, 'address'),
+    timeTo: get(object, 'timeTo', '00:00'),
+    timeFrom: get(object, 'timeFrom', '00:00'),
+    rooms: get(object, 'room_ids', []).map((r) => parseRoom(r)),
+    logo: parseFile(get(object, 'logo')),
+    email: get(object, 'email'),
+    phone: get(object, 'phone'),
+    description: get(object, 'description'),
+    orderIndex: get(object, 'orderIndex', 0),
+    status: get(object, 'status'),
+  };
+}
+
+
+function parseBalance(object) {
+  if (!get(object, 'id')) {
+    return null;
+  }
+  return {
+    id: get(object, 'id'),
+    sum: get(object, 'sum', 0),
+    discountPercent: get(object, 'discountPercent', 0),
+    discountFixed: get(object, 'discountFixed', 0),
+    ...parseLocation(get(object, 'location_id', {})),
+  };
+}
+
+function parseUser(user) {
+  if (!get(user, 'id')) {
+    return null;
+  }
+  const balances = orderBy(get(user, 'balance_ids', []).map((b) => parseBalance(b)), 'id');
+
+  return {
+    id: get(user, 'id', null),
+    fullName: `${get(user, 'lastName', '')} ${get(user, 'firstName', '')} ${get(user, 'middleName', '')}`,
+    shortName: `${get(user, 'lastName', '')} ${Array.from(get(user, 'firstName', ''))[0]}. ${Array.from(get(user, 'middleName', ''))[0]}.`,
+    logoURL: get(user, 'logo_id.urlLink', null),
+    role: get(user, 'role', ''),
+    firstName: get(user, 'firstName', ''),
+    lastName: get(user, 'lastName', ''),
+    middleName: get(user, 'middleName'),
+    email: get(user, 'email'),
+    phone: get(user, 'phone'),
+    comment: get(user, 'comment'),
+    lastActivityDate: get(user, 'lastActivityDate', null) ? dayjs(get(user, 'lastActivityDate')) : null,
+    isActive: get(user, 'isActive', false),
+    isBlocked: get(user, 'isBlocked', false),
+    balances,
+    totalBalance: (balances.map((b) => parseFloat(b.sum)).reduce((a, c) => a + c, 0)).toFixed(0),
+  };
+}
+
 
 //------------------------------------------------------------------------------------------------------------------------------
 
@@ -110,56 +184,6 @@ export function logout(values) {
 }
 
 // ----------------------------------------------------------------------------
-function parseRoomCost(object) {
-  if (!get(object, 'id')) {
-    return null;
-  }
-  return {
-    id: get(object, 'id'),
-    cost: get(object, 'cost'),
-    time: get(object, 'time'),
-    weekDay: get(object, 'weekDay'),
-  };
-}
-
-function parseRoom(object) {
-  if (!get(object, 'id')) {
-    return null;
-  }
-  return {
-    id: get(object, 'id'),
-    name: get(object, 'name'),
-    type: get(object, 'type', 'room'),
-    logo: parseFile(get(object, 'logo')),
-    locationName: get(object, 'location_id.name', ''),
-    people: get(object, 'people'),
-    area: get(object, 'area'),
-    description: get(object, 'description'),
-    orderIndex: get(object, 'orderIndex', 0),
-    status: get(object, 'status'),
-    roomCosts: get(object, 'roomCost_ids', []).map((c) => parseRoomCost(c)),
-  };
-}
-
-function parseLocation(object) {
-  if (!get(object, 'id')) {
-    return null;
-  }
-  return {
-    id: get(object, 'id'),
-    name: get(object, 'name'),
-    address: get(object, 'address'),
-    timeTo: get(object, 'timeTo', '00:00'),
-    timeFrom: get(object, 'timeFrom', '00:00'),
-    rooms: get(object, 'room_ids', []).map((r) => parseRoom(r)),
-    logo: parseFile(get(object, 'logo')),
-    email: get(object, 'email'),
-    phone: get(object, 'phone'),
-    description: get(object, 'description'),
-    orderIndex: get(object, 'orderIndex', 0),
-    status: get(object, 'status'),
-  };
-}
 
 function parseBooking(object) {
   if (!get(object, 'id')) {
@@ -242,18 +266,6 @@ export function getWeeklyBookings(searchData) {
       data: get(resp, 'payload', []).map((o) => parseBooking(o)),
     }))
     .catch(handleError);
-}
-
-function parseBalance(object) {
-  if (!get(object, 'id')) {
-    return null;
-  }
-  return {
-    id: get(object, 'id'),
-    user: parseUser(get(object, 'user_id', {})),
-    sum: get(object, 'sum'),
-    ...parseLocation(get(object, 'location_id', {})),
-  };
 }
 
 export function getUserBalance(searchData) {
@@ -356,5 +368,23 @@ export function bookingInput(values) {
       newBooking_id: get(r, 'newBooking_id', null),
       dateString: get(r, 'dateString', null),
     })))
+    .catch(handleError);
+}
+
+export function getAllUsers(searchData) {
+  return api
+    .structure('WebUser')
+    .getData('getAllUsers', searchData)
+    .then((resp) => ({
+      tableSize: get(resp, 'pageInfo.tableSize', 0),
+      data: get(resp, 'payload', []).map((o) => parseUser(o)),
+    }))
+    .catch(handleError);
+}
+
+export function editBalance(values) {
+  return api
+    .structure('balance')
+    .sendData('editBalance', values)
     .catch(handleError);
 }

@@ -19,7 +19,7 @@ function ProfileModule({ history }) {
   const [activities, setActivities] = useState([]);
 
   useEffect(() => {
-    if (getRole() === 'client') {
+    if (getRole().value === 'client') {
       Promise.all([getUser(), getFutureUserBookings(), getUserBalance()])
         .then((res) => {
           setUser(res[0] || {});
@@ -28,7 +28,7 @@ function ProfileModule({ history }) {
           setIsLoading(false);
         });
     }
-    if (getRole() === 'manager') {
+    if (getRole().value === 'manager') {
       Promise.all([getUser(), getUserActivity()])
         .then((res) => {
           setUser(res[0] || {});
@@ -64,7 +64,7 @@ function ProfileModule({ history }) {
 
   return (
     <>
-      {getRole() === 'client' && (
+      {getRole().value === 'client' && (
       <ProfilePageClient
         user={user}
         onEdit={onEdit}
@@ -74,7 +74,7 @@ function ProfileModule({ history }) {
         isEdit={isEdit}
       />
       )}
-      {getRole() === 'manager' && (
+      {getRole().value === 'manager' && (
       <ProfilePageManager
         user={user}
         onEdit={onEdit}

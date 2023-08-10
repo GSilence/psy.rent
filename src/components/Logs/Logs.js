@@ -27,11 +27,11 @@ function Logs({ history }) {
       setIsShowFilter(true);
     }
     let newLocations = [];
-    if (getRole() === 'client') {
+    if (getRole().value === 'client') {
       const clientLocations = await getUserBalance();
       newLocations = clientLocations.data;
     }
-    if (getRole() === 'manager') {
+    if (getRole().value === 'manager') {
       const managerLocations = await getLocations();
       newLocations = managerLocations.data;
     }
