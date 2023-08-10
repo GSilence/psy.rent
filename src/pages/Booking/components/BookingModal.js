@@ -63,7 +63,8 @@ function BookingModal({
   };
 
   const weekDay = booking.date.day().toString();
-  const isDisabled = dayjs().startOf('d').isAfter(booking.date.startOf('d')) || (dayjs().isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= dayjs().hour());
+  const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
+  const isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
 
   return (
     <>

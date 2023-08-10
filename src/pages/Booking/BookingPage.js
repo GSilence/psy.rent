@@ -116,7 +116,8 @@ function BookingPage({
                   const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
                   const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
                   const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
-                  const isDisabled = (!calendarPicker.selectedDate.isAfter(dayjs()) && !dayjs().isSame(calendarPicker.selectedDate, 'D')) || (dayjs().isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= dayjs().hour());
+                  const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
+                  const isDisabled = (!calendarPicker.selectedDate.isAfter(moscowDate) && !moscowDate.isSame(calendarPicker.selectedDate, 'D')) || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour());
                   if (booking) {
                     if (booking.isReserve) {
                       return (

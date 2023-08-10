@@ -10,7 +10,7 @@ import getRole from '../../utils/getRole';
 
 
 function UsersPage({
-  paginationCurrent, paginationTotal, onPaginationClick, users,
+  paginationCurrent, paginationTotal, onPaginationClick, users, onSelectUser,
 }) {
   return (
     <div className="content">
@@ -20,7 +20,7 @@ function UsersPage({
           <a className="tabs-content__item">Терапевты</a>
           <a className="tabs-content__item">Менеджеры</a>
           <a className="tabs-content__item">Администраторы</a>
-          <button className="tabs-content__item tabs-content__btn-create action-common">Создать</button>
+          <button className="tabs-content__item tabs-content__btn-create action-common" onClick={onSelectUser}>Создать</button>
         </div>
         <div className="content__common-header">
           <h2 className="h2_common">Пользователи</h2>
@@ -38,7 +38,7 @@ function UsersPage({
                   <div className="profile-list__object-1 editable">{`${user.lastName} ${user.firstName}`}</div>
                   <div className="profile-list__object-2">{user.lastActivityDate ? user.lastActivityDate.format('DD.MM.YYYY HH:mm:ss') : '-'}</div>
                   <div className="profile-list__btns">
-                    <div className="profile-list__icon action-common" data-popup-data="jsdata__btn-edit-user" />
+                    <div className="profile-list__icon action-common" data-popup-data="jsdata__btn-edit-user" onClick={() => onSelectUser(user)} />
                     <div className="profile-list__statistics" />
                     <div className="profile-list__top-up action-common" data-popup-data="jsdata__top-up-account" />
                   </div>
@@ -110,6 +110,7 @@ UsersPage.propTypes = {
   paginationTotal: PropTypes.number.isRequired,
   paginationCurrent: PropTypes.number.isRequired,
   users: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  onSelectUser: PropTypes.func.isRequired,
 };
 
 // UsersPage.defaultProps = {
