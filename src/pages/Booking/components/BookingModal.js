@@ -16,7 +16,6 @@ function BookingModal({
   const [bookingDate, setBookingDate] = useState(null);
   const [futureBookings, setFutureBookings] = useState([]);
   const [isMoveAll, setIsMoveAll] = useState(false);
-
   useEffect(async () => {
     setBookingRoomId(booking.selectedDaysAndRooms[0].room.id);
     setBookingDate(booking.selectedDaysAndRooms[0].dateString);

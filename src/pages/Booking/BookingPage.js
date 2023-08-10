@@ -25,9 +25,9 @@ function BookingPage({
         <div className="client-header">
           <div className="table">
             <div className="table-title">
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <div className="table-title__current">
                 <span>{`${monthNames[calendarPicker.month]} ${calendarPicker.year}`}</span>
-                <div className="go-today" style={{ marginTop: '5px', cursor: 'pointer' }} onClick={onSelectToday}>Сегодня</div>
+                <div className="go-today" onClick={onSelectToday}>Сегодня</div>
               </div>
               <ul className="month-navigation">
                 <li className="month-navigation__left" onClick={() => onChangeMonth(-1)} />
@@ -130,7 +130,7 @@ function BookingPage({
                     }
                     return (
                       <li className="calendar-list__cell" key={index}>
-                        <div className={`order-active order_${booking.type}`} style={{ backgroundColor: booking.isWasRegular ? 'yellow' : '' }} onClick={() => onSelectBooking(booking)}>
+                        <div className={`order-active order_${booking.type} ${booking.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(booking)}>
                           <span>{booking.user?.shortName}</span>
                           <span className="order-title">{`${getBookingTypeName(booking.type)} (${booking.cost}₽)`}</span>
                           {/* <span>{`${booking.costOriginal}₽`}</span> */}
@@ -144,7 +144,7 @@ function BookingPage({
                     }
                     return <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index} />;
                   }
-                  return <li className="calendar-list__cell expired" style={{ cursor: 'initial', backgroundColor: '#bcbcbc' }} key={index} />;
+                  return <li className="calendar-list__cell expired" style={{ cursor: 'initial' }} key={index} />;
                 })}
 
               </ul>
