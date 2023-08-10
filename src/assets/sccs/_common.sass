@@ -75,31 +75,48 @@
 		margin: 0 0 12px 0
 		padding: 0 0 16px 0
 		border-bottom: 2px #f1eee3 solid
-		span
-			display: block
-			position: relative
-			padding: 0 0 0 32px
-			font-weight: 600
-			line-height: 24px
-			&::before
-				content: ""
+		&__current
+			span
 				display: block
-				position: absolute
-				left: 0
-				top: 50%
-				width: 24px
-				height: 24px
-				margin: -12px 0 0 0
-				background-image: url(../images/icon-calendar.svg)
-				background-position: 50%
-				background-repeat: no-repeat
-				background-size: 24px auto
+				position: relative
+				padding: 0 0 0 32px
+				font-weight: 600
+				line-height: 24px
+				text-transform: capitalize
+				&::before
+					content: ""
+					display: block
+					position: absolute
+					left: 0
+					top: 50%
+					width: 24px
+					height: 24px
+					margin: -12px 0 0 0
+					background-image: url(../images/icon-calendar.svg)
+					background-position: 50%
+					background-repeat: no-repeat
+					background-size: 24px auto
 	&-calendar
 		td
 			font-size: 1em
 			font-weight: 500
 			@media screen and (max-width: 720px)
 				text-align: center
+			.current
+				position: relative
+				&::after
+					content: ""
+					display: block
+					position: absolute
+					right: 9px
+					top: 8px
+					width: 4px
+					height: 4px
+					border-radius: 50%
+					background-color: #eebfac
+					@media screen and (max-width: 720px)
+						right: 6px
+						top: 6px
 			span
 				display: inline-block
 				width: 40px
@@ -112,7 +129,8 @@
 					height: 32px
 					line-height: 32px
 				&:hover
-					color: #8ca473
+					background-color: #e4efd8
+					border-radius: 50%
 				&.active
 					border-radius: 50%
 					background-color: #8ca473
@@ -143,16 +161,29 @@
 		height: 32px
 		border: 1px #2c2c2c solid
 		border-radius: 50%
-		background-position: 50%
+		background-position: 50% 50%
 		background-repeat: no-repeat
 		background-size: 6px auto
 		cursor: pointer
+		transition: all 0.4s ease 0s
 	&__left
 		margin: 0 8px 0 0
 		background-image: url(../images/arrow-left.svg)
+		&:hover
+			background-position: 35% 50%
 	&__right
 		background-image: url(../images/arrow-right.svg)	
-
+		&:hover
+			background-position: 65% 50%
+.go-today
+	display: inline-block
+	margin: 0 0 0 32px
+	cursor: pointer
+	font-size: 0.875em
+	font-weight: 300
+	border-bottom: 1px #2c2c2c dashed
+	&:hover
+		border-bottom: 1px transparent dashed
 .location
 	width: calc(100% - 344px)
 	@media screen and (max-width: 720px)
@@ -208,6 +239,14 @@
 		border-right: 1px #d3d4cf solid
 		text-align: center
 		cursor: pointer
+		&.expired
+			&:before
+				content: ""
+				display: block
+				width: 100%
+				height: 100%
+				background-color: #e8e8e8
+				border-radius: 4px
 		span
 			display: block
 		&.booked
@@ -290,6 +329,8 @@
 		background-color: #a3a7fc
 	&_reserv
 		background-color: rgba(194, 194, 191,1)
+	&_alone
+		background-color: #91bf76
 .profile-header
 	align-items: center
 .profile-ava
