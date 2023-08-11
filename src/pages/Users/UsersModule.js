@@ -7,19 +7,24 @@ import {
 } from '../../utils/http';
 import UserModal from './components/UserModal';
 import getNewId from '../../utils/getNewId';
+import roles from '../../utils/roleOptions';
 
 
 const cookies = new Cookies();
-const pageSize = 20;
+const pageSize = 2;
 function UsersModule() {
   const [isLoading, setIsLoading] = useState(true);
   const [users, setUsers] = useState([]);
   const [paginationTotal, setPaginationTotal] = useState(1);
   const [paginationCurrent, setPaginationCurrent] = useState(1);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [searchText, setSearchText] = useState('');
+  const [selectedRole, setSelectedRole] = useState(roles[0].id);
 
   useEffect(() => {
-    getAllUsers({ pageSize })
+    getAllUsers({
+      pageSize, searchText, page: 0, role: selectedRole,
+    })
       .then((res) => {
         setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
         setUsers(res.data || []);
@@ -27,6 +32,36 @@ function UsersModule() {
       });
     setIsLoading(false);
   }, []);
+
+
+  const onSearchByText = () => {
+    const search = document.getElementById('user-search')?.value || null;
+    setIsLoading(true);
+    getAllUsers({
+      pageSize, page: 0, searchText: search, role: selectedRole,
+    })
+      .then((res) => {
+        setPaginationCurrent(1);
+        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+        setUsers(res.data || []);
+        setIsLoading(false);
+        setSearchText(search);
+      });
+  };
+
+  const onSelectRole = (newRole) => {
+    setIsLoading(true);
+    getAllUsers({
+      pageSize, page: 0, searchText, role: newRole,
+    })
+      .then((res) => {
+        setPaginationCurrent(1);
+        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+        setUsers(res.data || []);
+        setIsLoading(false);
+        setSelectedRole(newRole);
+      });
+  };
 
   const onPaginationClick = (paginationValue) => {
     let newPage = 1;
@@ -40,7 +75,7 @@ function UsersModule() {
     }
     setIsLoading(true);
     getAllUsers({
-      pageSize, page: newPage - 1,
+      pageSize, page: newPage - 1, searchText, role: selectedRole,
     })
       .then((res) => {
         setPaginationCurrent(newPage);
@@ -81,6 +116,7 @@ function UsersModule() {
     const email = document.getElementById('user-email')?.value || null;
     const phone = document.getElementById('user-phone')?.value || null;
     const comment = document.getElementById('user-comment')?.value || null;
+    const role = document.getElementById('user-role')?.value || null;
 
     const userToSave = {
       id: selectedUser.id,
@@ -89,9 +125,10 @@ function UsersModule() {
       email,
       phone,
       comment,
-      role: selectedUser.role || '62608e08adc29a8d6dbc9754e659f125',
+      role,
       isActive: selectedUser.isActive,
       isBlocked: selectedUser.isBlocked,
+      token: cookies.get('token'),
     };
 
     const balances = [];
@@ -131,7 +168,9 @@ function UsersModule() {
     Promise.all([editBalance(balances), editUser(userToSave)])
       .then(() => {
         const finalUser = {
-          ...userToSave, balances, totalBalance,
+          ...userToSave,
+          balances: balances.map((b) => ({ ...b, location: selectedUser.balances.find((l) => l.location.id === b.location_id).location })),
+          totalBalance,
         };
         if (selectedUser.isNew) {
           setUsers([...users, finalUser]);
@@ -167,6 +206,9 @@ function UsersModule() {
         paginationTotal={paginationTotal}
         paginationCurrent={paginationCurrent}
         onSelectUser={onSelectUser}
+        onSearchByText={onSearchByText}
+        selectedRole={selectedRole}
+        onSelectRole={onSelectRole}
       />
       {selectedUser && (
       <UserModal

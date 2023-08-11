@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 /* eslint-disable no-nested-ternary */
 /* eslint-disable jsx-a11y/anchor-has-content */
 /* eslint-disable no-undef */
@@ -7,26 +8,26 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import getRole from '../../utils/getRole';
+import roles from '../../utils/roleOptions';
 
 
 function UsersPage({
-  paginationCurrent, paginationTotal, onPaginationClick, users, onSelectUser,
+  paginationCurrent, paginationTotal, onPaginationClick, users, onSelectUser, onSearchByText, selectedRole, onSelectRole,
 }) {
   return (
     <div className="content">
       <div className="content-wrapper">
         <div className="tabs-content">
-          <a className="tabs-content__item active">Пользователи</a>
-          <a className="tabs-content__item">Терапевты</a>
-          <a className="tabs-content__item">Менеджеры</a>
-          <a className="tabs-content__item">Администраторы</a>
+          {roles.map((role) => (
+            <a className={`tabs-content__item ${role.id === selectedRole ? 'active' : ''}`} key={role.id} onClick={() => onSelectRole(role.id)}>{role.name}</a>
+          ))}
           <button className="tabs-content__item tabs-content__btn-create action-common" onClick={() => onSelectUser({ isNew: true })}>Создать</button>
         </div>
         <div className="content__common-header">
           <h2 className="h2_common">Пользователи</h2>
           <div className="search-area">
-            <input className="search-area__input" type="text" placeholder="Введите имя пользователя" />
-            <button className="search-area__btn">Искать</button>
+            <input className="search-area__input" type="text" placeholder="Введите имя пользователя" id="user-search" />
+            <button className="search-area__btn" onClick={onSearchByText}>Искать</button>
           </div>
         </div>
         <div className="history-list__wrapper">
@@ -87,9 +88,9 @@ function UsersPage({
 
               {Array(paginationTotal).fill(0).map((_, index) => {
                 if (paginationCurrent === index + 1) {
-                  return <span className="pagination__item active">{index + 1}</span>;
+                  return <span className="pagination__item active" key={index}>{index + 1}</span>;
                 }
-                return <a className="pagination__item" onClick={() => onPaginationClick(index + 1)}>{index + 1}</a>;
+                return <a className="pagination__item" onClick={() => onPaginationClick(index + 1)} key={index}>{index + 1}</a>;
               })}
 
               {paginationCurrent === paginationTotal && <span className="pagination__item pagination__item-next disable" />}
@@ -111,11 +112,10 @@ UsersPage.propTypes = {
   paginationCurrent: PropTypes.number.isRequired,
   users: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   onSelectUser: PropTypes.func.isRequired,
+  onSearchByText: PropTypes.func.isRequired,
+  selectedRole: PropTypes.string.isRequired,
+  onSelectRole: PropTypes.func.isRequired,
 };
-
-// UsersPage.defaultProps = {
-//   selectedLocationId: null,
-// };
 
 
 export default UsersPage;
