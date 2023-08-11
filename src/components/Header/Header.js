@@ -29,7 +29,7 @@ function Header({ history }) {
   };
 
   let routeName = '';
-  if (getRole().value === 'client') {
+  if (getRole()?.value === 'client') {
     routeName = [
       { route: routes.profile, name: 'Профиль' },
       { route: routes.calendar, name: 'Бронирования' },
@@ -37,7 +37,7 @@ function Header({ history }) {
       { route: routes.support, name: 'Поддержка' },
     ].find((r) => r.route === pathname)?.name;
   }
-  if (getRole().value === 'manager') {
+  if (getRole()?.value === 'manager') {
     routeName = [
       { route: routes.profile, name: 'Профиль' },
       { route: routes.calendar, name: 'Календарь' },
