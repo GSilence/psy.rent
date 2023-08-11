@@ -28,7 +28,7 @@ function RoomModal({
             <label className="typical-form__label typical-form__label_50">
               <span>Вид помещения</span>
               <div className="switch-button switch-button__switch-space">
-                <input className="typical-form__input switch-button-checkbox" type="checkbox" defaultChecked={!isAuditorium} id="room-type" onChange={(e) => setIsAuditorium(e.target.checked)} />
+                <input className="typical-form__input switch-button-checkbox" type="checkbox" checked={isAuditorium} id="room-type" onChange={(e) => setIsAuditorium(e.target.checked)} />
                 <div className="switch-button-label">
                   <div className="switch-button-label-span">Кабинет</div>
                 </div>

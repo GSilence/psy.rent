@@ -199,7 +199,8 @@ function BookingModal({
             <div>
               {booking.selectedDaysAndRooms.map((obj) => {
                 const objTime = Number(obj.time.split(':')[0]);
-                const defaultCost = obj.room?.roomCosts.find((r) => (objTime <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost;
+                const isAuditoriumRoom = booking.isAllAuditorium;
+                const defaultCost = obj.room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditoriumRoom).find((r) => (objTime <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost;
                 return (
                   <div className="typical-form__2row" key={obj.room.id + obj.time} style={{ marginBottom: '0px' }}>
                     <label className="typical-form__label typical-form__label_20">
