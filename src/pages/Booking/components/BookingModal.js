@@ -16,8 +16,11 @@ function BookingModal({
   const [bookingDate, setBookingDate] = useState(null);
   const [futureBookings, setFutureBookings] = useState([]);
   const [isMoveAll, setIsMoveAll] = useState(false);
+  const [defaultCostSingle, setDefaultCostSingle] = useState(null);
+
   useEffect(async () => {
     setBookingRoomId(booking.selectedDaysAndRooms[0].room.id);
+    const isAuditorium = booking.selectedDaysAndRooms[0].room.type !== 'room';
     setBookingDate(booking.selectedDaysAndRooms[0].dateString);
     const weekly = booking.isEdit && booking.selectedDaysAndRooms[0].dateEnd;
     setIsWeekly(weekly);
@@ -26,6 +29,10 @@ function BookingModal({
       const res = await getWeeklyBookings({ parentBooking: booking.selectedDaysAndRooms[0].parentBooking, pageSize: 30 });
       setFutureBookings(res.data);
     }
+    const weekDay = booking.date.day().toString();
+    setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
+    || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditorium)
+      .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost);
   }, []);
 
   const onChangeType = (isChecked) => {
@@ -61,6 +68,13 @@ function BookingModal({
     getEmptySlots(date, bookingRoomId, booking.time);
   };
 
+  const onChangeRoomType = (isRoom) => {
+    const weekDay = booking.date.day().toString();
+    setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
+      || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === !isRoom)
+        .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost);
+  };
+
   const weekDay = booking.date.day().toString();
   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
   const isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
@@ -81,7 +95,7 @@ function BookingModal({
               <label className="typical-form__label typical-form__label_50">
                 <span>Вид бронирования</span>
                 <div className="switch-button switch-button__room">
-                  <input className="typical-form__input switch-button-checkbox" type="checkbox" id="form-isAuditorium" disabled={isDisabled} />
+                  <input className="typical-form__input switch-button-checkbox" type="checkbox" id="form-isAuditorium" disabled={isDisabled} onChange={(e) => onChangeRoomType(e.target.checked)} />
                   <div className="switch-button-label">
                     <div className="switch-button-label-span">Зал</div>
                   </div>
@@ -174,8 +188,8 @@ function BookingModal({
                   type="number"
                   disabled={isDisabled}
                   id={`form-cost-${booking.selectedDaysAndRooms[0].id}`}
-                  defaultValue={booking.selectedDaysAndRooms[0].cost
-                  || booking.selectedDaysAndRooms[0].room?.roomCosts.find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost}
+                  value={defaultCostSingle}
+                  onChange={(e) => setDefaultCostSingle(e.target.value)}
                 />
               </label>
               )}

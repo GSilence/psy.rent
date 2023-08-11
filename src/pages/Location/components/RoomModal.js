@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable react/button-has-type */
 /* eslint-disable jsx-a11y/control-has-associated-label */
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import weekDays from '../../../utils/weekDays';
 
@@ -9,6 +9,12 @@ import weekDays from '../../../utils/weekDays';
 function RoomModal({
   room, onCancelRoomInEdit, onSaveRoomInEdit, selectedLocation,
 }) {
+  const [isAuditorium, setIsAuditorium] = useState(false);
+
+  useEffect(() => {
+    setIsAuditorium(room.type !== 'room');
+  }, []);
+
   return (
     <>
       <div className="shadow active" />
@@ -22,7 +28,7 @@ function RoomModal({
             <label className="typical-form__label typical-form__label_50">
               <span>Вид помещения</span>
               <div className="switch-button switch-button__switch-space">
-                <input className="typical-form__input switch-button-checkbox" type="checkbox" defaultChecked={room.type !== 'room'} id="room-type" />
+                <input className="typical-form__input switch-button-checkbox" type="checkbox" defaultChecked={!isAuditorium} id="room-type" onChange={(e) => setIsAuditorium(e.target.checked)} />
                 <div className="switch-button-label">
                   <div className="switch-button-label-span">Кабинет</div>
                 </div>
@@ -69,7 +75,7 @@ function RoomModal({
             <div className="price-row">
               <div className="price-row__title">{`С ${selectedLocation.timeFrom} до 17:00`}</div>
               {weekDays.map((day) => {
-                const roomCost = room.roomCosts.find((r) => r.time === '17:00' && r.weekDay === day.value);
+                const roomCost = room.roomCosts.filter((r) => !r.isAuditoriumRoom).find((r) => r.time === '17:00' && r.weekDay === day.value);
                 return (
                   <div className="price-row__item" key={day.value}>
                     <input type="hidden" defaultValue={roomCost?.id} id={`17:00-id-${day.value}`} />
@@ -88,7 +94,7 @@ function RoomModal({
             <div className="price-row">
               <div className="price-row__title">{`С 18:00 до ${selectedLocation.timeTo} `}</div>
               {weekDays.map((day) => {
-                const roomCost = room.roomCosts.find((r) => r.time === '18:00' && r.weekDay === day.value);
+                const roomCost = room.roomCosts.filter((r) => !r.isAuditoriumRoom).find((r) => r.time === '18:00' && r.weekDay === day.value);
                 return (
                   <div className="price-row__item" key={day.value}>
                     <input type="hidden" defaultValue={roomCost?.id} id={`18:00-id-${day.value}`} />
@@ -97,7 +103,7 @@ function RoomModal({
                       className="price-row__cell input-editable"
                       type="number"
                       placeholder="руб\час"
-                      defaultValue={room.roomCosts.find((r) => r.time === '18:00' && r.weekDay === day.value)?.cost}
+                      defaultValue={roomCost?.cost}
                       id={`18:00-${day.value}`}
                     />
                   </div>
@@ -105,6 +111,49 @@ function RoomModal({
               })}
             </div>
           </div>
+          {isAuditorium && (
+            <div className="typical-form__label typical-form__price">
+              <span>Стоимость слотов (Кабинет)</span>
+              <div className="price-row">
+                <div className="price-row__title">{`С ${selectedLocation.timeFrom} до 17:00`}</div>
+                {weekDays.map((day) => {
+                  const roomCost = room.roomCosts.filter((r) => r.isAuditoriumRoom).find((r) => r.time === '17:00' && r.weekDay === day.value);
+                  return (
+                    <div className="price-row__item" key={day.value}>
+                      <input type="hidden" defaultValue={roomCost?.id} id={`17:00-id-isAuditoriumRoom-${day.value}`} />
+                      <span>{day.label}</span>
+                      <input
+                        className="price-row__cell input-editable"
+                        type="number"
+                        placeholder="руб\час"
+                        defaultValue={roomCost?.cost}
+                        id={`17:00-isAuditoriumRoom-${day.value}`}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="price-row">
+                <div className="price-row__title">{`С 18:00 до ${selectedLocation.timeTo} `}</div>
+                {weekDays.map((day) => {
+                  const roomCost = room.roomCosts.filter((r) => r.isAuditoriumRoom).find((r) => r.time === '18:00' && r.weekDay === day.value);
+                  return (
+                    <div className="price-row__item" key={day.value}>
+                      <input type="hidden" defaultValue={roomCost?.id} id={`18:00-id-isAuditoriumRoom-${day.value}`} />
+                      <span>{day.label}</span>
+                      <input
+                        className="price-row__cell input-editable"
+                        type="number"
+                        placeholder="руб\час"
+                        defaultValue={roomCost?.cost}
+                        id={`18:00-isAuditoriumRoom-${day.value}`}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           <div className="yes-no">
             <button className="action-close btn btn_yes btn_rounded" onClick={onSaveRoomInEdit}>Сохранить</button>
             <button className="action-close btn btn_no btn_rounded" onClick={onCancelRoomInEdit}>Отменить</button>

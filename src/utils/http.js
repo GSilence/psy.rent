@@ -36,6 +36,7 @@ function parseRoomCost(object) {
     cost: get(object, 'cost'),
     time: get(object, 'time'),
     weekDay: get(object, 'weekDay'),
+    isAuditoriumRoom: get(object, 'isAuditoriumRoom', false),
   };
 }
 
@@ -101,7 +102,7 @@ function parseUser(user) {
   return {
     id: get(user, 'id', null),
     fullName: `${get(user, 'lastName', '')} ${get(user, 'firstName', '')} ${get(user, 'middleName', '')}`,
-    shortName: `${get(user, 'lastName', '')} ${Array.from(get(user, 'firstName', ''))[0]}. ${Array.from(get(user, 'middleName', ''))[0]}.`,
+    shortName: `${get(user, 'lastName', '')} ${Array.from(get(user, 'firstName', ''))[0]}.${Array.from(get(user, 'middleName', ''))[0]}.`,
     logoURL: get(user, 'logo_id.urlLink', null),
     role: get(user, 'role[0]', ''),
     firstName: get(user, 'firstName', ''),

@@ -95,6 +95,25 @@ function LocationModule() {
       roomCosts.push({
         id: id18, time: '18:00', weekDay: day.value, cost: cost18,
       });
+
+      if (objToSave.type === 'auditorium') {
+        const fieldId17isAuditoriumRoom = `17:00-id-isAuditoriumRoom-${day.value}`;
+        const fieldId18isAuditoriumRoom = `18:00-id-isAuditoriumRoom-${day.value}`;
+        const id17isAuditoriumRoom = document.getElementById(fieldId17isAuditoriumRoom)?.value || null;
+        const id18isAuditoriumRoom = document.getElementById(fieldId18isAuditoriumRoom)?.value || null;
+
+        const field17isAuditoriumRoom = `17:00-isAuditoriumRoom-${day.value}`;
+        const field18isAuditoriumRoom = `18:00-isAuditoriumRoom-${day.value}`;
+        const cost17isAuditoriumRoom = document.getElementById(field17isAuditoriumRoom)?.value || null;
+        const cost18isAuditoriumRoom = document.getElementById(field18isAuditoriumRoom)?.value || null;
+
+        roomCosts.push({
+          id: id17isAuditoriumRoom, time: '17:00', weekDay: day.value, cost: cost17isAuditoriumRoom, isAuditoriumRoom: true,
+        });
+        roomCosts.push({
+          id: id18isAuditoriumRoom, time: '18:00', weekDay: day.value, cost: cost18isAuditoriumRoom, isAuditoriumRoom: true,
+        });
+      }
     });
     setIsLoading(true);
     editRoom(objToSave)
