@@ -88,7 +88,7 @@ function parseBalance(object) {
     sum: get(object, 'sum', 0),
     discountPercent: get(object, 'discountPercent', 0),
     discountFixed: get(object, 'discountFixed', 0),
-    ...parseLocation(get(object, 'location_id', {})),
+    location: parseLocation(get(object, 'location_id', {})),
   };
 }
 
@@ -96,14 +96,14 @@ function parseUser(user) {
   if (!get(user, 'id')) {
     return null;
   }
-  const balances = orderBy(get(user, 'balance_ids', []).map((b) => parseBalance(b)), 'id');
+  const balances = orderBy(get(user, 'balance_ids', []).map((b) => parseBalance(b)), 'location.id');
 
   return {
     id: get(user, 'id', null),
     fullName: `${get(user, 'lastName', '')} ${get(user, 'firstName', '')} ${get(user, 'middleName', '')}`,
     shortName: `${get(user, 'lastName', '')} ${Array.from(get(user, 'firstName', ''))[0]}. ${Array.from(get(user, 'middleName', ''))[0]}.`,
     logoURL: get(user, 'logo_id.urlLink', null),
-    role: get(user, 'role', ''),
+    role: get(user, 'role[0]', ''),
     firstName: get(user, 'firstName', ''),
     lastName: get(user, 'lastName', ''),
     middleName: get(user, 'middleName'),

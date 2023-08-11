@@ -20,7 +20,7 @@ function UsersPage({
           <a className="tabs-content__item">Терапевты</a>
           <a className="tabs-content__item">Менеджеры</a>
           <a className="tabs-content__item">Администраторы</a>
-          <button className="tabs-content__item tabs-content__btn-create action-common" onClick={onSelectUser}>Создать</button>
+          <button className="tabs-content__item tabs-content__btn-create action-common" onClick={() => onSelectUser({ isNew: true })}>Создать</button>
         </div>
         <div className="content__common-header">
           <h2 className="h2_common">Пользователи</h2>
@@ -34,7 +34,7 @@ function UsersPage({
             {users.map((user) => (
               <div className={`profile-list__item ${user.isBlocked ? 'profile-list__bloked' : user.isActive ? 'profile-list__active' : 'profile-list__notactive'}`} key={user.id}>
                 <div className="profile-list__object">
-                  <div className="profile-list__subtitle">{getRole(user.role[0]).name}</div>
+                  <div className="profile-list__subtitle">{getRole(user.role).name}</div>
                   <div className="profile-list__object-1 editable">{`${user.lastName} ${user.firstName}`}</div>
                   <div className="profile-list__object-2">{user.lastActivityDate ? user.lastActivityDate.format('DD.MM.YYYY HH:mm:ss') : '-'}</div>
                   <div className="profile-list__btns">
@@ -51,7 +51,7 @@ function UsersPage({
 
                 {user.balances.map((balance) => (
                   <div className="profile-list__account" key={balance.id}>
-                    <div className="profile-list__subtitle">{balance.name}</div>
+                    <div className="profile-list__subtitle">{balance.location?.name}</div>
                     <div className="profile-list__money profile-list__money-up">
                       {`${balance.sum > 0 ? '+' : balance.sum < 0 ? '-' : ''} ${balance.sum}`}
                       <span>₽</span>

@@ -18,28 +18,54 @@ function UserModal({
             <button className="action-close btn__close" onClick={onCancelUser} />
           </div>
           <div className="modal-btns modal-btns_top">
-            <button className="link link_border" onClick={() => onChangeStatusUser({ isBlocked: true })}>Забанить</button>
-            <button className="link link_border" onClick={() => onChangeStatusUser({ isDeleted: true })}>Удалить аккаунт</button>
-            <button className="link link_border" onClick={() => onChangeStatusUser({ isActive: true })}>Активировать</button>
+            {!user.isNew && <button className="link link_border" onClick={() => onChangeStatusUser({ isBlocked: !user.isBlocked, id: user.id })}>{user.isBlocked ? 'Разбанить' : 'Забанить'}</button>}
+            {!user.isNew && <button className="link link_border" onClick={() => onChangeStatusUser({ isDeleted: true, id: user.id })}>Удалить аккаунт</button>}
+            {!user.isNew && <button className="link link_border" onClick={() => onChangeStatusUser({ isActive: !user.isActive, id: user.id })}>{user.isActive ? 'Деактивировать' : 'Активировать'}</button>}
           </div>
           <form className="typical-form">
             <h3>Личные данные</h3>
             <label htmlFor="fio" className="typical-form__label typical-form__label_long">
               <span>Фамилия Имя</span>
-              <input className="typical-form__input input-editable" name="fio" type="text" placeholder="Например, Петров Сергей" value="Селезнева Алла" />
+              <div style={{ display: 'flex', flexDirection: 'row', gap: '24px' }}>
+                <input className="typical-form__input input-editable" type="text" id="user-firstName" defaultValue={user.firstName} />
+                <input className="typical-form__input input-editable" type="text" id="user-lastName" defaultValue={user.lastName} />
+              </div>
             </label>
             <div className="typical-form__2row">
               <label htmlFor="email" className="typical-form__label typical-form__label_50">
                 <span>Email</span>
-                <input className="typical-form__input input-editable" name="email" type="text" placeholder="mail@yandex.ru" value="seleznev@yandex.ru" />
+                <input className="typical-form__input input-editable" type="text" id="user-email" defaultValue={user.email} />
               </label>
               <label htmlFor="phone" className="typical-form__label typical-form__label_50">
                 <span>Телефон</span>
-                <input className="typical-form__input input-editable" name="phone" type="text" placeholder="+7 --- ---------" value="+7 999 434-23-43" />
+                <input className="typical-form__input input-editable" type="text" id="user-phone" defaultValue={user.phone} />
               </label>
             </div>
             <h3>Локации</h3>
-            <div className="typical-form__2row">
+            <div style={{
+              display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '24px',
+            }}
+            >
+              {user.balances.map((balance) => (
+                <label htmlFor="loc-1" className="typical-form__label typical-form__label_50" key={balance.id}>
+                  <span>{balance.location?.name}</span>
+                  <input className="typical-form__input typical-form__label_long typical-form__label_margin input-editable" type="text" id={`user-sum-${balance.id}`} defaultValue={balance.sum} />
+                  <span>Скидка</span>
+                  <div className="typical-form__discount">
+                    <input className="typical-form__input typical-form__50 input-editable" type="text" id={`user-discount-${balance.id}`} defaultValue={balance.discountPercent || balance.discountFixed} />
+                    <div className="typical-form__discount-50">
+                      <div className="switch-button">
+                        <input className="typical-form__input switch-button-checkbox" type="checkbox" id={`user-discountFixed-${balance.id}`} defaultValue={!!balance.discountPercent || !!balance.discountFixed} />
+                        <div className="switch-button-label">
+                          <div className="switch-button-label-span">%</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </label>
+              ))}
+            </div>
+            {/* <div className="typical-form__2row">
               <label htmlFor="loc-1" className="typical-form__label typical-form__label_50">
                 <span>Вознесенский</span>
                 <input className="typical-form__input typical-form__label_long typical-form__label_margin input-editable" name="loc-1" type="text" placeholder="-1410₽" />
@@ -72,44 +98,11 @@ function UserModal({
                   </div>
                 </div>
               </label>
-            </div>
-            <div className="typical-form__2row">
-              <label htmlFor="loc-3" className="typical-form__label typical-form__label_50">
-                <span>МИГиП</span>
-                <input className="typical-form__input typical-form__label_long typical-form__label_margin input-editable" name="loc-3" type="text" placeholder="3120₽" />
-                <span>Скидка</span>
-                <div className="typical-form__discount">
-                  <input className="typical-form__input typical-form__50 input-editable" name="loc-3-dis" type="text" placeholder="150" />
-                  <div className="typical-form__discount-50">
-                    <div className="switch-button">
-                      <input className="typical-form__input switch-button-checkbox" type="checkbox" />
-                      <div className="switch-button-label">
-                        <div className="switch-button-label-span">%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </label>
-              <label htmlFor="loc-4" className="typical-form__label typical-form__label_50">
-                <span>Джинерик</span>
-                <input className="typical-form__input typical-form__label_long typical-form__label_margin input-editable" name="loc-4" type="text" placeholder="0₽" />
-                <span>Скидка</span>
-                <div className="typical-form__discount">
-                  <input className="typical-form__input typical-form__50 input-editable" name="loc-4-dis" type="text" placeholder="0" />
-                  <div className="typical-form__discount-50">
-                    <div className="switch-button">
-                      <input className="typical-form__input switch-button-checkbox" type="checkbox" />
-                      <div className="switch-button-label">
-                        <div className="switch-button-label-span">%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </label>
-            </div>
+            </div> */}
+
             <h3>Комментарий по пользователю</h3>
             <label htmlFor="comment" className="typical-form__label typical-form__label_long">
-              <textarea className="typical-form__textarea" name="comment" placeholder="-" />
+              <textarea className="typical-form__textarea" id="user-comment" defaultValue={user.comment} />
             </label>
           </form>
           <div className="modal-btns">
