@@ -216,6 +216,7 @@ function UsersModule() {
         onSaveUser={onSaveUser}
         onCancelUser={onCancelUser}
         onChangeStatusUser={onChangeStatusUser}
+        selectedRole={selectedRole}
       />
       )}
       {isLoading && <Loader />}

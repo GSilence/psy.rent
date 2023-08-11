@@ -53,8 +53,8 @@ function UsersPage({
                 {user.balances.map((balance) => (
                   <div className="profile-list__account" key={balance.id}>
                     <div className="profile-list__subtitle">{balance.location?.name}</div>
-                    <div className="profile-list__money profile-list__money-up">
-                      {`${balance.sum > 0 ? '+' : balance.sum < 0 ? '-' : ''} ${balance.sum}`}
+                    <div className={`profile-list__money ${balance.sum < 0 ? 'profile-list__money-down' : 'profile-list__money-up'}`}>
+                      {`${balance.sum > 0 ? '+' : ''} ${balance.sum}`}
                       <span>₽</span>
                     </div>
                     <div className="profile-list__discount">{balance.discountPercent ? `${balance.discountPercent}%` : balance.discountFixed}</div>
@@ -73,7 +73,7 @@ function UsersPage({
                 <div className="profile-list__delete" />
                 <div className="profile-list__price">
                   <div className="profile-list__subtitle">Общий баланс</div>
-                  <div className="profile-list__price-1 profile-list__money-up">
+                  <div className={`profile-list__price-1 ${user.totalBalance < 0 ? 'profile-list__money-down' : 'profile-list__money-up'}`}>
                     {user.totalBalance}
                     <span>₽</span>
                   </div>

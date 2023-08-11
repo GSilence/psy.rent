@@ -7,7 +7,7 @@ import roles from '../../../utils/roleOptions';
 
 
 function UserModal({
-  user, onSaveUser, onCancelUser, onChangeStatusUser,
+  user, onSaveUser, onCancelUser, onChangeStatusUser, selectedRole,
 }) {
   return (
     <>
@@ -28,24 +28,24 @@ function UserModal({
             <label htmlFor="fio" className="typical-form__label typical-form__label_long">
               <span>Фамилия Имя</span>
               <div style={{ display: 'flex', flexDirection: 'row', gap: '24px' }}>
-                <input className="typical-form__input input-editable" type="text" id="user-firstName" defaultValue={user.firstName} />
-                <input className="typical-form__input input-editable" type="text" id="user-lastName" defaultValue={user.lastName} />
+                <input className="typical-form__input input-editable" type="text" id="user-firstName" defaultValue={user.firstName} placeholder="Иван" />
+                <input className="typical-form__input input-editable" type="text" id="user-lastName" defaultValue={user.lastName} placeholder="Иванов" />
               </div>
             </label>
             <div className="typical-form__2row">
               <label htmlFor="email" className="typical-form__label typical-form__label_50">
                 <span>Email</span>
-                <input className="typical-form__input input-editable" type="text" id="user-email" defaultValue={user.email} />
+                <input className="typical-form__input input-editable" type="text" id="user-email" defaultValue={user.email} placeholder="email@ya.ru" />
               </label>
               <label htmlFor="phone" className="typical-form__label typical-form__label_50">
                 <span>Телефон</span>
-                <input className="typical-form__input input-editable" type="text" id="user-phone" defaultValue={user.phone} />
+                <input className="typical-form__input input-editable" type="text" id="user-phone" defaultValue={user.phone} placeholder="+79991112233" />
               </label>
             </div>
             <div className="typical-form__2row">
               <label htmlFor="role" className="typical-form__label typical-form__label_50">
                 <span>Роль</span>
-                <select className="typical-form__input input-editable" id="user-role" defaultValue={user.role}>
+                <select className="typical-form__input input-editable" id="user-role" defaultValue={user.role || selectedRole}>
                   {roles.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
                 </select>
               </label>
@@ -95,6 +95,7 @@ UserModal.propTypes = {
   onSaveUser: PropTypes.func.isRequired,
   onCancelUser: PropTypes.func.isRequired,
   onChangeStatusUser: PropTypes.func.isRequired,
+  selectedRole: PropTypes.string.isRequired,
 };
 
 export default UserModal;
