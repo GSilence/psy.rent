@@ -102,7 +102,7 @@ function parseUser(user) {
   return {
     id: get(user, 'id', null),
     fullName: `${get(user, 'lastName', '')} ${get(user, 'firstName', '')} ${get(user, 'middleName', '')}`,
-    shortName: `${get(user, 'lastName', '')} ${Array.from(get(user, 'firstName', ''))[0]}.${Array.from(get(user, 'middleName', ''))[0]}.`,
+    shortName: `${get(user, 'lastName', '')} ${Array.from(get(user, 'firstName', ''))[0]}.`,
     logoURL: get(user, 'logo_id.urlLink', null),
     role: get(user, 'role[0]', ''),
     firstName: get(user, 'firstName', ''),
@@ -213,6 +213,28 @@ export function getBookings(searchData) {
   return api
     .structure('booking')
     .getData('getBookings', { ...searchData, pageSize: 30 })
+    .then((resp) => ({
+      tableSize: get(resp, 'pageInfo.tableSize', 0),
+      data: get(resp, 'payload', []).map((o) => parseBooking(o)),
+    }))
+    .catch(handleError);
+}
+
+export function getBookingsBusy(searchData) {
+  return api
+    .structure('booking')
+    .getData('getBookingsBusy', { ...searchData, pageSize: 30 })
+    .then((resp) => ({
+      tableSize: get(resp, 'pageInfo.tableSize', 0),
+      data: get(resp, 'payload', []).map((o) => parseBooking(o)),
+    }))
+    .catch(handleError);
+}
+
+export function getBookingsUser(searchData) {
+  return api
+    .structure('booking')
+    .getData('getBookingsUser', { ...searchData, pageSize: 30 })
     .then((resp) => ({
       tableSize: get(resp, 'pageInfo.tableSize', 0),
       data: get(resp, 'payload', []).map((o) => parseBooking(o)),

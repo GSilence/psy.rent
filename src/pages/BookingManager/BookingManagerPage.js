@@ -1,0 +1,183 @@
+/* eslint-disable react/no-array-index-key */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
+/* eslint-disable jsx-a11y/control-has-associated-label */
+/* eslint-disable react/button-has-type */
+import React from 'react';
+import PropTypes from 'prop-types';
+import dayjs from 'dayjs';
+import monthNames from '../../utils/monthNames';
+import getBookingTypeName from '../../utils/getBookingTypeName';
+
+
+function BookingManagerPage({
+  calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings,
+  onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick, onSelectToday,
+}) {
+  const startDays = (calendarPicker.firstDayDayOfWeek === 0 ? 1 : 8 - calendarPicker.firstDayDayOfWeek);
+  const rows = 1 + Math.ceil((calendarPicker.days - startDays) / 7);
+  const isSameYearAndMonth = calendarPicker.year === calendarPicker.selectedDate.year()
+  && calendarPicker.month === calendarPicker.selectedDate.month();
+  const timeLength = selectedLocation ? selectedLocation.timeTo - selectedLocation.timeFrom : 0;
+  return (
+    <div className="content">
+      <div className="content-wrapper">
+        <div className="client-header">
+          <div className="table">
+            <div className="table-title">
+              <div className="table-title__current">
+                <span>{`${monthNames[calendarPicker.month]} ${calendarPicker.year}`}</span>
+                <div className="go-today" onClick={onSelectToday}>Сегодня</div>
+              </div>
+              <ul className="month-navigation">
+                <li className="month-navigation__left" onClick={() => onChangeMonth(-1)} />
+                <li className="month-navigation__right" onClick={() => onChangeMonth(1)} />
+              </ul>
+            </div>
+            <table className="table-calendar">
+              <tbody>
+                <tr>
+                  <th>Пн</th>
+                  <th>Вт</th>
+                  <th>Ср</th>
+                  <th>Чт</th>
+                  <th>Пт</th>
+                  <th>Сб</th>
+                  <th>Вс</th>
+                </tr>
+                {Array(rows).fill(0).map((_, rowIndex) => {
+                  if (rowIndex === 0) {
+                    return (
+                      <tr key={rowIndex}>
+                        {Array(7).fill(0).map((__, colIndex) => {
+                          const date = Math.floor(((rowIndex * 7)) + colIndex - 6 + startDays);
+                          if (date <= 0) {
+                            return <td key={colIndex}><span className="date">&nbsp;</span></td>;
+                          }
+                          if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
+                            return <td key={colIndex}><span className={`date active ${date === dayjs().date() ? 'current' : ''}`}>{date}</span></td>;
+                          }
+                          return <td key={colIndex}><span className={`date ${isSameYearAndMonth && date === dayjs().date() ? 'current' : ''}`} onClick={() => onSelectDate(date)}>{date}</span></td>;
+                        })}
+                      </tr>
+                    );
+                  }
+                  return (
+                    <tr key={rowIndex}>
+                      {Array(7).fill(0).map((__, colIndex) => {
+                        const date = Math.floor(((rowIndex * 7)) + colIndex - 6 + startDays);
+                        if (date <= calendarPicker.days) {
+                          if (isSameYearAndMonth && date === calendarPicker.selectedDate.date()) {
+                            return <td key={colIndex}><span className={`date active ${date === dayjs().date() ? 'current' : ''}`}>{date}</span></td>;
+                          }
+                          return <td key={colIndex}><span className={`date ${isSameYearAndMonth && date === dayjs().date() ? 'current' : ''}`} onClick={() => onSelectDate(date)}>{date}</span></td>;
+                        }
+                        return <td key={colIndex}><span className="date">&nbsp;</span></td>;
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="location">
+            <div className="subcontent-menu">
+              {locations.map((l) => (
+                <div
+                  key={l.id}
+                  onClick={() => onSelectLocation(l)}
+                  className={l.id === selectedLocation?.id ? 'subcontent-menu__adress active' : 'subcontent-menu__adress'}
+                >
+                  <div className="subcontent-menu__img">
+                    <img src={l?.logo?.urlLink} alt="лого" />
+                  </div>
+                  <div className="subcontent-menu__title">
+                    <h3>{l.name}</h3>
+                    <div className="work-time">{`с ${l.timeFrom} до ${l.timeTo}`}</div>
+                  </div>
+                  <button className="subcontent-menu__action" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <h2 className="h2_common">{selectedLocation?.name}</h2>
+        {selectedLocation && (
+        <div className="calendar-list__wrapper calendar-list__admin">
+          <div className="calendar-list">
+            <ul className="calendar-list__row calendar-list__time">
+              <li className="calendar-list__cell calendar-list__noborder" />
+              {Array(timeLength).fill(0).map((_, index) => <li key={index} className="calendar-list__cell">{`${(selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index}:00`}</li>) }
+            </ul>
+            {selectedLocation.rooms.map((room) => (
+              <ul className="calendar-list__row calendar-list__office" key={room.id}>
+                <li className="calendar-list__title">{room.name}</li>
+                {Array(timeLength).fill(0).map((_, index) => {
+                  const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
+                  const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
+                  const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
+                  const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
+                  const isDisabled = (!calendarPicker.selectedDate.isAfter(moscowDate) && !moscowDate.isSame(calendarPicker.selectedDate, 'D')) || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour());
+                  if (booking) {
+                    if (booking.isReserve) {
+                      return (
+                        <li className="calendar-list__cell" key={index}>
+                          <div className="order-active order_reserv" onClick={() => onSelectBooking(booking)}>
+                            <span className="order-title">{booking.type === 'normal' ? 'Резерв' : 'Еженед.'}</span>
+                            <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
+                          </div>
+                        </li>
+                      );
+                    }
+                    return (
+                      <li className="calendar-list__cell" key={index}>
+                        <div className={`order-active order_${booking.type} ${booking.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(booking)}>
+                          <span>{booking.user?.shortName}</span>
+                          <span className="order-title">{`${getBookingTypeName(booking.type)} (${booking.cost}₽)`}</span>
+                          {/* <span>{`${booking.costOriginal}₽`}</span> */}
+                        </div>
+                      </li>
+                    );
+                  }
+                  if (!isDisabled) {
+                    if (picked) {
+                      return <li className="calendar-list__cell pick" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index} />;
+                    }
+                    return <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index} />;
+                  }
+                  return <li className="calendar-list__cell expired" style={{ cursor: 'initial' }} key={index} />;
+                })}
+
+              </ul>
+            ))}
+          </div>
+        </div>
+        )}
+      </div>
+      {selectedDaysAndRooms.length > 0 && <div className="btn pick-up action-common active" onClick={onBookClick}>Забронировать</div>}
+    </div>
+  );
+}
+
+
+BookingManagerPage.propTypes = {
+  calendarPicker: PropTypes.shape().isRequired,
+  onChangeMonth: PropTypes.func.isRequired,
+  selectedLocation: PropTypes.shape(),
+  locations: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  onSelectLocation: PropTypes.func.isRequired,
+  onSelectDate: PropTypes.func.isRequired,
+  bookings: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  onSelectBooking: PropTypes.func.isRequired,
+  selectedDaysAndRooms: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  onSelectDaysAndRooms: PropTypes.func.isRequired,
+  onBookClick: PropTypes.func.isRequired,
+  onSelectToday: PropTypes.func.isRequired,
+};
+
+BookingManagerPage.defaultProps = {
+  selectedLocation: null,
+};
+
+
+export default BookingManagerPage;

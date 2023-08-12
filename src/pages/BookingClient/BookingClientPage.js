@@ -10,9 +10,9 @@ import monthNames from '../../utils/monthNames';
 import getBookingTypeName from '../../utils/getBookingTypeName';
 
 
-function BookingPage({
+function BookingClientPage({
   calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings,
-  onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick, onSelectToday,
+  onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick, onSelectToday, userBookings,
 }) {
   const startDays = (calendarPicker.firstDayDayOfWeek === 0 ? 1 : 8 - calendarPicker.firstDayDayOfWeek);
   const rows = 1 + Math.ceil((calendarPicker.days - startDays) / 7);
@@ -94,6 +94,7 @@ function BookingPage({
                   <div className="subcontent-menu__title">
                     <h3>{l.name}</h3>
                     <div className="work-time">{`с ${l.timeFrom} до ${l.timeTo}`}</div>
+                    <div className={`balance-user ${l.sum >= 0 ? 'balance_up' : 'balance_down'}`}>{`${l.sum}₽`}</div>
                   </div>
                   <button className="subcontent-menu__action" />
                 </div>
@@ -114,38 +115,45 @@ function BookingPage({
                 <li className="calendar-list__title">{room.name}</li>
                 {Array(timeLength).fill(0).map((_, index) => {
                   const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
-                  const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
+                  const bookingBusy = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
                   const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
                   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
                   const isDisabled = (!calendarPicker.selectedDate.isAfter(moscowDate) && !moscowDate.isSame(calendarPicker.selectedDate, 'D')) || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour());
-                  if (booking) {
-                    if (booking.isReserve) {
+
+                  const bookingUser = userBookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
+                  if (bookingUser) {
+                    if (bookingUser.isReserve) {
                       return (
                         <li className="calendar-list__cell" key={index}>
-                          <div className="order-active order_reserv" onClick={() => onSelectBooking(booking)}>
-                            <span className="order-title">{booking.type === 'normal' ? 'Резерв' : 'Еженед.'}</span>
-                            <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
+                          <div className="order-active order_reserv" onClick={() => onSelectBooking(bookingUser)}>
+                            <span className="order-title">{bookingUser.type === 'normal' ? 'Резерв' : 'Еженед.'}</span>
                           </div>
                         </li>
                       );
                     }
                     return (
                       <li className="calendar-list__cell" key={index}>
-                        <div className={`order-active order_${booking.type} ${booking.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(booking)}>
-                          <span>{booking.user?.shortName}</span>
-                          <span className="order-title">{`${getBookingTypeName(booking.type)} (${booking.cost}₽)`}</span>
-                          {/* <span>{`${booking.costOriginal}₽`}</span> */}
+                        <div className={`order-active order_${bookingUser.type} ${bookingUser.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(bookingUser)}>
+                          <span className="order-title">{getBookingTypeName(bookingUser.type)}</span>
+                          <span>{`${bookingUser.cost}₽`}</span>
                         </div>
                       </li>
                     );
                   }
+
+                  if (bookingBusy) {
+                    return (
+                      <li className="calendar-list__cell booked" key={index} />
+                    );
+                  }
+
                   if (!isDisabled) {
                     if (picked) {
                       return <li className="calendar-list__cell pick" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index} />;
                     }
                     return <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index} />;
                   }
-                  return <li className="calendar-list__cell expired" style={{ cursor: 'initial' }} key={index} />;
+                  return <li className="calendar-list__cell booked" style={{ cursor: 'initial' }} key={index} />;
                 })}
 
               </ul>
@@ -160,7 +168,7 @@ function BookingPage({
 }
 
 
-BookingPage.propTypes = {
+BookingClientPage.propTypes = {
   calendarPicker: PropTypes.shape().isRequired,
   onChangeMonth: PropTypes.func.isRequired,
   selectedLocation: PropTypes.shape(),
@@ -173,11 +181,12 @@ BookingPage.propTypes = {
   onSelectDaysAndRooms: PropTypes.func.isRequired,
   onBookClick: PropTypes.func.isRequired,
   onSelectToday: PropTypes.func.isRequired,
+  userBookings: PropTypes.arrayOf(PropTypes.shape()).isRequired,
 };
 
-BookingPage.defaultProps = {
+BookingClientPage.defaultProps = {
   selectedLocation: null,
 };
 
 
-export default BookingPage;
+export default BookingClientPage;
