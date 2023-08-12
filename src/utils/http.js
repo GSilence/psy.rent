@@ -206,6 +206,7 @@ function parseBooking(object) {
     parentBooking: get(object, 'parentBooking_id', null),
     isReserve: get(object, 'isReserve', false),
     isWasRegular: get(object, 'isWasRegular', false),
+    clientComment: get(object, 'clientComment'),
   };
 }
 

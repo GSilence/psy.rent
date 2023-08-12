@@ -3,10 +3,12 @@ import React, { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import Cookies from 'universal-cookie';
 import BookingClientPage from './BookingClientPage';
+import BookingModal from './components/BookingModal';
 import {
-  getBookings, getLocations, bookingInput, getUserBalance, getBookingsBusy, getBookingsUser,
+  getLocations, bookingInput, getUserBalance, getBookingsBusy, getBookingsUser,
 } from '../../utils/http';
 import Loader from '../../components/Loader/Loader';
+import getNewId from '../../utils/getNewId';
 
 
 const cookies = new Cookies();
@@ -19,6 +21,7 @@ function BookingClientModule() {
   const [selectedDaysAndRooms, setSelectedDaysAndRooms] = useState([]);
   const [locationTimeOptions, setLocationTimeOptions] = useState([]);
   const [originalLocationTimeOptions, setOriginalLocationTimeOptions] = useState([]);
+  const [selectedBooking, setSelectedBooking] = useState(null);
   const [calendarPicker, setCalendarPicker] = useState({
     year: dayjs().year(),
     month: dayjs().month(),
@@ -49,7 +52,6 @@ function BookingClientModule() {
             sum: result[0].data.find((b) => b.location.id === loc.id)?.sum,
           });
         });
-        console.log(result);
         setLocations(fullLocations);
         if (fullLocations[0]?.id) {
           const timeOpt = getLocationTimeOptions(fullLocations[0].timeFrom, fullLocations[0].timeTo);
@@ -81,6 +83,12 @@ function BookingClientModule() {
     return result;
   };
 
+  const getEmptySlots = async (dateString, roomId, time) => {
+    // const slotsRes = await getBookings({ dateString, location: selectedLocation.id });
+    // const book = slotsRes.data;
+    // setLocationTimeOptions(parseEmptyTimeSlots(originalLocationTimeOptions, book, roomId, time));
+  };
+
   const onChangeMonth = (direction) => {
     const newDate = dayjs(getProperDateString(calendarPicker.year, calendarPicker.month + 1 + direction, 1));
     setCalendarPicker({
@@ -99,9 +107,10 @@ function BookingClientModule() {
       calendarPicker.selectedDate.month() + 1, calendarPicker.selectedDate.date());
     setLocationTimeOptions(getLocationTimeOptions(newLocation.timeFrom, newLocation.timeTo));
 
-    getBookings({ dateString, location: newLocation.id })
+    Promise.all([getBookingsBusy({ dateString, location: newLocation.id }), getBookingsUser({ dateString, location: newLocation.id })])
       .then((res) => {
-        setBookings(res.data);
+        setBookings(res[0].data);
+        setUserBookings(res[1].data);
         setIsLoading(false);
         setSelectedLocation(newLocation);
       });
@@ -111,9 +120,10 @@ function BookingClientModule() {
     setIsLoading(true);
     const dateString = getProperDateString(calendarPicker.year, calendarPicker.month + 1, selectedDay);
     const newDate = dayjs(dateString);
-    getBookings({ dateString, location: selectedLocation?.id })
+    Promise.all([getBookingsBusy({ dateString, location: selectedLocation?.id }), getBookingsUser({ dateString, location: selectedLocation?.id })])
       .then((res) => {
-        setBookings(res.data);
+        setBookings(res[0].data);
+        setUserBookings(res[1].data);
         setIsLoading(false);
         setCalendarPicker({ ...calendarPicker, selectedDate: newDate });
         setSelectedDaysAndRooms([]);
@@ -123,9 +133,10 @@ function BookingClientModule() {
   const onSelectToday = () => {
     setIsLoading(true);
     const dateString = getProperDateString(dayjs().year(), dayjs().month() + 1, dayjs().date());
-    getBookings({ dateString, location: selectedLocation?.id })
+    Promise.all([getBookingsBusy({ dateString, location: selectedLocation?.id }), getBookingsUser({ dateString, location: selectedLocation?.id })])
       .then((res) => {
-        setBookings(res.data);
+        setBookings(res[0].data);
+        setUserBookings(res[1].data);
         setIsLoading(false);
         setCalendarPicker({
           year: dayjs().year(),
@@ -139,6 +150,68 @@ function BookingClientModule() {
       });
   };
 
+  const onSelectBooking = async (booking) => {
+    setSelectedBooking({
+      dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
+      date: calendarPicker.selectedDate,
+      selectedDaysAndRooms: [booking],
+      isEdit: true,
+      isAuditorium: booking.room.type === 'auditorium',
+      isMultipleRooms: false,
+    });
+    setLocationTimeOptions(parseEmptyTimeSlots(originalLocationTimeOptions, bookings, booking.room.id, booking.time));
+  };
+
+  const onSelectDaysAndRooms = (obj) => {
+    if (obj.isAdd) {
+      setSelectedDaysAndRooms([...selectedDaysAndRooms, { ...obj, id: getNewId() }]);
+    }
+    if (!obj.isAdd) {
+      setSelectedDaysAndRooms(selectedDaysAndRooms.filter((e) => !(e.room.id === obj.room.id && obj.time === e.time)));
+    }
+  };
+
+  const onBookClick = async () => {
+    const isAuditorium = !!selectedDaysAndRooms.find((o) => o.room.type === 'auditorium');
+    const isMultipleRooms = selectedDaysAndRooms.length > 1;
+    let isAllAuditorium = true;
+    selectedDaysAndRooms.forEach((r) => {
+      if (r.room.type !== 'auditorium') {
+        isAllAuditorium = false;
+      }
+    });
+    setSelectedBooking({
+      dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
+      date: calendarPicker.selectedDate,
+      selectedDaysAndRooms,
+      isEdit: false,
+      isAuditorium,
+      isMultipleRooms,
+      isAllAuditorium,
+    });
+  };
+
+  const onCancelBooking = () => {
+    setSelectedBooking(null);
+  };
+
+  const onDeleteBooking = async () => {
+
+  };
+
+  const onSaveBooking = () => {
+
+  };
+
+  let rooms = [];
+  if (selectedLocation && selectedBooking) {
+    if (selectedBooking.selectedDaysAndRooms[0].type === 'group') {
+      rooms = selectedLocation.rooms.filter((r) => r.type === 'auditorium' || r.id === selectedBooking.selectedDaysAndRooms[0].room.id);
+    } else {
+      rooms = selectedLocation.rooms;
+    }
+  }
+
   return (
     <>
       <BookingClientPage
@@ -151,13 +224,24 @@ function BookingClientModule() {
         bookings={bookings}
         userBookings={userBookings}
         isLoading={isLoading}
-        // onSelectBooking={onSelectBooking}
+        onSelectBooking={onSelectBooking}
         selectedDaysAndRooms={selectedDaysAndRooms}
-        // onSelectDaysAndRooms={onSelectDaysAndRooms}
-        // onBookClick={onBookClick}
+        onSelectDaysAndRooms={onSelectDaysAndRooms}
+        onBookClick={onBookClick}
         onSelectToday={onSelectToday}
       />
       {isLoading && <Loader />}
+      {selectedBooking && (
+      <BookingModal
+        booking={selectedBooking}
+        onSaveBooking={onSaveBooking}
+        onCancelBooking={onCancelBooking}
+        rooms={rooms}
+        locationTimeOptions={locationTimeOptions}
+        onDeleteBooking={onDeleteBooking}
+        getEmptySlots={getEmptySlots}
+      />
+      )}
     </>
   );
 }
