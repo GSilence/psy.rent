@@ -89,8 +89,9 @@ function BookingClientModule() {
   };
 
   const getEmptySlots = async (dateString, roomId, time) => {
-    const slotsRes = await getBookingsBusy({ dateString, location: selectedLocation.id });
-    const book = slotsRes.data;
+    const slotsRes = await getBookingsUser({ dateString, location: selectedLocation.id });
+    const userSlotRes = await getBookingsBusy({ dateString, location: selectedLocation.id });
+    const book = [...slotsRes.data, ...userSlotRes.data];
     setLocationTimeOptions(parseEmptyTimeSlots(originalLocationTimeOptions, book, roomId, time));
   };
 
@@ -164,7 +165,7 @@ function BookingClientModule() {
       isAuditorium: booking.room.type === 'auditorium',
       isMultipleRooms: false,
     });
-    setLocationTimeOptions(parseEmptyTimeSlots(originalLocationTimeOptions, bookings, booking.room.id, booking.time));
+    setLocationTimeOptions(parseEmptyTimeSlots(originalLocationTimeOptions, [...bookings, ...userBookings], booking.room.id, booking.time));
   };
 
   const onSelectDaysAndRooms = (obj) => {
