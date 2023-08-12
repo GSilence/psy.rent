@@ -56,7 +56,7 @@ function TopUp({ onClose }) {
         <div className="modal-mobile">
           <div className="modal-common__header">
             <h2>Пополнить счет</h2>
-            <button className="action-close btn__close" />
+            <button className="action-close btn__close" onClick={onClose} />
           </div>
           <form className="typical-form">
             <label htmlFor="fio" className="typical-form__label typical-form__label_long">

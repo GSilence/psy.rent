@@ -15,7 +15,7 @@ import getRole from '../../utils/getRole';
 const cookies = new Cookies();
 function Sidebar({ history }) {
   let buttons = [];
-  if (getRole()?.value === 'client') {
+  if (getRole()?.value === 'client' || getRole()?.value === 'specialist') {
     buttons = [
       { route: routes.profile, name: 'Профиль' },
       { route: routes.calendar, name: 'Бронирования' },
@@ -23,7 +23,7 @@ function Sidebar({ history }) {
       { route: routes.support, name: 'Поддержка' },
     ];
   }
-  if (getRole()?.value === 'manager') {
+  if (getRole()?.value === 'manager' || getRole()?.value === 'admin') {
     buttons = [
       { route: routes.profile, name: 'Профиль' },
       { route: routes.calendar, name: 'Календарь' },

@@ -12,7 +12,7 @@ import roles from '../../utils/roleOptions';
 
 
 function UsersPage({
-  paginationCurrent, paginationTotal, onPaginationClick, users, onSelectUser, onSearchByText, selectedRole, onSelectRole,
+  paginationCurrent, paginationTotal, onPaginationClick, users, onSelectUser, onSearchByText, selectedRole, onSelectRole, handleKeyDown,
 }) {
   return (
     <div className="content">
@@ -26,7 +26,7 @@ function UsersPage({
         <div className="content__common-header">
           <h2 className="h2_common">Пользователи</h2>
           <div className="search-area">
-            <input className="search-area__input" type="text" placeholder="Введите имя пользователя" id="user-search" />
+            <input className="search-area__input" type="text" placeholder="Введите имя пользователя" id="user-search" onKeyDown={handleKeyDown} />
             <button className="search-area__btn" onClick={onSearchByText}>Искать</button>
           </div>
         </div>
@@ -115,6 +115,7 @@ UsersPage.propTypes = {
   onSearchByText: PropTypes.func.isRequired,
   selectedRole: PropTypes.string.isRequired,
   onSelectRole: PropTypes.func.isRequired,
+  handleKeyDown: PropTypes.func.isRequired,
 };
 
 

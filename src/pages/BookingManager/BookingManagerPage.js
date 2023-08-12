@@ -120,7 +120,7 @@ function BookingManagerPage({
                   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
                   const isDisabled = (!calendarPicker.selectedDate.isAfter(moscowDate) && !moscowDate.isSame(calendarPicker.selectedDate, 'D'))
                   || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour())
-                  || (getRole()?.value === 'specialist' && ((calendarPicker.selectedDate.isAfter(moscowDate.add(14, 'd')) && room.type === 'room') || (calendarPicker.selectedDate.isAfter(moscowDate.add(90, 'd')) && room.type === 'auditorium')));
+                  || (getRole()?.value === 'specialist' && calendarPicker.selectedDate.isAfter(moscowDate.add(14, 'd')));
                   if (booking) {
                     if (booking.isReserve) {
                       return (

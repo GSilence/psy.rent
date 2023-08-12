@@ -11,7 +11,7 @@ import roles from '../../utils/roleOptions';
 
 
 const cookies = new Cookies();
-const pageSize = 2;
+const pageSize = 30;
 function UsersModule() {
   const [isLoading, setIsLoading] = useState(true);
   const [users, setUsers] = useState([]);
@@ -47,6 +47,12 @@ function UsersModule() {
         setIsLoading(false);
         setSearchText(search);
       });
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter') {
+      onSearchByText();
+    }
   };
 
   const onSelectRole = (newRole) => {
@@ -126,7 +132,7 @@ function UsersModule() {
       phone,
       comment,
       role,
-      isActive: selectedUser.isActive,
+      isActive: selectedUser.isNew ? true : selectedUser.isActive,
       isBlocked: selectedUser.isBlocked,
       token: cookies.get('token'),
     };
@@ -209,6 +215,7 @@ function UsersModule() {
         onSearchByText={onSearchByText}
         selectedRole={selectedRole}
         onSelectRole={onSelectRole}
+        handleKeyDown={handleKeyDown}
       />
       {selectedUser && (
       <UserModal
