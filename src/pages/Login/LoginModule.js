@@ -4,19 +4,17 @@ import PropTypes from 'prop-types';
 import md5 from 'md5';
 import dayjs from 'dayjs';
 import { withRouter } from 'react-router';
-import Login from './Login/Login';
-import Register from './Register/Register';
 import { routes } from '../../utils/routes';
 import {
   auth, register,
 } from '../../utils/http';
 import Notification from '../../components/Notification/Notification';
+import LoginPage from './LoginPage';
 
 
 const cookies = new Cookies();
 function LoginModule({ history }) {
-  const [loading, setLoading] = useState(false);
-  const [isLogin, setIsLogin] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [isShowError, setIsShowError] = useState(false);
 
   useEffect(() => {
@@ -33,7 +31,7 @@ function LoginModule({ history }) {
       setIsShowError(true);
       return;
     }
-    setLoading(true);
+    setIsLoading(true);
     auth({ email, password: md5(password), createDate: dayjs().format('YYYY-MM-DD') })
       .then((rsp) => {
         if (rsp.code === 'success') {
@@ -43,7 +41,7 @@ function LoginModule({ history }) {
           history.push(routes.profile);
         }
         if (rsp.code === 'error') {
-          setLoading(false);
+          setIsLoading(false);
           setIsShowError(true);
         }
       });
@@ -58,42 +56,27 @@ function LoginModule({ history }) {
       setIsShowError(true);
       return;
     }
-    setLoading(true);
+    setIsLoading(true);
     register({
       email, phone, firstName, createDate: dayjs().format('YYYY-MM-DD'),
     })
       .then((rsp) => {
         if (rsp.code === 'success') {
-          setLoading(false);
-          setIsLogin(true);
+          setIsLoading(false);
         }
         if (rsp.code === 'error') {
-          setLoading(false);
+          setIsLoading(false);
           setIsShowError(true);
         }
       });
   };
 
-  const switchPage = () => setIsLogin(!isLogin);
-
-  if (isLogin) {
-    return (
-      <>
-        <Login
-          onLogin={onLogin}
-          isLoading={loading}
-          switchPage={switchPage}
-        />
-        <Notification isError={isShowError} handleClose={setIsShowError} />
-      </>
-    );
-  }
   return (
     <>
-      <Register
+      <LoginPage
+        onLogin={onLogin}
         onRegister={onRegister}
-        isLoading={loading}
-        switchPage={switchPage}
+        isLoading={isLoading}
       />
       <Notification isError={isShowError} handleClose={setIsShowError} />
     </>
