@@ -1,0 +1,91 @@
+/* eslint-disable react/button-has-type */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable jsx-a11y/control-has-associated-label */
+/* eslint-disable jsx-a11y/anchor-has-content */
+/* eslint-disable jsx-a11y/anchor-is-valid */
+import React, { useState, useEffect } from 'react';
+import Cookies from 'universal-cookie';
+import PropTypes from 'prop-types';
+import { editBalanceChange, getLocations, getUsers } from '../../../utils/http';
+
+
+const cookies = new Cookies();
+function TopUp({ onClose }) {
+  const [isLoading, setIsLoading] = useState(true);
+  const [locations, setLocations] = useState([]);
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    Promise.all([getLocations(), getUsers()])
+      .then((res) => {
+        setLocations(res[0].data);
+        setIsLoading(false);
+        setUsers(res[1].data);
+      });
+  }, []);
+
+  const onSave = () => {
+    const user_id = document.getElementById('topUp-user')?.value || null;
+    const location_id = document.getElementById('topUp-location')?.value || null;
+    const sum = document.getElementById('topUp-sum')?.value || null;
+
+    if (!sum) {
+      onClose();
+      return;
+    }
+
+    const obj = {
+      token: cookies.get('token'),
+      user_id,
+      location_id,
+      sum,
+    };
+
+    setIsLoading(true);
+    editBalanceChange(obj)
+      .then(() => {
+        setIsLoading(false);
+        onClose();
+      });
+  };
+
+  return (
+    <>
+      <div className="shadow active" />
+      <div className="modal-create-user modal-common jsdata__top-up-account show-block">
+        <div className="modal-mobile">
+          <div className="modal-common__header">
+            <h2>Пополнить счет</h2>
+            <button className="action-close btn__close" />
+          </div>
+          <form className="typical-form">
+            <label htmlFor="fio" className="typical-form__label typical-form__label_long">
+              <select name="user" className="typical-form__input input-editable" id="topUp-user" disabled={isLoading}>
+                {users.map((u) => <option key={u.id} value={u.id}>{u.fullName}</option>)}
+              </select>
+            </label>
+            <label htmlFor="sum" className="typical-form__label typical-form__label_long">
+              <input className="typical-form__input input-editable" name="sum" type="number" placeholder="Введите сумму" disabled={isLoading} id="topUp-sum" />
+            </label>
+            <label htmlFor="location" className="typical-form__label typical-form__label_long">
+              <select name="user" className="typical-form__input input-editable" id="topUp-location" disabled={isLoading}>
+                {locations.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
+              </select>
+            </label>
+          </form>
+          <div className="modal-btns">
+            <button className="action-close btn btn_yes btn_rounded" onClick={onSave}>Пополнить</button>
+            <button className="action-close btn btn_no btn_rounded" onClick={onClose}>Отменить</button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+
+TopUp.propTypes = {
+  onClose: PropTypes.func.isRequired,
+};
+
+export default TopUp;

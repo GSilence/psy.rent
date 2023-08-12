@@ -412,3 +412,10 @@ export function editBalance(values) {
     .sendData('editBalance', values)
     .catch(handleError);
 }
+
+export function editBalanceChange(values) {
+  return api
+    .structure('balanceChange')
+    .sendData('editBalanceChange', values)
+    .catch(handleError);
+}
