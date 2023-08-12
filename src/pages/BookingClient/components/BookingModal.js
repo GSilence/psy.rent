@@ -137,7 +137,7 @@ function BookingModal({
           <div className="typical-form__2row">
             <label className="typical-form__label typical-form__label_50">
               <span>Дата</span>
-              <input style={{ backgroundImage: 'none', paddingRight: '12px' }} className="typical-form__input input-editable" type="date" id="form-date" disabled={isDisabled} defaultValue={booking.dateString} onChange={(e) => onChangeDate(e.target.value)} />
+              <input style={{ backgroundImage: 'none', paddingRight: '12px' }} className="typical-form__input input-editable" type="date" id="form-date" disabled={isDisabled} defaultValue={booking.dateString} onChange={(e) => onChangeDate(e.target.value)} max={dayjs().add(14, 'd').toISOString().split('T')[0]} />
             </label>
             <label className="typical-form__label typical-form__label_50">
               <span>Время</span>

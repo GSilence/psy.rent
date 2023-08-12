@@ -8,6 +8,7 @@ import PropTypes from 'prop-types';
 import dayjs from 'dayjs';
 import monthNames from '../../utils/monthNames';
 import getBookingTypeName from '../../utils/getBookingTypeName';
+import getRole from '../../utils/getRole';
 
 
 function BookingManagerPage({
@@ -117,7 +118,9 @@ function BookingManagerPage({
                   const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
                   const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
                   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
-                  const isDisabled = (!calendarPicker.selectedDate.isAfter(moscowDate) && !moscowDate.isSame(calendarPicker.selectedDate, 'D')) || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour());
+                  const isDisabled = (!calendarPicker.selectedDate.isAfter(moscowDate) && !moscowDate.isSame(calendarPicker.selectedDate, 'D'))
+                  || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour())
+                  || (getRole()?.value === 'specialist' && ((calendarPicker.selectedDate.isAfter(moscowDate.add(14, 'd')) && room.type === 'room') || (calendarPicker.selectedDate.isAfter(moscowDate.add(90, 'd')) && room.type === 'auditorium')));
                   if (booking) {
                     if (booking.isReserve) {
                       return (
