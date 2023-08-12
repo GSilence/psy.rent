@@ -145,14 +145,21 @@
 		&.logout
 			background-image: url("../images/logout.svg")
 		&.stop-work
+			margin: 0 16px 0 16px
 			background-image: url("../images/icon-operation-stop.svg")
 			@media screen and (max-width: 720px)
 				display: none
 		&.stop-full
-			margin: 0 16px 0 16px
 			background-image: url("../images/icon-freeze.svg")
 			@media screen and (max-width: 720px)
 				display: none
+		&.open-mobile
+			display: none
+			background-image: url("../images/menu/icon-menu.svg")
+			background-size: 20px auto
+			@media screen and (max-width: 1000px)
+				display: block
+
 
 // Tabs in Main Page with BTN
 .tabs-content
@@ -170,6 +177,7 @@
 		font-size: 1em
 		font-weight: 600
 		color: #2c2c2c
+		cursor: pointer
 		&:hover, &.active
 			background-color: #f1eee3
 	&__btn-create
@@ -283,6 +291,7 @@
 		text-align: center
 		line-height: 32px
 		color: #fff
+		cursor: pointer
 		&.active, &:hover
 			background-color: #8ca473
 		&-prev
