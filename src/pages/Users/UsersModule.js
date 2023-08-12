@@ -179,7 +179,7 @@ function UsersModule() {
           totalBalance,
         };
         if (selectedUser.isNew) {
-          setUsers([...users, finalUser]);
+          setUsers([finalUser, ...users]);
         } else {
           setUsers(users.map((u) => (u.id === finalUser.id ? finalUser : u)));
         }
