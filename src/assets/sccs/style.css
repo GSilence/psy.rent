@@ -91,6 +91,11 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1.125em;
   }
 }
+@media screen and (max-width: 500px) {
+  .h2_common {
+    padding: 0;
+  }
+}
 
 .h3_common {
   margin: 0 0 24px 0;
@@ -909,7 +914,7 @@ table {
             order: 3;
     -ms-flex-negative: 1;
         flex-shrink: 1;
-    width: 24px;
+    width: 64px;
     padding: 0;
   }
 }
@@ -959,6 +964,11 @@ table {
 @media screen and (max-width: 1000px) {
   .sub-menu li.open-mobile {
     display: block;
+  }
+}
+@media screen and (max-width: 1000px) {
+  .sub-menu li.open-mobile {
+    margin: 0 20px 0 0;
   }
 }
 
@@ -1365,6 +1375,11 @@ table {
           flex-direction: column;
   width: 260px;
 }
+@media screen and (max-width: 720px) {
+  .history-list__info {
+    width: 100%;
+  }
+}
 .history-list__info-1 {
   margin: 0 0 8px 0;
   font-weight: 600;
@@ -1378,6 +1393,11 @@ table {
   -ms-flex-negative: 0;
       flex-shrink: 0;
 }
+@media screen and (max-width: 720px) {
+  .history-list__target {
+    width: 100%;
+  }
+}
 .history-list__target-name {
   font-weight: 600;
 }
@@ -1390,6 +1410,11 @@ table {
   width: 240px;
   -ms-flex-negative: 0;
       flex-shrink: 0;
+}
+@media screen and (max-width: 720px) {
+  .history-list__location {
+    width: 100%;
+  }
 }
 .history-list__location-1 {
   margin: 0 0 8px 0;
@@ -1608,6 +1633,8 @@ table {
   }
 }
 .header-inside__logo {
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
   width: 280px;
   height: 100%;
   padding: 24px 24px 24px 72px;
@@ -1627,7 +1654,8 @@ table {
 }
 @media screen and (max-width: 720px) {
   .header-inside__logo {
-    display: none;
+    width: 56px;
+    padding: 16px 0 16px 0;
   }
 }
 .header-inside__content {
@@ -1643,18 +1671,6 @@ table {
     font-size: 1.125em;
   }
 }
-@media screen and (max-width: 720px) {
-  .header-inside__content {
-    -webkit-box-flex: 1;
-        -ms-flex-positive: 1;
-            flex-grow: 1;
-    -webkit-box-ordinal-group: 3;
-        -ms-flex-order: 2;
-            order: 2;
-    padding: 0;
-    text-align: center;
-  }
-}
 
 .send-money {
   width: 24px;
@@ -1665,16 +1681,6 @@ table {
   background-position: 50% 50%;
   background-repeat: no-repeat;
   cursor: pointer;
-}
-@media screen and (max-width: 720px) {
-  .send-money {
-    -webkit-box-ordinal-group: 2;
-        -ms-flex-order: 1;
-            order: 1;
-    -ms-flex-negative: 1;
-        flex-shrink: 1;
-    margin: 0;
-  }
 }
 
 .main-page {
@@ -1868,13 +1874,18 @@ table {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-wrap: wrap;
-      flex-wrap: wrap;
+  flex-wrap: wrap;
+  -ms-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  position: relative;
+  z-index: 2;
   width: 100%;
   min-height: 100%;
 }
 
 .side-zone {
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
   width: 280px;
   min-height: 100%;
 }
@@ -1888,16 +1899,21 @@ table {
     width: 68px;
   }
 }
-@media screen and (max-width: 720px) {
-  .side-zone {
-    position: absolute;
-    left: -68px;
-    top: 40px;
-    height: 100%;
-  }
+.side-zone.active {
+  width: 240px;
+}
+.side-zone.active .sidemenu__li a::before {
+  margin: 0 16px 0 0;
+}
+.side-zone.active .sidemenu__li a span {
+  display: block;
 }
 
 .content {
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  position: relative;
+  z-index: 1;
   width: calc(100% - 280px);
   min-height: 100%;
   padding: 40px;
@@ -1913,15 +1929,6 @@ table {
   .content {
     width: calc(100% - 68px);
     padding: 24px 0 24px 24px;
-  }
-}
-@media screen and (max-width: 720px) {
-  .content {
-    width: 100%;
-    position: relative;
-    z-index: 1;
-    padding: 0;
-    border-radius: 0;
   }
 }
 .content__common-header {
@@ -2363,6 +2370,23 @@ table {
       -ms-flex-align: center;
           align-items: center;
 }
+@media screen and (max-width: 720px) {
+  .profile-header {
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+  }
+}
+@media screen and (max-width: 720px) {
+  .profile-header .btn_right {
+    margin: 0;
+  }
+}
+@media screen and (max-width: 500px) {
+  .profile-header .btn_right {
+    width: 100%;
+  }
+}
 
 .profile-ava {
   width: 120px;
@@ -2371,7 +2395,28 @@ table {
   border-radius: 50%;
   overflow: hidden;
 }
+@media screen and (max-width: 720px) {
+  .profile-ava {
+    margin: 0 24px 0 0;
+  }
+}
 
+.profile-foto {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+@media screen and (max-width: 720px) {
+  .profile-foto {
+    margin: 0 0 32px 0;
+  }
+}
 .profile-foto__fullname {
   margin: 0 0 16px 0;
   font-size: 1.375em;
