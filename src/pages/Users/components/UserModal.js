@@ -23,15 +23,18 @@ function UserModal({
             {!user.isNew && <button className="link link_border" onClick={() => onChangeStatusUser({ isDeleted: true, id: user.id })}>Удалить аккаунт</button>}
             {!user.isNew && <button className="link link_border" onClick={() => onChangeStatusUser({ isActive: !user.isActive, id: user.id })}>{user.isActive ? 'Деактивировать' : 'Активировать'}</button>}
           </div>
-          <form className="typical-form">
+          <form className="users-form">
             <h3>Личные данные</h3>
-            <label htmlFor="fio" className="typical-form__label typical-form__label_long">
-              <span>Фамилия Имя</span>
-              <div style={{ display: 'flex', flexDirection: 'row', gap: '24px' }}>
+            <div className="typical-form__2row">
+              <label className="typical-form__label typical-form__label_50">
+                <span>Имя</span>
                 <input className="typical-form__input input-editable" type="text" id="user-firstName" defaultValue={user.firstName} placeholder="Иван" />
+              </label>
+              <label className="typical-form__label typical-form__label_50">
+                <span>Фамилия</span>
                 <input className="typical-form__input input-editable" type="text" id="user-lastName" defaultValue={user.lastName} placeholder="Иванов" />
-              </div>
-            </label>
+              </label>
+            </div>
             <div className="typical-form__2row">
               <label htmlFor="email" className="typical-form__label typical-form__label_50">
                 <span>Email</span>
@@ -51,10 +54,7 @@ function UserModal({
               </label>
             </div>
             <h3>Локации</h3>
-            <div style={{
-              display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '24px',
-            }}
-            >
+            <div className="typical-form__2row">
               {user.balances.map((balance) => (
                 <label htmlFor="loc-1" className="typical-form__label typical-form__label_50" key={balance.id}>
                   <span>{balance.location?.name}</span>

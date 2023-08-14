@@ -18,10 +18,10 @@ function UsersPage({
     <div className="content">
       <div className="content-wrapper">
         <div className="tabs-content">
+          <div className="tabs-content__item tabs-content__btn-create action-common" onClick={() => onSelectUser({ isNew: true })}> </div>
           {roles.map((role) => (
             <a className={`tabs-content__item ${role.id === selectedRole ? 'active' : ''}`} key={role.id} onClick={() => onSelectRole(role.id)}>{role.name}</a>
           ))}
-          <button className="tabs-content__item tabs-content__btn-create action-common" onClick={() => onSelectUser({ isNew: true })}>Создать</button>
         </div>
         <div className="content__common-header">
           <h2 className="h2_common">Пользователи</h2>

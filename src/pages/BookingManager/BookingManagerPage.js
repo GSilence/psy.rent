@@ -21,7 +21,7 @@ function BookingManagerPage({
   && calendarPicker.month === calendarPicker.selectedDate.month();
   const timeLength = selectedLocation ? selectedLocation.timeTo - selectedLocation.timeFrom : 0;
   return (
-    <div className="content">
+    <div className="content content_booking">
       <div className="content-wrapper">
         <div className="client-header">
           <div className="table">
