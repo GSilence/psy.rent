@@ -5,7 +5,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 
-function Notification({ isError, isSuccess, handleClose }) {
+function Notification({
+  isError, isSuccess, handleClose, errorMessage,
+}) {
   return (
     <>
       {isError && (
@@ -19,7 +21,7 @@ function Notification({ isError, isSuccess, handleClose }) {
             </div>
             <div className="typical-form__note">
               <p>
-                <strong>Ошибка!</strong>
+                <strong>{errorMessage}</strong>
               </p>
             </div>
             <div className="modal-btns">
@@ -58,11 +60,13 @@ Notification.propTypes = {
   isSuccess: PropTypes.bool,
   isError: PropTypes.bool,
   handleClose: PropTypes.func.isRequired,
+  errorMessage: PropTypes.string,
 };
 
 Notification.defaultProps = {
   isSuccess: false,
   isError: false,
+  errorMessage: 'Ошибка!',
 };
 
 export default Notification;

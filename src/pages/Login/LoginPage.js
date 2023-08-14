@@ -71,6 +71,9 @@ function LoginPage({ isLoading, onRegister, onLogin }) {
               <input className="typical-form__input" name="name" type="text" placeholder="Введите Имя" id="register-firstName" disabled={isLoading} />
             </label>
             <label htmlFor="fio" className="typical-form__label typical-form__label_long">
+              <input className="typical-form__input" name="name" type="text" placeholder="Введите Фамилию" id="register-lastName" disabled={isLoading} />
+            </label>
+            <label htmlFor="fio" className="typical-form__label typical-form__label_long">
               <input className="typical-form__input" name="email" type="text" placeholder="Введите свою почту" id="register-email" disabled={isLoading} />
             </label>
             <label htmlFor="sum" className="typical-form__label typical-form__label_long">

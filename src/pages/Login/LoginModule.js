@@ -16,6 +16,7 @@ const cookies = new Cookies();
 function LoginModule({ history }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isShowError, setIsShowError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null);
 
   useEffect(() => {
     if (cookies.get('token')) {
@@ -51,9 +52,11 @@ function LoginModule({ history }) {
     const email = document.getElementById('register-email')?.value || null;
     const phone = document.getElementById('register-phone')?.value || null;
     const firstName = document.getElementById('register-firstName')?.value || null;
+    const lastName = document.getElementById('register-lastName')?.value || null;
 
-    if (!email || !phone || !firstName) {
+    if (!email || !phone || !firstName || !lastName) {
       setIsShowError(true);
+      setErrorMessage('Ошибка. Заполните все поля');
       return;
     }
     setIsLoading(true);
@@ -61,12 +64,17 @@ function LoginModule({ history }) {
       email, phone, firstName, createDate: dayjs().format('YYYY-MM-DD'),
     })
       .then((rsp) => {
-        if (rsp.code === 'success') {
-          setIsLoading(false);
-        }
-        if (rsp.code === 'error') {
-          setIsLoading(false);
+        setIsLoading(false);
+        if (rsp.code === 'error email') {
           setIsShowError(true);
+          setErrorMessage('Ошибка. Пользователь с таким email уже зарегистрирован');
+        }
+        if (rsp.code === 'error phone') {
+          setIsShowError(true);
+          setErrorMessage('Ошибка. Пользователь с таким телефоном уже зарегистрирован');
+        }
+        if (rsp.code === 'success') {
+          window.location.reload();
         }
       });
   };
@@ -78,7 +86,7 @@ function LoginModule({ history }) {
         onRegister={onRegister}
         isLoading={isLoading}
       />
-      <Notification isError={isShowError} handleClose={setIsShowError} />
+      <Notification isError={isShowError} handleClose={setIsShowError} errorMessage={errorMessage} />
     </>
   );
 }
