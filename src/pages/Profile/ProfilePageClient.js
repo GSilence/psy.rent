@@ -3,7 +3,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { routes } from '../../utils/routes';
-import { userDefaultLogo } from '../../assets/images/defaultuserlogo.jpg';
+import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 
 function ProfilePageClient({
