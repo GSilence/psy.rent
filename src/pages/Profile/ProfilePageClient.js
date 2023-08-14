@@ -3,6 +3,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { routes } from '../../utils/routes';
+import { userDefaultLogo } from '../../assets/images/defaultuserlogo.jpg';
 
 
 function ProfilePageClient({
@@ -12,7 +13,7 @@ function ProfilePageClient({
     <div className="content">
       <div className="content-wrapper">
         <div className="client-header profile-header">
-          <img className="profile-ava" src={user.logoURL} alt="Имя клиента" />
+          <img className="profile-ava" src={user.logoURL ? user.logoURL : userDefaultLogo} alt="Имя клиента" />
           {!isEdit && (
           <div className="profile-foto">
             <div className="profile-foto__fullname">{user.fullName}</div>
@@ -21,7 +22,7 @@ function ProfilePageClient({
           </div>
           )}
           {isEdit && (
-            <div className="profile-foto" style={{ display: 'flex', flexDirection: 'column' }}>
+            <div className="profile-foto">
               <input className="profile-foto__fullname edit" defaultValue={user.fullName} id="profile-fullName" />
               <input className="profile-foto__email edit" defaultValue={user.email} id="profile-email" />
               <input className="profile-foto__phone edit" defaultValue={user.phone} id="profile-phone" />
