@@ -32,7 +32,7 @@ function BookingModal({
     }
     const weekDay = booking.date.day().toString();
     setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
-    || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditorium)
+    || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom !== isAuditorium)
       .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost);
   }, []);
 
@@ -72,7 +72,7 @@ function BookingModal({
   const onChangeRoomType = (isRoom) => {
     const weekDay = booking.date.day().toString();
     setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
-      || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === !isRoom)
+      || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === isRoom)
         .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost);
   };
 

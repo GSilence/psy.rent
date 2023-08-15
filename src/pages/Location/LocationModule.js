@@ -122,11 +122,21 @@ function LocationModule() {
           .then((newRoomCosts) => {
             if (!objToSave.id) {
               setLocations(locations.map((l) => (l.id === selectedLocationId
-                ? ({ ...l, rooms: [...l.rooms, { ...objToSave, id: resp.id, roomCosts: newRoomCosts }] })
+                ? ({
+                  ...l,
+                  rooms: [...l.rooms, {
+                    ...objToSave, id: resp.id, roomCosts: newRoomCosts, photos: [],
+                  }],
+                })
                 : l)));
             } else {
               setLocations(locations.map((l) => (l.id === selectedLocationId
-                ? ({ ...l, rooms: l.rooms.map((r) => (r.id === objToSave.id ? ({ ...r, ...objToSave, roomCosts: newRoomCosts }) : r)) })
+                ? ({
+                  ...l,
+                  rooms: l.rooms.map((r) => (r.id === objToSave.id ? ({
+                    ...r, ...objToSave, roomCosts: newRoomCosts, photos: [],
+                  }) : r)),
+                })
                 : l)));
             }
             setRoomInEdit(null);
