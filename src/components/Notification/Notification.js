@@ -21,7 +21,7 @@ function Notification({
             </div>
             <div className="typical-form__note">
               <p>
-                <strong>{errorMessage}</strong>
+                <strong>{errorMessage || 'Ошибка'}</strong>
               </p>
             </div>
             <div className="modal-btns">

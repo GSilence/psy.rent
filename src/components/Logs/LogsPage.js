@@ -6,6 +6,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Activity from '../Activity/Activity';
+import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 
 function LogsPage({
@@ -19,19 +20,19 @@ function LogsPage({
           <div className="statistics-menu">
             <h2 className="h2_common">Выберите адрес</h2>
             <div className="subcontent-menu">
-              {locations.map((location) => (
+              {locations.map((l) => (
                 <div
-                  className={`subcontent-menu__adress ${selectedLocationId === location.id ? 'active' : ''}`}
-                  key={location.id}
-                  onClick={() => onChangeLocation(location.id)}
+                  className={`subcontent-menu__adress ${selectedLocationId === l.id ? 'active' : ''}`}
+                  key={l.id}
+                  onClick={() => onChangeLocation(l.id)}
                 >
                   <div className="subcontent-menu__img">
-                    <img src={location.logo?.urlLink} alt="Вознесенский" />
+                    <img src={l?.logo?.urlLink || userDefaultLogo} alt="Вознесенский" />
                   </div>
                   <div className="subcontent-menu__title">
-                    <h3>{location.address}</h3>
-                    <div className="work-time">{`с ${location.timeFrom} до ${location.timeTo}`}</div>
-                    {location.sum && <div className={`balance-user ${location.sum > 0 ? 'balance_up' : 'balance_down'}`}>{`${location.sum}₽`}</div>}
+                    <h3>{l.address}</h3>
+                    <div className="work-time">{`с ${l.timeFrom} до ${l.timeTo}`}</div>
+                    {l.sum && <div className={`balance-user ${l.sum > 0 ? 'balance_up' : 'balance_down'}`}>{`${l.sum}₽`}</div>}
                   </div>
                   <button className="subcontent-menu__action" />
                 </div>

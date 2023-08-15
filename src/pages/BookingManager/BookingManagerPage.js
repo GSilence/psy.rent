@@ -9,6 +9,7 @@ import dayjs from 'dayjs';
 import monthNames from '../../utils/monthNames';
 import getBookingTypeName from '../../utils/getBookingTypeName';
 import getRole from '../../utils/getRole';
+import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 
 function BookingManagerPage({
@@ -90,7 +91,7 @@ function BookingManagerPage({
                   className={l.id === selectedLocation?.id ? 'subcontent-menu__adress active' : 'subcontent-menu__adress'}
                 >
                   <div className="subcontent-menu__img">
-                    <img src={l?.logo?.urlLink} alt="лого" />
+                    <img src={l?.logo?.urlLink || userDefaultLogo} alt="лого" />
                   </div>
                   <div className="subcontent-menu__title">
                     <h3>{l.name}</h3>

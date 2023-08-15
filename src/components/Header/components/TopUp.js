@@ -10,7 +10,7 @@ import { editBalanceChange, getLocations, getUsers } from '../../../utils/http';
 
 
 const cookies = new Cookies();
-function TopUp({ onClose }) {
+function TopUp({ onClose, onSave }) {
   const [isLoading, setIsLoading] = useState(true);
   const [locations, setLocations] = useState([]);
   const [users, setUsers] = useState([]);
@@ -24,7 +24,7 @@ function TopUp({ onClose }) {
       });
   }, []);
 
-  const onSave = () => {
+  const onSaveModal = () => {
     const user_id = document.getElementById('topUp-user')?.value || null;
     const location_id = document.getElementById('topUp-location')?.value || null;
     const sum = document.getElementById('topUp-sum')?.value || null;
@@ -46,6 +46,7 @@ function TopUp({ onClose }) {
       .then(() => {
         setIsLoading(false);
         onClose();
+        onSave();
       });
   };
 
@@ -74,7 +75,7 @@ function TopUp({ onClose }) {
             </label>
           </form>
           <div className="modal-btns">
-            <button className="action-close btn btn_yes btn_rounded" onClick={onSave}>Пополнить</button>
+            <button className="action-close btn btn_yes btn_rounded" onClick={onSaveModal}>Пополнить</button>
             <button className="action-close btn btn_no btn_rounded" onClick={onClose}>Отменить</button>
           </div>
         </div>
@@ -86,6 +87,7 @@ function TopUp({ onClose }) {
 
 TopUp.propTypes = {
   onClose: PropTypes.func.isRequired,
+  onSave: PropTypes.func.isRequired,
 };
 
 export default TopUp;

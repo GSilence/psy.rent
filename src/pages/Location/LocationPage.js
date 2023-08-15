@@ -4,6 +4,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { orderBy } from 'lodash';
+import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 
 function LocationPage({
@@ -68,7 +69,7 @@ function LocationPage({
                 <li className="edit-data__description">
                   <p>{room.description}</p>
                 </li>
-                <li className="edit-data__img"><img src={room.logo?.urlLink} alt="Кабинет 1" /></li>
+                <li className="edit-data__img"><img src={room.photos[0]?.urlLink || userDefaultLogo} alt="Кабинет 1" /></li>
                 <li><button className="action-common edit-data__delete" /></li>
               </ul>
             ))}

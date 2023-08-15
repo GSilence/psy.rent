@@ -51,6 +51,12 @@ function Header({ history }) {
     ].find((r) => r.route === pathname)?.name;
   }
 
+  const onSave = () => {
+    if (pathname === routes.users) {
+      window.location.reload();
+    }
+  };
+
   if (!isVisible || !cookies.get('token')) {
     return null;
   }
@@ -66,7 +72,7 @@ function Header({ history }) {
           <li className="logout"><a onClick={onLogout} /></li>
         </ul>
       </div>
-      {isShowTopUp && <TopUp onClose={() => setIsShowTopUp(false)} />}
+      {isShowTopUp && <TopUp onClose={() => setIsShowTopUp(false)} onSave={onSave} />}
     </>
   );
 }
