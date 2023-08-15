@@ -23,15 +23,15 @@ function Logs({ history }) {
 
   useEffect(async () => {
     const pathname = get(history, 'location.pathname', '');
-    if (pathname === routes.logs && getRole() === 'manager') {
+    if (pathname === routes.logs && (getRole() === 'manager' || getRole().value === 'admin')) {
       setIsShowFilter(true);
     }
     let newLocations = [];
-    if (getRole().value === 'client') {
+    if (getRole().value === 'client' || getRole().value === 'specialist') {
       const clientLocations = await getUserBalance();
       newLocations = clientLocations.data;
     }
-    if (getRole().value === 'manager') {
+    if (getRole().value === 'manager' || getRole().value === 'admin') {
       const managerLocations = await getLocations();
       newLocations = managerLocations.data;
     }
@@ -48,6 +48,7 @@ function Logs({ history }) {
           setIsLoading(false);
         });
     }
+    setIsLoading(false);
   }, []);
 
   const onChageMonth = (newDate) => {
