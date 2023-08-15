@@ -36,7 +36,11 @@ function Sidebar({ history }) {
   }
 
 
-  const handleButtonClick = (route) => history.push(route);
+  const handleButtonClick = (route) => {
+    const menu = document.getElementById('sideZone');
+    menu.classList.remove('active');
+    history.push(route);
+  };
   const pathname = get(history, 'location.pathname', '');
   const isVisible = ![routes.login, routes.password].includes(`/${pathname.split('/')[1]}`);
 
@@ -44,7 +48,7 @@ function Sidebar({ history }) {
     return null;
   }
   return (
-    <div className="side-zone">
+    <div className="side-zone" id="sideZone">
       <ul className="sidemenu">
         {buttons.map((b) => (
           <li

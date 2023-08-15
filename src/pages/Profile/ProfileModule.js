@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { withRouter } from 'react-router';
 import PropTypes from 'prop-types';
+import { get } from 'lodash';
 import ProfilePageClient from './ProfilePageClient';
 import ProfilePageManager from './ProfilePageManager';
 import getRole from '../../utils/getRole';
@@ -19,22 +20,28 @@ function ProfileModule({ history }) {
   const [activities, setActivities] = useState([]);
 
   useEffect(() => {
-    if (getRole().value === 'client' || getRole().value === 'specialist') {
-      Promise.all([getUser(), getFutureUserBookings(), getUserBalance()])
-        .then((res) => {
-          setUser(res[0] || {});
-          setBookings(res[1]?.data || []);
-          setBalance(res[2]?.data || []);
-          setIsLoading(false);
-        });
-    }
-    if (getRole().value === 'manager' || getRole().value === 'admin') {
-      Promise.all([getUser(), getUserActivity()])
-        .then((res) => {
-          setUser(res[0] || {});
-          setActivities(res[1]?.data || []);
-          setIsLoading(false);
-        });
+    const isLogin = get(history, 'location.state.isLogin', false);
+    if (isLogin) {
+      window.history.replaceState({}, null);
+      window.location.reload();
+    } else {
+      if (getRole().value === 'client' || getRole().value === 'specialist') {
+        Promise.all([getUser(), getFutureUserBookings(), getUserBalance()])
+          .then((res) => {
+            setUser(res[0] || {});
+            setBookings(res[1]?.data || []);
+            setBalance(res[2]?.data || []);
+            setIsLoading(false);
+          });
+      }
+      if (getRole().value === 'manager' || getRole().value === 'admin') {
+        Promise.all([getUser(), getUserActivity()])
+          .then((res) => {
+            setUser(res[0] || {});
+            setActivities(res[1]?.data || []);
+            setIsLoading(false);
+          });
+      }
     }
   }, []);
 
