@@ -242,7 +242,7 @@ function BookingModal({
               {!isDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false)}>{booking.isEdit ? 'Принять' : 'Создать'}</button>}
               {!isDisabled && booking.isEdit && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>Удалить бронь</button>}
               <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
-              {!isDisabled && !booking.isEdit && !booking.isAuditorium && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true)}>Зарезервировать</button>}
+              {!isDisabled && !booking.isEdit && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true)}>Зарезервировать</button>}
             </div>
           </div>
           { isWeekly && (
