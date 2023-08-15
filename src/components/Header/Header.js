@@ -31,7 +31,7 @@ function Header({ history }) {
   };
 
   let routeName = '';
-  if (getRole()?.value === 'client') {
+  if (getRole()?.value === 'client' || getRole()?.value === 'specialist') {
     routeName = [
       { route: routes.profile, name: 'Профиль' },
       { route: routes.calendar, name: 'Бронирования' },
@@ -39,7 +39,7 @@ function Header({ history }) {
       { route: routes.support, name: 'Поддержка' },
     ].find((r) => r.route === pathname)?.name;
   }
-  if (getRole()?.value === 'manager') {
+  if (getRole()?.value === 'manager' || getRole()?.value === 'admin') {
     routeName = [
       { route: routes.profile, name: 'Профиль' },
       { route: routes.calendar, name: 'Календарь' },
@@ -65,7 +65,7 @@ function Header({ history }) {
       <div className="header-inside">
         <div className="header-inside__logo" />
         <div className="header-inside__content">{routeName}</div>
-        {getRole()?.value !== 'client' && <div className="send-money action-common" data-popup-data="jsdata__top-up-account" onClick={() => setIsShowTopUp(true)}><a title="Пополнить счет" /></div>}
+        {getRole()?.value !== 'client' && getRole()?.value !== 'specialist' && <div className="send-money action-common" data-popup-data="jsdata__top-up-account" onClick={() => setIsShowTopUp(true)}><a title="Пополнить счет" /></div>}
         <ul className="sub-menu">
           <li className="open-mobile"><a href="#" title="Мобильное меню" /></li>
           <li className="stop-work"><a href="#" title="Остановить операции" /></li>

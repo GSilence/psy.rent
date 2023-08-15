@@ -17,6 +17,8 @@ function LoginModule({ history }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isShowError, setIsShowError] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
+  const [isShowRegister, setIsShowRegister] = useState(true);
+  const [isShowSuccessRegister, setIsShowSuccessRegister] = useState(false);
 
   useEffect(() => {
     if (cookies.get('token')) {
@@ -53,15 +55,16 @@ function LoginModule({ history }) {
     const phone = document.getElementById('register-phone')?.value || null;
     const firstName = document.getElementById('register-firstName')?.value || null;
     const lastName = document.getElementById('register-lastName')?.value || null;
+    const password = document.getElementById('register-password')?.value || null;
 
-    if (!email || !phone || !firstName || !lastName) {
+    if (!email || !phone || !firstName || !lastName || !password) {
       setIsShowError(true);
       setErrorMessage('Ошибка. Заполните все поля');
       return;
     }
     setIsLoading(true);
     register({
-      email, phone, firstName, createDate: dayjs().format('YYYY-MM-DD'),
+      email, phone, firstName, createDate: dayjs().format('YYYY-MM-DD'), password: md5(password), lastName,
     })
       .then((rsp) => {
         setIsLoading(false);
@@ -74,7 +77,8 @@ function LoginModule({ history }) {
           setErrorMessage('Ошибка. Пользователь с таким телефоном уже зарегистрирован');
         }
         if (rsp.code === 'success') {
-          window.location.reload();
+          setIsShowRegister(false);
+          setIsShowSuccessRegister(true);
         }
       });
   };
@@ -85,8 +89,10 @@ function LoginModule({ history }) {
         onLogin={onLogin}
         onRegister={onRegister}
         isLoading={isLoading}
+        isShowRegister={isShowRegister}
       />
       <Notification isError={isShowError} handleClose={setIsShowError} errorMessage={errorMessage} />
+      <Notification isSuccess={isShowSuccessRegister} handleClose={() => setIsShowSuccessRegister(false)} />
     </>
   );
 }

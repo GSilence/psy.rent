@@ -5,7 +5,7 @@ import './Password.css';
 
 
 function Password({
-  onSetPassword, isLoading,
+  onRedirect,
 }) {
   return (
     <div className="passwordDesktop-wrapper">
@@ -13,10 +13,8 @@ function Password({
         <div className="passwordDesktop-card" style={{ boxShadow: 'none' }}>
           <div className="passwordDesktop-card-inner" style={{ justifyContent: 'center' }}>
             <div className="passwordDesktop-no-card-title">Добро Пожаловать!</div>
-            <div className="passwordDesktop-no-card-subTitle">Установите новый пароль!</div>
-            <input className="typical-form__input" type="text" id="password-password" disabled={isLoading} />
-            <input className="typical-form__input" type="text" id="password-passwordRepeat" disabled={isLoading} />
-            <div onClick={onSetPassword}>Войти</div>
+            <div className="passwordDesktop-no-card-subTitle">Ваша учетная запись активирована!</div>
+            <div onClick={onRedirect}>Перейти в профиль</div>
           </div>
         </div>
       </div>
@@ -25,8 +23,7 @@ function Password({
 }
 
 Password.propTypes = {
-  onSetPassword: PropTypes.func.isRequired,
-  isLoading: PropTypes.bool.isRequired,
+  onRedirect: PropTypes.func.isRequired,
 };
 
 export default Password;

@@ -5,6 +5,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Activity from '../../components/Activity/Activity';
 import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
+import getRole from '../../utils/getRole';
 
 
 function ProfilePageManager({
@@ -19,7 +20,7 @@ function ProfilePageManager({
           <div className="profile-foto">
             <div className="profile-foto__fullname">{user.fullName}</div>
             <div className="profile-foto__email">{user.email}</div>
-            <div className="profile-foto__role">Менеджер (уровень доступа)</div>
+            <div className="profile-foto__role">{`${getRole()?.name} (уровень доступа)`}</div>
           </div>
           )}
           {isEdit && (

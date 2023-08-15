@@ -7,7 +7,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 
 
-function LoginPage({ isLoading, onRegister, onLogin }) {
+function LoginPage({
+  isLoading, onRegister, onLogin, isShowRegister,
+}) {
   return (
     <div className="main-page">
       <div className="main-page__wrapper">
@@ -65,7 +67,8 @@ function LoginPage({ isLoading, onRegister, onLogin }) {
             </label>
             <a className="action-close btn btn_yes btn_full" onClick={onLogin}>Войти</a>
           </form>
-          <div className="or-registration"><span>или зарегистрируйтесь</span></div>
+          {isShowRegister && <div className="or-registration"><span>или зарегистрируйтесь</span></div>}
+          {isShowRegister && (
           <form action="" className="typical-form form-registration">
             <label htmlFor="fio" className="typical-form__label typical-form__label_long">
               <input className="typical-form__input" name="name" type="text" placeholder="Введите Имя" id="register-firstName" disabled={isLoading} />
@@ -78,6 +81,9 @@ function LoginPage({ isLoading, onRegister, onLogin }) {
             </label>
             <label htmlFor="sum" className="typical-form__label typical-form__label_long">
               <input className="typical-form__input" name="pass" type="text" placeholder="Телефон" id="register-phone" disabled={isLoading} />
+            </label>
+            <label htmlFor="sum" className="typical-form__label typical-form__label_long">
+              <input className="typical-form__input" name="pass" type="password" placeholder="Пароль" id="register-password" disabled={isLoading} />
             </label>
             <p className="typical-form__lic-text">
               Нажимая на кнопку "Зарегистрироваться", вы соглашаетесь с
@@ -94,6 +100,7 @@ function LoginPage({ isLoading, onRegister, onLogin }) {
             </p>
             <a className="action-close btn btn_yes btn_full" onClick={onRegister}>Зарегистрироваться</a>
           </form>
+          )}
         </div>
       </div>
     </div>
@@ -104,6 +111,7 @@ LoginPage.propTypes = {
   isLoading: PropTypes.bool.isRequired,
   onRegister: PropTypes.func.isRequired,
   onLogin: PropTypes.func.isRequired,
+  isShowRegister: PropTypes.bool.isRequired,
 };
 
 export default LoginPage;
