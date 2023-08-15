@@ -6,6 +6,7 @@
 		top: 50%
 		z-index: 101
 		max-width: 60vw
+		min-width: 680px
 		max-height: 80vh
 		transform: translate(-50%, -50%)
 		background-color: #fff
@@ -16,6 +17,7 @@
 			max-width: 100%
 		@media screen and (max-width: 720px)
 			width: 90vw
+			min-width: auto
 			max-height: 90vh
 			height: 100%
 		&__header
@@ -85,12 +87,12 @@
 			margin: -24px 0 24px 0
 		@media screen and (max-width: 720px)
 			flex-direction: column
-			gap: 16px
+			align-items: flex-start
+			gap: 8px
 
 
 	&-mobile
 		width: 100%
-		min-width: 720px
 		max-height: 80vh
 		padding: 24px
 		overflow: auto

@@ -4,6 +4,9 @@
 	padding: 40px 0 40px 24px
 	@media screen and (max-width: 1000px)
 		padding: 40px 12px
+	@media screen and (max-width: 500px)
+		height: 100%
+		overflow: auto
 	&__li
 		margin: 0 0 16px 0
 		a
@@ -184,17 +187,22 @@
 			background-color: #f1eee3
 	&__btn-create
 		position: relative
-		padding: 12px 48px 12px 24px
+		width: 40px
+		height: 40px
+		padding: 0
+		background-color: #8ca473
+		&:hover
+			background-color: #ea7a57
 		&::after
 			content: ""
 			display: block
 			position: absolute
 			top: 50%
-			right: 16px
+			left: 50%
 			width: 24px
 			height: 24px
-			margin: -12px 0 0 0
-			@include background("../images/icon-add.svg", 16px, auto, 50%, 50%)
+			margin: -12px 0 0 -12px
+			@include background("../images/icon-add-white.svg", 16px, auto, 50%, 50%)
 
 // Menu with Location
 .subcontent-menu

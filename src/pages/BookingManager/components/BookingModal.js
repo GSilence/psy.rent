@@ -84,8 +84,8 @@ function BookingModal({
     <>
       <div className="shadow active" />
       <div className="modal-order modal-common show-block">
-        <div className="modal-mobile" style={{ display: 'flex', flexDirection: 'row' }}>
-          <div style={{ width: '100%' }}>
+        <div className="modal-mobile">
+          <div>
             <div className="modal-common__header">
               <h2>{booking.isEdit ? 'Редактировать бронь' : 'Добавить бронь в выбранные слоты'}</h2>
               <button className="action-close btn__close" onClick={onCancelBooking} />
@@ -203,18 +203,18 @@ function BookingModal({
                 const isAuditoriumRoom = booking.isAllAuditorium;
                 const defaultCost = obj.room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditoriumRoom).find((r) => (objTime <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost;
                 return (
-                  <div className="typical-form__2row" key={obj.room.id + obj.time} style={{ marginBottom: '0px' }}>
-                    <label className="typical-form__label typical-form__label_20">
+                  <div className="typical-form__2row" key={obj.room.id + obj.time}>
+                    <label className="typical-form__label typical-form__label_20 typical-form__label_room">
                       <span>Помещение</span>
                       <input className="typical-form__input" type="text" value={obj.room.name} disabled />
                       <input className="typical-form__input" type="hidden" value={obj.room.id} id={`form-room-${obj.id}`} disabled={isDisabled} />
                     </label>
-                    <label className="typical-form__label typical-form__label_20" style={{ width: '15%' }}>
+                    <label className="typical-form__label typical-form__label_20 typical-form__label_time">
                       <span>Время</span>
-                      <input className="typical-form__input" type="text" value={obj.time} disabled />
+                      <input className="typical-form__input typical-form__input_time" type="text" value={obj.time} disabled />
                       <input className="typical-form__input" type="hidden" value={obj.time} id={`form-time-${obj.id}`} disabled={isDisabled} />
                     </label>
-                    <label className="typical-form__label typical-form__label_20" style={{ width: '40%' }}>
+                    <label className="typical-form__label typical-form__label_20 typical-form__label_cost">
                       <span>Индивидуальная стоимость (₽)</span>
                       <input
                         className="typical-form__input input-editable"
@@ -234,7 +234,7 @@ function BookingModal({
             {!booking.isMultipleRooms && (
             <label className="typical-form__label">
               <span>Комментарий</span>
-              <textarea className="typical-form__input" name="comment" placeholder="Комментарий" id="form-comment" disabled={isDisabled} defaultValue={booking.selectedDaysAndRooms[0].comment} />
+              <textarea className="typical-form__input input-editable" name="comment" placeholder="Комментарий" id="form-comment" disabled={isDisabled} defaultValue={booking.selectedDaysAndRooms[0].comment} />
             </label>
             )}
 
