@@ -78,7 +78,11 @@ function BookingModal({
 
   const weekDay = booking.date.day().toString();
   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
-  const isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
+
+  let isDisabled = false;
+  if (getRole()?.value === 'specialist') {
+    isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
+  }
 
   return (
     <>

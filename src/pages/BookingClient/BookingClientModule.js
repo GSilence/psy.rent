@@ -214,6 +214,7 @@ function BookingClientModule() {
       isAuditorium: savedObj.isAuditorium,
       dateEnd: savedObj.dateEnd ? dayjs(savedObj.dateEnd) : null,
       parentBooking: savedObj.parentBooking_id,
+      isReserve: savedObj.isReserve,
       dateString: savedObj.dateString,
       date: savedObj.dateString,
       isWasRegular: savedObj.isWasRegular,
@@ -292,7 +293,7 @@ function BookingClientModule() {
       });
   };
 
-  const onSaveBooking = () => {
+  const onSaveBooking = (isReserve) => {
     setIsLoading(true);
 
     const user_id = cookies.get('userId');
@@ -323,6 +324,7 @@ function BookingClientModule() {
         }
 
         bookingsArray.push({
+          isReserve,
           date,
           dateString: date,
           time: roomTime,
@@ -419,6 +421,7 @@ function BookingClientModule() {
                 newBooking_id: dateString === date ? selectedBooking.selectedDaysAndRooms[0].id : getNewId(),
                 parentBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
                 isAuditorium: false,
+                isReserve,
               };
               if (!existingBooking) {
                 bookingsArray.push(bookObj);
@@ -487,6 +490,7 @@ function BookingClientModule() {
                     dateEnd: dateEndCalc.format('YYYY-MM-DD'),
                     type: 'regular',
                     parentBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
+                    isReserve: bookingToMove.isReserve,
                   };
                   if (!existingBooking || existingBooking.id === bookingToMove.id) {
                     bookingsArray.push(bookObj);

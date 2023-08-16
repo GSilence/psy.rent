@@ -222,17 +222,18 @@ function BookingModal({
             </div>
             )}
 
-            {!booking.isMultipleRooms && (
+            {/* {!booking.isMultipleRooms && (
             <label className="typical-form__label" style={{ marginTop: '24px' }}>
               <span>Комментарий</span>
               <textarea className="typical-form__input" name="comment" placeholder="Комментарий" id="form-comment" disabled={isDisabled} defaultValue={booking.selectedDaysAndRooms[0].clientComment} />
             </label>
-            )}
+            )} */}
 
             <div className="modal-btns">
               {!isDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false)}>{booking.isEdit ? 'Принять' : 'Создать'}</button>}
               {!isDisabled && booking.isEdit && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>Удалить бронь</button>}
               <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
+              {!isDisabled && !booking.isEdit && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true)}>Зарезервировать</button>}
             </div>
           </div>
           { isWeekly && (

@@ -119,13 +119,16 @@ function BookingManagerPage({
                   const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
                   const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
                   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
-                  const isDisabled = (!calendarPicker.selectedDate.isAfter(moscowDate) && !moscowDate.isSame(calendarPicker.selectedDate, 'D'))
+                  let isDisabled = false;
+                  if (getRole()?.value === 'specialist') {
+                    isDisabled = (!calendarPicker.selectedDate.isAfter(moscowDate) && !moscowDate.isSame(calendarPicker.selectedDate, 'D'))
                   || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour())
                   || (getRole()?.value === 'specialist' && calendarPicker.selectedDate.isAfter(moscowDate.add(14, 'd')));
+                  }
                   if (booking) {
                     if (booking.isReserve) {
                       return (
-                        <li className="calendar-list__cell" key={index}>
+                        <li className="calendar-list__cell" key={index} title={getRole()?.value !== 'specialist' ? booking.comment : ''}>
                           <div className="order-active order_reserv" onClick={() => onSelectBooking(booking)}>
                             <span className="order-title">{booking.type === 'normal' ? 'Резерв' : 'Еженед.'}</span>
                             <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
@@ -134,7 +137,7 @@ function BookingManagerPage({
                       );
                     }
                     return (
-                      <li className="calendar-list__cell" key={index}>
+                      <li className="calendar-list__cell" key={index} title={getRole()?.value !== 'specialist' ? booking.comment : ''}>
                         <div className={`order-active order_${booking.type} ${booking.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(booking)}>
                           <span>{booking.user?.shortName}</span>
                           <span className="order-title">{`${getBookingTypeName(booking.type)} (${booking.cost}₽)`}</span>
