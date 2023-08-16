@@ -324,7 +324,7 @@ function BookingClientModule() {
         }
 
         bookingsArray.push({
-          isReserve,
+          isReserve: obj.isReserve || isReserve,
           date,
           dateString: date,
           time: roomTime,
@@ -518,6 +518,20 @@ function BookingClientModule() {
     }
   };
 
+  const onBookReserve = () => {
+    setIsLoading(true);
+    bookingInput({
+      editBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
+      isReserve: false,
+    })
+      .then(() => {
+        setUserBookings(userBookings.map((b) => (b.id === selectedBooking.selectedDaysAndRooms[0].id ? ({ ...b, isReserve: false }) : b)));
+        setSelectedBooking(null);
+        setSelectedDaysAndRooms([]);
+        setIsLoading(false);
+      });
+  };
+
   let rooms = [];
   if (selectedLocation && selectedBooking) {
     if (selectedBooking.selectedDaysAndRooms[0].type === 'group') {
@@ -555,6 +569,7 @@ function BookingClientModule() {
         locationTimeOptions={locationTimeOptions}
         onDeleteBooking={onDeleteBooking}
         getEmptySlots={getEmptySlots}
+        onBookReserve={onBookReserve}
       />
       )}
       {isShowError && (

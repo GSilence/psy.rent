@@ -9,7 +9,7 @@ import getRole from '../../../utils/getRole';
 
 
 function BookingModal({
-  booking, onSaveBooking, onCancelBooking, users, rooms, locationTimeOptions, onDeleteBooking, getEmptySlots,
+  booking, onSaveBooking, onCancelBooking, users, rooms, locationTimeOptions, onDeleteBooking, getEmptySlots, onBookReserve,
 }) {
   const [isWeekly, setIsWeekly] = useState(false);
   const [dateEnd, setDateEnd] = useState(null);
@@ -18,6 +18,7 @@ function BookingModal({
   const [futureBookings, setFutureBookings] = useState([]);
   const [isMoveAll, setIsMoveAll] = useState(false);
   const [defaultCostSingle, setDefaultCostSingle] = useState(null);
+  const [isRoom, setIsRoom] = useState(true);
 
   useEffect(async () => {
     setBookingRoomId(booking.selectedDaysAndRooms[0].room.id);
@@ -31,6 +32,7 @@ function BookingModal({
       setFutureBookings(res.data);
     }
     const weekDay = booking.date.day().toString();
+    setIsRoom(!isAuditorium);
     setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
     || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom !== isAuditorium)
       .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost);
@@ -69,10 +71,11 @@ function BookingModal({
     getEmptySlots(date, bookingRoomId, booking.time);
   };
 
-  const onChangeRoomType = (isRoom) => {
+  const onChangeRoomType = (isRoomInput) => {
+    setIsRoom(isRoomInput);
     const weekDay = booking.date.day().toString();
     setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
-      || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === isRoom)
+      || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === isRoomInput)
         .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost);
   };
 
@@ -83,6 +86,7 @@ function BookingModal({
   if (getRole()?.value === 'specialist') {
     isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
   }
+  const isReservDisabled = moscowDate.startOf('d').add(isRoom ? 8 : 31, 'd').isAfter(booking.date.startOf('d'));
 
   return (
     <>
@@ -244,9 +248,10 @@ function BookingModal({
 
             <div className="modal-btns">
               {!isDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false)}>{booking.isEdit ? 'Принять' : 'Создать'}</button>}
-              {!isDisabled && booking.isEdit && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>Удалить бронь</button>}
+              {!isDisabled && booking.isEdit && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>{`Удалить ${booking.selectedDaysAndRooms[0].isReserve ? 'резерв' : 'бронь'}`}</button>}
+              {!isDisabled && booking.isEdit && booking.selectedDaysAndRooms[0].isReserve && <button className="action-close btn btn_no btn_rounded" onClick={onBookReserve}>Забронировать</button>}
               <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
-              {!isDisabled && !booking.isEdit && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true)}>Зарезервировать</button>}
+              {!isDisabled && !booking.isEdit && !isReservDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true)}>Зарезервировать</button>}
             </div>
           </div>
           { isWeekly && (
@@ -296,9 +301,7 @@ BookingModal.propTypes = {
   locationTimeOptions: PropTypes.arrayOf(PropTypes.string).isRequired,
   onDeleteBooking: PropTypes.func.isRequired,
   getEmptySlots: PropTypes.func.isRequired,
+  onBookReserve: PropTypes.func.isRequired,
 };
-
-// BookingModal.defaultProps = {
-// };
 
 export default BookingModal;

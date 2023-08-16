@@ -518,6 +518,20 @@ function BookingManagerModule() {
       });
   };
 
+  const onBookReserve = () => {
+    setIsLoading(true);
+    bookingInput({
+      editBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
+      isReserve: false,
+    })
+      .then(() => {
+        setBookings(bookings.map((b) => (b.id === selectedBooking.selectedDaysAndRooms[0].id ? ({ ...b, isReserve: false }) : b)));
+        setSelectedBooking(null);
+        setSelectedDaysAndRooms([]);
+        setIsLoading(false);
+      });
+  };
+
   let rooms = [];
   if (selectedLocation && selectedBooking) {
     if (selectedBooking.selectedDaysAndRooms[0].type === 'group') {
@@ -553,6 +567,7 @@ function BookingManagerModule() {
         locationTimeOptions={locationTimeOptions}
         onDeleteBooking={onDeleteBooking}
         getEmptySlots={getEmptySlots}
+        onBookReserve={onBookReserve}
       />
       )}
       {isLoading && <Loader />}
