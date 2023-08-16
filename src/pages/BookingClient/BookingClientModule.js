@@ -323,7 +323,7 @@ function BookingClientModule() {
           type = 'normal';
         }
 
-        bookingsArray.push({
+        const bookingObj = {
           isReserve: obj.isReserve || isReserve,
           date,
           dateString: date,
@@ -341,7 +341,9 @@ function BookingClientModule() {
           dateEnd: null,
           parentBooking_id: null,
           isWasRegular: !!selectedBooking.selectedDaysAndRooms[0].parentBooking,
-        });
+        };
+
+        bookingsArray.push(bookingObj);
       });
 
       bookingInput(bookingsArray)
@@ -491,6 +493,7 @@ function BookingClientModule() {
                     type: 'regular',
                     parentBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
                     isReserve: bookingToMove.isReserve,
+                    token: cookies.get('token'),
                   };
                   if (!existingBooking || existingBooking.id === bookingToMove.id) {
                     bookingsArray.push(bookObj);
@@ -523,6 +526,7 @@ function BookingClientModule() {
     bookingInput({
       editBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
       isReserve: false,
+      token: cookies.get('token'),
     })
       .then(() => {
         setUserBookings(userBookings.map((b) => (b.id === selectedBooking.selectedDaysAndRooms[0].id ? ({ ...b, isReserve: false }) : b)));

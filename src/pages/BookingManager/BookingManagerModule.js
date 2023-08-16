@@ -449,6 +449,7 @@ function BookingManagerModule() {
                     type: 'regular',
                     parentBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
                     isReserve: bookingToMove.isReserve,
+                    token: cookies.get('token'),
                   };
                   if (!existingBooking || existingBooking.id === bookingToMove.id) {
                     bookingsArray.push(bookObj);
@@ -523,6 +524,7 @@ function BookingManagerModule() {
     bookingInput({
       editBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
       isReserve: false,
+      token: cookies.get('token'),
     })
       .then(() => {
         setBookings(bookings.map((b) => (b.id === selectedBooking.selectedDaysAndRooms[0].id ? ({ ...b, isReserve: false }) : b)));

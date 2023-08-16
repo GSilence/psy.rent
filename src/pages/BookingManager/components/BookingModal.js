@@ -113,7 +113,7 @@ function BookingModal({
             </div>
             )}
 
-            {!booking.isEdit && !booking.isAuditorium && !booking.isMultipleRooms && (
+            {!booking.isEdit && !booking.isMultipleRooms && (!booking.isAuditorium || (booking.isAuditorium && getRole()?.value !== 'specialist')) && (
             <div className="typical-form__2row typical-form__switch">
               <label className="typical-form__label typical-form__label_50">
                 <span>Вид бронирования</span>

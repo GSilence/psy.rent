@@ -116,7 +116,7 @@ function BookingManagerPage({
                 <li className="calendar-list__title">{room.name}</li>
                 {Array(timeLength).fill(0).map((_, index) => {
                   const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
-                  const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
+                  const booking = bookings.find((b) => (b.room?.id === room.id || (b.room?.linkedRoomId === room.id && b.type === 'group')) && b.time === `${time}:00`);
                   const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
                   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
                   let isDisabled = false;
@@ -125,6 +125,7 @@ function BookingManagerPage({
                   || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour())
                   || (getRole()?.value === 'specialist' && calendarPicker.selectedDate.isAfter(moscowDate.add(14, 'd')));
                   }
+
                   if (booking) {
                     if (booking.isReserve) {
                       return (

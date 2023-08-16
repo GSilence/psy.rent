@@ -116,7 +116,7 @@ function BookingClientPage({
                 <li className="calendar-list__title">{room.name}</li>
                 {Array(timeLength).fill(0).map((_, index) => {
                   const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
-                  const bookingBusy = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
+                  const bookingBusy = bookings.find((b) => (b.room?.id === room.id || (b.room?.linkedRoomId === room.id && b.type === 'group')) && b.time === `${time}:00`);
                   const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
                   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
 
@@ -124,7 +124,7 @@ function BookingClientPage({
                    || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour())
                    || (calendarPicker.selectedDate.isAfter(moscowDate.add(14, 'd')) && room.type === 'room');
 
-                  const bookingUser = userBookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
+                  const bookingUser = userBookings.find((b) => (b.room?.id === room.id || (b.room?.linkedRoomId === room.id && b.type === 'group')) && b.time === `${time}:00`);
                   if (bookingUser) {
                     if (bookingUser.isReserve) {
                       return (

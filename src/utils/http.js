@@ -57,6 +57,7 @@ function parseRoom(object) {
     status: get(object, 'status'),
     roomCosts: get(object, 'roomCost_ids', []).map((c) => parseRoomCost(c)),
     photos: get(object, 'photo_ids', []).map((p) => parseFile(p)),
+    linkedRoomId: get(object, 'linkedRoom_id'),
   };
 }
 
