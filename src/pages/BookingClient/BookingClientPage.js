@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
@@ -124,21 +125,21 @@ function BookingClientPage({
                    || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour())
                    || (calendarPicker.selectedDate.isAfter(moscowDate.add(14, 'd')) && room.type === 'room');
 
-                  const bookingUser = userBookings.find((b) => (b.room?.id === room.id || (b.room?.linkedRoomId === room.id && b.type === 'group')) && b.time === `${time}:00`);
+                  const bookingUser = userBookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
                   if (bookingUser) {
                     if (bookingUser.isReserve) {
                       return (
-                        <li className="calendar-list__cell" key={index}>
-                          <div className="order-active order_reserv" onClick={() => onSelectBooking(bookingUser)}>
-                            <span className="order-title">{bookingUser.type === 'normal' ? 'Резерв' : 'Еженед.'}</span>
+                        <li style={{ zIndex: 2 }} className="calendar-list__cell" key={index}>
+                          <div style={bookingUser?.room?.linkedRoomId && bookingUser?.type === 'group' ? { width: '290px' } : {}} className="order-active order_reserv" onClick={() => onSelectBooking(bookingUser)}>
+                            <span className="order-title">{bookingUser.dateEnd ? bookingUser.type === 'group' ? 'Резерв еженед. группа' : 'Резерв еженед. кабинет' : bookingUser.type === 'group' ? 'Резерв группа' : 'Резерв кабинет'}</span>
                           </div>
                         </li>
                       );
                     }
                     return (
-                      <li className="calendar-list__cell" key={index}>
-                        <div className={`order-active order_${bookingUser.type} ${bookingUser.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(bookingUser)}>
-                          <span className="order-title">{getBookingTypeName(bookingUser.type)}</span>
+                      <li style={{ zIndex: 2 }} className="calendar-list__cell" key={index}>
+                        <div style={bookingUser?.room?.linkedRoomId && bookingUser?.type === 'group' ? { width: '290px' } : {}} className={`order-active order_${bookingUser.type === 'group' ? 'group' : bookingUser.dateEnd ? 'regular' : 'normal'} ${bookingUser.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(bookingUser)}>
+                          <span className="order-title">{getBookingTypeName(bookingUser.type, !!bookingUser.dateEnd)}</span>
                           <span>{`${bookingUser.cost}₽`}</span>
                         </div>
                       </li>

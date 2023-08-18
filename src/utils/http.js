@@ -58,6 +58,7 @@ function parseRoom(object) {
     roomCosts: get(object, 'roomCost_ids', []).map((c) => parseRoomCost(c)),
     photos: get(object, 'photo_ids', []).map((p) => parseFile(p)),
     linkedRoomId: get(object, 'linkedRoom_id'),
+    isMain: get(object, 'isMain', false),
   };
 }
 
@@ -393,6 +394,7 @@ export function bookingInput(values) {
       editBooking_id: get(r, 'editBooking_id', null),
       newBooking_id: get(r, 'newBooking_id', null),
       dateString: get(r, 'dateString', null),
+      existingLinkedBooking_id: get(r, 'existingLinkedBooking_id', null),
     })))
     .catch(handleError);
 }

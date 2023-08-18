@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import dayjs from 'dayjs';
 import Cookies from 'universal-cookie';
+import { orderBy } from 'lodash';
 import BookingManagerPage from './BookingManagerPage';
 import BookingModal from './components/BookingModal';
 import {
@@ -51,17 +52,31 @@ function BookingManagerModule() {
   useEffect(() => {
     getLocations()
       .then((results) => {
-        setLocations(results.data);
-        if (results.data[0]?.id) {
-          const timeOpt = getLocationTimeOptions(results.data[0].timeFrom, results.data[0].timeTo);
+        const orderedLocations = orderBy(results.data, 'orderIndex').map((l) => {
+          const rooms = [];
+          l.rooms.forEach((r) => {
+            if (!r.isMain && !r.linkedRoomId) {
+              rooms.push(r);
+            } else if (r.isMain && r.linkedRoomId) {
+              const childRoom = l.rooms.find((cr) => !cr.isMain && cr.linkedRoomId === r.id);
+              rooms.push(r);
+              rooms.push(childRoom);
+            }
+          });
+
+          return { ...l, rooms };
+        });
+        setLocations(orderedLocations);
+        if (orderedLocations[0]?.id) {
+          const timeOpt = getLocationTimeOptions(orderedLocations[0].timeFrom, orderedLocations[0].timeTo);
           setLocationTimeOptions(timeOpt);
           setOriginalLocationTimeOptions(timeOpt);
           const dateString = getProperDateString(calendarPicker.year, calendarPicker.month + 1, calendarPicker.date);
-          getBookings({ dateString, location: results.data[0]?.id })
+          getBookings({ dateString, location: orderedLocations[0]?.id })
             .then((res) => {
               setBookings(res.data);
               setIsLoading(false);
-              setSelectedLocation(results.data[0]);
+              setSelectedLocation(orderedLocations[0]);
             });
         } else {
           setIsLoading(false);
@@ -267,22 +282,34 @@ function BookingManagerModule() {
       selectedBooking.selectedDaysAndRooms.forEach((obj) => {
         const roomCost = document.getElementById(`form-cost-${obj.id}`).value || null;
         const roomTime = document.getElementById(`form-time-${obj.id}`).value || null;
-        const roomId = document.getElementById(`form-room-${obj.id}`).value || null;
-        let type = 'normal';
+        let roomId = document.getElementById(`form-room-${obj.id}`).value || null;
+
+        // let room = null;
+        locations.forEach((l) => {
+          const innerRoom = l.rooms.find((r) => r.id === roomId);
+          if (innerRoom) {
+            // room = innerRoom;
+            if (innerRoom.linkedRoomId && !innerRoom.isMain) {
+              roomId = innerRoom.linkedRoomId;
+            }
+          }
+        });
+
+        let type = 'room';
         if (!selectedBooking.isEdit) {
           if (selectedBooking.isMultipleRooms && !selectedBooking.isAllAuditorium) {
-            type = 'normal';
+            type = 'room';
           } else {
-            type = obj.room.type === 'auditorium' && isAuditorium ? 'group' : 'normal';
+            type = obj.room.type === 'auditorium' && isAuditorium ? 'group' : 'room';
           }
         } else if (selectedBooking.selectedDaysAndRooms[0].type === 'group') {
           type = 'group';
         } else {
-          type = 'normal';
+          type = 'room';
         }
 
-        bookingsArray.push({
-          isReserve,
+        const bookingObj = {
+          isReserve: obj.isReserve || isReserve,
           date,
           dateString: date,
           time: roomTime,
@@ -299,7 +326,9 @@ function BookingManagerModule() {
           dateEnd: null,
           parentBooking_id: null,
           isWasRegular: !!selectedBooking.selectedDaysAndRooms[0].parentBooking,
-        });
+        };
+
+        bookingsArray.push(bookingObj);
       });
 
       bookingInput(bookingsArray)
@@ -375,7 +404,7 @@ function BookingManagerModule() {
                 token: cookies.get('token'),
                 changeDate: dayjs().format('YYYY-MM-DD'),
                 comment,
-                type: 'regular',
+                type: selectedBooking.selectedDaysAndRooms[0].room.type === 'auditorium' && isAuditorium ? 'group' : 'room',
                 newBooking_id: dateString === date ? selectedBooking.selectedDaysAndRooms[0].id : getNewId(),
                 parentBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
                 isAuditorium: false,
@@ -446,7 +475,7 @@ function BookingManagerModule() {
                     comment,
                     room_id: roomId,
                     dateEnd: dateEndCalc.format('YYYY-MM-DD'),
-                    type: 'regular',
+                    type: bookingToMove.type,
                     parentBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
                     isReserve: bookingToMove.isReserve,
                     token: cookies.get('token'),
@@ -542,6 +571,7 @@ function BookingManagerModule() {
       rooms = selectedLocation.rooms;
     }
   }
+
   return (
     <>
       <BookingManagerPage

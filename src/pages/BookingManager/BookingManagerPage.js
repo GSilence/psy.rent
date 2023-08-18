@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
@@ -116,7 +117,7 @@ function BookingManagerPage({
                 <li className="calendar-list__title">{room.name}</li>
                 {Array(timeLength).fill(0).map((_, index) => {
                   const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
-                  const booking = bookings.find((b) => (b.room?.id === room.id || (b.room?.linkedRoomId === room.id && b.type === 'group')) && b.time === `${time}:00`);
+                  const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
                   const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
                   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
                   let isDisabled = false;
@@ -129,20 +130,19 @@ function BookingManagerPage({
                   if (booking) {
                     if (booking.isReserve) {
                       return (
-                        <li className="calendar-list__cell" key={index} title={getRole()?.value !== 'specialist' ? booking.comment : ''}>
-                          <div className="order-active order_reserv" onClick={() => onSelectBooking(booking)}>
-                            <span className="order-title">{booking.type === 'normal' ? 'Резерв' : 'Еженед.'}</span>
+                        <li style={{ zIndex: 2 }} className="calendar-list__cell" key={index} title={getRole()?.value !== 'specialist' ? booking.comment : ''}>
+                          <div style={booking?.room?.linkedRoomId && booking?.type === 'group' ? { width: '290px' } : {}} className="order-active order_reserv" onClick={() => onSelectBooking(booking)}>
+                            <span className="order-title">{booking.dateEnd ? booking.type === 'group' ? 'Резерв еженед. группа' : 'Резерв еженед. кабинет' : booking.type === 'group' ? 'Резерв группа' : 'Резерв кабинет'}</span>
                             <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
                           </div>
                         </li>
                       );
                     }
                     return (
-                      <li className="calendar-list__cell" key={index} title={getRole()?.value !== 'specialist' ? booking.comment : ''}>
-                        <div className={`order-active order_${booking.type} ${booking.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(booking)}>
+                      <li style={{ zIndex: 2 }} className="calendar-list__cell" key={index} title={getRole()?.value !== 'specialist' ? booking.comment : ''}>
+                        <div style={booking?.room?.linkedRoomId && booking?.type === 'group' ? { width: '290px' } : {}} className={`order-active order_${booking.type === 'group' ? 'group' : booking.dateEnd ? 'regular' : 'normal'} ${booking.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(booking)}>
                           <span>{booking.user?.shortName}</span>
-                          <span className="order-title">{`${getBookingTypeName(booking.type)} (${booking.cost}₽)`}</span>
-                          {/* <span>{`${booking.costOriginal}₽`}</span> */}
+                          <span className="order-title">{`${getBookingTypeName(booking.type, !!booking.dateEnd)} (${booking.cost}₽)`}</span>
                         </div>
                       </li>
                     );
