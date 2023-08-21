@@ -319,17 +319,6 @@ function BookingClientModule() {
         const roomTime = document.getElementById(`form-time-${obj.id}`).value || null;
         let roomId = document.getElementById(`form-room-${obj.id}`).value || null;
 
-        // let room = null;
-        locations.forEach((l) => {
-          const innerRoom = l.rooms.find((r) => r.id === roomId);
-          if (innerRoom) {
-            // room = innerRoom;
-            if (innerRoom.linkedRoomId && !innerRoom.isMain) {
-              roomId = innerRoom.linkedRoomId;
-            }
-          }
-        });
-
         let type = 'room';
         if (!selectedBooking.isEdit) {
           if (selectedBooking.isMultipleRooms && !selectedBooking.isAllAuditorium) {
@@ -342,6 +331,17 @@ function BookingClientModule() {
         } else {
           type = 'room';
         }
+
+        // let room = null;
+        locations.forEach((l) => {
+          const innerRoom = l.rooms.find((r) => r.id === roomId);
+          if (innerRoom) {
+            // room = innerRoom;
+            if (innerRoom.linkedRoomId && !innerRoom.isMain && type === 'group') {
+              roomId = innerRoom.linkedRoomId;
+            }
+          }
+        });
 
         const bookingObj = {
           isReserve: obj.isReserve || isReserve,
@@ -374,7 +374,7 @@ function BookingClientModule() {
           const busyBookings = [];
           result.forEach((newBookingObj) => {
             const bookingToUpdate = parseBookingSave(newBookingObj, bookingsArray, selectedBooking.isEdit);
-            if (!newBookingObj.existingBookingId) {
+            if (!newBookingObj.existingBookingId && !newBookingObj.existingLinkedBookingId) {
               if (calendarPicker.selectedDate.format('YYYY-MM-DD') === newBookingObj.dateString) {
                 if (selectedBooking.isEdit) {
                   bookingsToState = bookingsToState.map((b) => (b.id === bookingToUpdate.id ? bookingToUpdate : b));
@@ -423,11 +423,30 @@ function BookingClientModule() {
         getWeeklyBookings({
           dateStringArray: dateStringArray.join(','), room: roomId, time, pageSize: 60,
         })
-          .then((res) => {
+          .then(async (res) => {
+            const type = selectedBooking.selectedDaysAndRooms[0].room.type === 'auditorium' && isAuditorium ? 'group' : 'room';
+            let linkedRoomId = null;
+            locations.forEach((l) => {
+              const innerRoom = l.rooms.find((r) => r.id === roomId);
+              if (innerRoom) {
+              // room = innerRoom;
+                if (innerRoom.linkedRoomId && innerRoom.isMain && type === 'group') {
+                  linkedRoomId = innerRoom.linkedRoomId;
+                }
+              }
+            });
+
+            const existBookings = [...res.data];
+            if (linkedRoomId) {
+              const linkRes = await getWeeklyBookings({
+                dateStringArray: dateStringArray.join(','), room: linkedRoomId, time, pageSize: 60,
+              });
+              existBookings.push(...linkRes.data);
+            }
             const bookingsArray = [];
             const busyDays = [];
             dateStringArray.forEach((dateString) => {
-              const existingBooking = res.data.find((b) => b.dateString === dateString && b.time === time);
+              const existingBooking = existBookings.find((b) => b.dateString === dateString && b.time === time);
               const bookObj = {
                 dateEnd,
                 dateString,
@@ -439,7 +458,7 @@ function BookingClientModule() {
                 token: cookies.get('token'),
                 changeDate: dayjs().format('YYYY-MM-DD'),
                 clientComment,
-                type: selectedBooking.selectedDaysAndRooms[0].room.type === 'auditorium' && isAuditorium ? 'group' : 'room',
+                type,
                 newBooking_id: dateString === date ? selectedBooking.selectedDaysAndRooms[0].id : getNewId(),
                 parentBooking_id: selectedBooking.selectedDaysAndRooms[0].id,
                 isAuditorium: false,
@@ -493,11 +512,30 @@ function BookingClientModule() {
               parentBooking: selectedBooking.selectedDaysAndRooms[0].parentBooking, pageSize: 30, date,
             }),
           ])
-            .then((results) => {
+            .then(async (results) => {
+              const type = selectedBooking.selectedDaysAndRooms[0].room.type === 'auditorium' && isAuditorium ? 'group' : 'room';
+              let linkedRoomId = null;
+              locations.forEach((l) => {
+                const innerRoom = l.rooms.find((r) => r.id === roomId);
+                if (innerRoom) {
+                // room = innerRoom;
+                  if (innerRoom.linkedRoomId && innerRoom.isMain && type === 'group') {
+                    linkedRoomId = innerRoom.linkedRoomId;
+                  }
+                }
+              });
+
+              const existBookings = [...results[0].data];
+              if (linkedRoomId) {
+                const linkRes = await getWeeklyBookings({
+                  dateStringArray: dateStringArray.join(','), room: linkedRoomId, time, pageSize: 60,
+                });
+                existBookings.push(...linkRes.data);
+              }
               const bookingsArray = [];
               const busyDays = [];
               dateStringArray.forEach((dateString) => {
-                const existingBooking = results[0].data.find((b) => b.dateString === dateString && b.time === time);
+                const existingBooking = existBookings.find((b) => b.dateString === dateString && b.time === time);
                 const bookingToMove = results[1].data.find((b) => dayjs(b.dateString).add(dateDiff, 'd').format('YYYY-MM-DD') === dateString);
                 if (bookingToMove) {
                   const bookObj = {

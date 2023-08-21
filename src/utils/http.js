@@ -394,7 +394,7 @@ export function bookingInput(values) {
       editBooking_id: get(r, 'editBooking_id', null),
       newBooking_id: get(r, 'newBooking_id', null),
       dateString: get(r, 'dateString', null),
-      existingLinkedBooking_id: get(r, 'existingLinkedBooking_id', null),
+      existingLinkedBookingId: get(r, 'existingLinkedBooking_id', null),
     })))
     .catch(handleError);
 }

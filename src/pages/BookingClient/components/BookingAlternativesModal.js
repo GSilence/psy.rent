@@ -22,6 +22,10 @@ function BookingAlternativesModal({
     })
       .then((res) => {
         const result = bookingsToSave.busy.map((b) => {
+          const isLinked = !!selectedLocation.rooms.find((r) => r.id === b.room_id)?.linkedRoomId;
+          if (isLinked) {
+            return { ...b, emptyRooms: [] };
+          }
           const busyRooms = res.data.filter((r) => r.dateString === b.dateString && r.time === b.time).map((r) => r.room.id);
           const emptyRooms = selectedLocation.rooms.filter((r) => !busyRooms.includes(r.id) && r.type !== 'auditorium');
           return { ...b, emptyRooms };
