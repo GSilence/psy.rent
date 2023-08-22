@@ -34,6 +34,10 @@ body.overflow {
   overflow: hidden;
 }
 
+#root, .inside {
+  height: 100%;
+}
+
 input, button, textarea {
   font-family: inherit;
   background-color: transparent;
@@ -669,6 +673,10 @@ table {
 
 .h2_nomaring {
   margin: 0 0 16px 0;
+}
+
+.h2_white {
+  color: #fff;
 }
 
 .show-block {
@@ -1759,18 +1767,29 @@ table {
     padding: 40px;
   }
 }
-.main-page__left h1 {
+.main-page__left-header {
   margin: 0 0 32px 0;
-  font-size: 2.4em;
+  text-align: center;
+}
+.main-page__left-header h2 {
+  margin: 0 0 16px 0;
+  font-size: 1.725em;
   line-height: 1.2;
   font-weight: 800;
   color: #fff;
 }
 @media screen and (max-width: 600px) {
-  .main-page__left h1 {
-    width: 100%;
-    font-size: 2em;
+  .main-page__left-header h2 {
+    font-size: 1.375em;
   }
+}
+.main-page__left-header p {
+  font-size: 1em;
+  color: #fff;
+}
+.main-page__left-header p a {
+  color: #fff;
+  border-bottom: 1.5px #fff dotted;
 }
 .main-page__right {
   display: -webkit-box;
@@ -1898,6 +1917,10 @@ table {
   width: 80vw;
 }
 
+.typical-form__white-input .typical-form__input {
+  background-color: #fff;
+}
+
 .inside-wrapper {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -1908,7 +1931,7 @@ table {
   position: relative;
   z-index: 2;
   width: 100%;
-  min-height: 100%;
+  min-height: calc(100% - 80px);
 }
 
 .side-zone {
@@ -1916,6 +1939,7 @@ table {
       flex-shrink: 0;
   width: 280px;
   min-height: 100%;
+  background-color: #2c2c2c;
 }
 @media screen and (max-width: 1250px) {
   .side-zone {
@@ -3130,22 +3154,27 @@ table {
           appearance: none;
 }
 .typical-form__input::-webkit-input-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.875em;
   color: #a7a7a7;
 }
 .typical-form__input::-moz-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.875em;
   color: #a7a7a7;
 }
 .typical-form__input:-ms-input-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.875em;
   color: #a7a7a7;
 }
 .typical-form__input::-ms-input-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.875em;
   color: #a7a7a7;
 }
 .typical-form__input::placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.875em;
   color: #a7a7a7;
 }
@@ -3162,22 +3191,27 @@ table {
   font-size: 1em;
 }
 .typical-form__textarea::-webkit-input-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.875em;
   color: #a7a7a7;
 }
 .typical-form__textarea::-moz-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.875em;
   color: #a7a7a7;
 }
 .typical-form__textarea:-ms-input-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.875em;
   color: #a7a7a7;
 }
 .typical-form__textarea::-ms-input-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.875em;
   color: #a7a7a7;
 }
 .typical-form__textarea::placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.875em;
   color: #a7a7a7;
 }
@@ -3333,15 +3367,22 @@ table {
   margin: 0 0 32px 0;
 }
 .typical-form__lic-text {
-  margin: 0 0 24px 0;
+  margin: 0 0 0 0;
   font-size: 0.875em;
+  color: #fff;
 }
 .typical-form__lic-text a {
-  color: #8ca473;
-  border-bottom: 1px #8ca473 solid;
+  color: #fff;
+  border-bottom: 1px #fff solid;
 }
 .typical-form__lic-text a:hover {
   border: 0;
+}
+
+.users-form h3 {
+  margin: 0 0 16px 0;
+  font-size: 1em;
+  font-weight: 500;
 }
 
 .no-slots {
@@ -3415,22 +3456,27 @@ table {
   border-radius: 8px;
 }
 .price-row__cell::-webkit-input-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.75em;
   color: #a7a7a7;
 }
 .price-row__cell::-moz-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.75em;
   color: #a7a7a7;
 }
 .price-row__cell:-ms-input-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.75em;
   color: #a7a7a7;
 }
 .price-row__cell::-ms-input-placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.75em;
   color: #a7a7a7;
 }
 .price-row__cell::placeholder {
+  font-family: "Inter", sans-serif;
   font-size: 0.75em;
   color: #a7a7a7;
 }

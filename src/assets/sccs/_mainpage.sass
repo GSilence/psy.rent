@@ -19,15 +19,25 @@
     @media screen and (max-width: 1000px)
       width: 100%
       padding: 40px
-    h1
+    &-header
       margin: 0 0 32px 0
-      font-size: 2.4em
-      line-height: 1.2
-      font-weight: 800
-      color: #fff
-      @media screen and (max-width: 600px)
-        width: 100%
-        font-size: 2em
+      text-align: center
+      h2
+        margin: 0 0 16px 0
+        font-size: 1.725em
+        line-height: 1.2
+        font-weight: 800
+        color: #fff
+        @media screen and (max-width: 600px)
+          font-size: 1.375em
+      p
+        font-size: 1em
+        color: #fff
+        a
+          color: #fff
+          border-bottom: 1.5px #fff dotted
+        
+
   &__right
     +flexible
     flex-direction: column
@@ -111,3 +121,11 @@
 
 .modal-location
   width: 80vw
+
+
+
+
+
+.typical-form__white-input
+  .typical-form__input
+    background-color: #fff
