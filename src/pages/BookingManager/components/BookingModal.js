@@ -9,7 +9,7 @@ import getRole from '../../../utils/getRole';
 
 
 function BookingModal({
-  booking, onSaveBooking, onCancelBooking, users, rooms, locationTimeOptions, onDeleteBooking, getEmptySlots,
+  booking, onSaveBooking, onCancelBooking, users, rooms, locationTimeOptions, onDeleteBooking, getEmptySlots, onBookReserve,
 }) {
   const [isWeekly, setIsWeekly] = useState(false);
   const [dateEnd, setDateEnd] = useState(null);
@@ -18,6 +18,7 @@ function BookingModal({
   const [futureBookings, setFutureBookings] = useState([]);
   const [isMoveAll, setIsMoveAll] = useState(false);
   const [defaultCostSingle, setDefaultCostSingle] = useState(null);
+  const [isRoom, setIsRoom] = useState(true);
 
   useEffect(async () => {
     setBookingRoomId(booking.selectedDaysAndRooms[0].room.id);
@@ -31,8 +32,9 @@ function BookingModal({
       setFutureBookings(res.data);
     }
     const weekDay = booking.date.day().toString();
+    setIsRoom(!isAuditorium);
     setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
-    || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditorium)
+    || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom !== isAuditorium)
       .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost);
   }, []);
 
@@ -69,16 +71,24 @@ function BookingModal({
     getEmptySlots(date, bookingRoomId, booking.time);
   };
 
-  const onChangeRoomType = (isRoom) => {
+  const onChangeRoomType = (isRoomInput) => {
+    setIsRoom(isRoomInput);
     const weekDay = booking.date.day().toString();
     setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
-      || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === !isRoom)
+      || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === isRoomInput)
         .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost);
   };
 
   const weekDay = booking.date.day().toString();
   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
-  const isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
+
+  let isDisabled = false;
+  if (getRole()?.value === 'specialist') {
+    isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
+  }
+  const isReservDisabled = booking.date.startOf('d').isAfter(moscowDate.startOf('d').add(isRoom ? 8 : 31, 'd'));
+
+  const isSmallPart = booking.selectedDaysAndRooms[0].room.linkedRoomId && !booking.selectedDaysAndRooms[0].room.isMain;
 
   return (
     <>
@@ -105,30 +115,31 @@ function BookingModal({
             </div>
             )}
 
-            {!booking.isEdit && !booking.isAuditorium && !booking.isMultipleRooms && (
-            <div className="typical-form__2row typical-form__switch">
-              <label className="typical-form__label typical-form__label_50">
-                <span>Вид бронирования</span>
-                <div className="switch-button switch-button__booked">
-                  <input className="typical-form__input switch-button-checkbox" type="checkbox" disabled={isDisabled} checked={isWeekly} onChange={(e) => onChangeType(e.target.checked)} />
-                  <div className="switch-button-label">
-                    <div className="switch-button-label-span">Одноразовая</div>
-                  </div>
-                </div>
-              </label>
-              {isWeekly && (
-              <div className="typical-form__label typical-form__label_50 typical-form__3elm">
-                <span>Длительность</span>
-                <div className="typical-form__3elm-wrapper">
-                  <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(365, 'd').format('YYYY-MM-DD'))}>Год</button>
-                  <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(184, 'd').format('YYYY-MM-DD'))}>6 мес</button>
-                  <label htmlFor="email" className="typical-form__label typical-form__label_3elm">
-                    <input style={{ backgroundImage: 'none', paddingRight: '12px' }} disabled={isDisabled} className="typical-form__input input-editable" name="dateEnd" type="date" id="form-dateEnd" onChange={(e) => onDateEnd(e.target.value)} value={dateEnd} />
-                  </label>
-                </div>
-              </div>
-              )}
-            </div>
+            {!booking.isEdit && !booking.isMultipleRooms && (!booking.isAuditorium || (booking.isAuditorium && getRole()?.value !== 'specialist'))
+             && !(booking.selectedDaysAndRooms[0].room.linkedRoomId && !booking.selectedDaysAndRooms[0].room.isMain) && (
+             <div className="typical-form__2row typical-form__switch">
+               <label className="typical-form__label typical-form__label_50">
+                 <span>Вид бронирования</span>
+                 <div className="switch-button switch-button__booked">
+                   <input className="typical-form__input switch-button-checkbox" type="checkbox" disabled={isDisabled} checked={isWeekly} onChange={(e) => onChangeType(e.target.checked)} />
+                   <div className="switch-button-label">
+                     <div className="switch-button-label-span">Одноразовая</div>
+                   </div>
+                 </div>
+               </label>
+               {isWeekly && (
+               <div className="typical-form__label typical-form__label_50 typical-form__3elm">
+                 <span>Длительность</span>
+                 <div className="typical-form__3elm-wrapper">
+                   <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(365, 'd').format('YYYY-MM-DD'))}>Год</button>
+                   <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(184, 'd').format('YYYY-MM-DD'))}>6 мес</button>
+                   <label htmlFor="email" className="typical-form__label typical-form__label_3elm">
+                     <input style={{ backgroundImage: 'none', paddingRight: '12px' }} disabled={isDisabled} className="typical-form__input input-editable" name="dateEnd" type="date" id="form-dateEnd" onChange={(e) => onDateEnd(e.target.value)} value={dateEnd} />
+                   </label>
+                 </div>
+               </div>
+               )}
+             </div>
             )}
 
             {!booking.isEdit && <input className="typical-form__input input-editable" type="hidden" id="form-date" defaultValue={booking.dateString} />}
@@ -240,9 +251,10 @@ function BookingModal({
 
             <div className="modal-btns">
               {!isDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false)}>{booking.isEdit ? 'Принять' : 'Создать'}</button>}
-              {!isDisabled && booking.isEdit && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>Удалить бронь</button>}
+              {!isDisabled && booking.isEdit && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>{`Удалить ${booking.selectedDaysAndRooms[0].isReserve ? 'резерв' : 'бронь'}`}</button>}
+              {!isDisabled && booking.isEdit && booking.selectedDaysAndRooms[0].isReserve && <button className="action-close btn btn_no btn_rounded" onClick={onBookReserve}>Забронировать</button>}
               <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
-              {!isDisabled && !booking.isEdit && !booking.isAuditorium && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true)}>Зарезервировать</button>}
+              {!isDisabled && !booking.isEdit && !isReservDisabled && !isSmallPart && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true)}>Зарезервировать</button>}
             </div>
           </div>
           { isWeekly && (
@@ -292,9 +304,7 @@ BookingModal.propTypes = {
   locationTimeOptions: PropTypes.arrayOf(PropTypes.string).isRequired,
   onDeleteBooking: PropTypes.func.isRequired,
   getEmptySlots: PropTypes.func.isRequired,
+  onBookReserve: PropTypes.func.isRequired,
 };
-
-// BookingModal.defaultProps = {
-// };
 
 export default BookingModal;

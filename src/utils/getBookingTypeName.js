@@ -1,15 +1,18 @@
-const getBookingTypeName = (type) => {
-  if (type === 'regular') {
-    return 'Еженед.';
-  }
-  if (type === 'normal') {
-    return 'Разовая';
-  }
+const getBookingTypeName = (type, isDateEnd) => {
   if (type === 'reserv') {
     return 'Резерв';
   }
-  if (type === 'group') {
+  if (type === 'group' && !isDateEnd) {
     return 'Группа';
+  }
+  if (type === 'group' && isDateEnd) {
+    return 'Группа Еженед.';
+  }
+  if (type === 'room' && !isDateEnd) {
+    return 'Кабинет';
+  }
+  if (type === 'room' && isDateEnd) {
+    return 'Кабинет Еженед.';
   }
   return '';
 };
