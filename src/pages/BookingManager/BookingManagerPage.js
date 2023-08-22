@@ -15,7 +15,7 @@ import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 function BookingManagerPage({
   calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings,
-  onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick, onSelectToday,
+  onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick, onSelectToday, isShowComments, toggleShowComments,
 }) {
   const startDays = (calendarPicker.firstDayDayOfWeek === 0 ? 1 : 8 - calendarPicker.firstDayDayOfWeek);
   const rows = 1 + Math.ceil((calendarPicker.days - startDays) / 7);
@@ -104,7 +104,10 @@ function BookingManagerPage({
             </div>
           </div>
         </div>
-        <h2 className="h2_common">{selectedLocation?.name}</h2>
+        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '24px' }}>
+          <h2 style={{ marginBottom: '0px' }} className="h2_common">{selectedLocation?.name}</h2>
+          <span onClick={toggleShowComments} style={{ cursor: 'pointer', marginLeft: '20px', textDecoration: 'underline' }}>{isShowComments ? 'скрыть комментарии' : 'показать комментарии'}</span>
+        </div>
         {selectedLocation && (
         <div className="calendar-list__wrapper calendar-list__admin">
           <div className="calendar-list">
@@ -134,6 +137,7 @@ function BookingManagerPage({
                           <div style={booking?.room?.linkedRoomId && booking?.type === 'group' ? { width: '290px' } : {}} className="order-active order_reserv" onClick={() => onSelectBooking(booking)}>
                             <span className="order-title">{booking.dateEnd ? booking.type === 'group' ? 'Резерв еженед. группа' : 'Резерв еженед. кабинет' : booking.type === 'group' ? 'Резерв группа' : 'Резерв кабинет'}</span>
                             <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
+                            {isShowComments && <span style={{ fontSize: '10px', overflow: 'hidden', whiteSpace: 'nowrap' }}>{booking.comment}</span>}
                           </div>
                         </li>
                       );
@@ -143,6 +147,7 @@ function BookingManagerPage({
                         <div style={booking?.room?.linkedRoomId && booking?.type === 'group' ? { width: '290px' } : {}} className={`order-active order_${booking.type === 'group' ? 'group' : booking.dateEnd ? 'regular' : 'normal'} ${booking.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(booking)}>
                           <span>{booking.user?.shortName}</span>
                           <span className="order-title">{`${getBookingTypeName(booking.type, !!booking.dateEnd)} (${booking.cost}₽)`}</span>
+                          {isShowComments && <span style={{ fontSize: '10px', overflow: 'hidden', whiteSpace: 'nowrap' }}>{booking.comment}</span>}
                         </div>
                       </li>
                     );
@@ -181,6 +186,8 @@ BookingManagerPage.propTypes = {
   onSelectDaysAndRooms: PropTypes.func.isRequired,
   onBookClick: PropTypes.func.isRequired,
   onSelectToday: PropTypes.func.isRequired,
+  isShowComments: PropTypes.bool.isRequired,
+  toggleShowComments: PropTypes.func.isRequired,
 };
 
 BookingManagerPage.defaultProps = {

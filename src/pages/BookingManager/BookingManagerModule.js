@@ -16,6 +16,7 @@ import BookingAlternativesModal from './components/BookingAlternativesModal';
 
 const cookies = new Cookies();
 function BookingManagerModule() {
+  const [isShowComments, setIsShowComments] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [bookings, setBookings] = useState([]);
   const [locations, setLocations] = useState([]);
@@ -627,6 +628,8 @@ function BookingManagerModule() {
         onSelectDaysAndRooms={onSelectDaysAndRooms}
         onBookClick={onBookClick}
         onSelectToday={onSelectToday}
+        isShowComments={isShowComments}
+        toggleShowComments={() => setIsShowComments(!isShowComments)}
       />
       {selectedBooking && (
       <BookingModal
