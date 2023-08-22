@@ -374,7 +374,7 @@ function BookingClientModule() {
           const busyBookings = [];
           result.forEach((newBookingObj) => {
             const bookingToUpdate = parseBookingSave(newBookingObj, bookingsArray, selectedBooking.isEdit);
-            if (!newBookingObj.existingBookingId && !newBookingObj.existingLinkedBookingId) {
+            if (!newBookingObj.existingBookingId && !(newBookingObj.existingLinkedBookingId && newBookingObj.type === 'group')) {
               if (calendarPicker.selectedDate.format('YYYY-MM-DD') === newBookingObj.dateString) {
                 if (selectedBooking.isEdit) {
                   bookingsToState = bookingsToState.map((b) => (b.id === bookingToUpdate.id ? bookingToUpdate : b));
