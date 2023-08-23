@@ -271,34 +271,43 @@ function BookingClientModule() {
 
   const confirmSave = (bookingsArray) => {
     const isEdit = !!bookingsArray[0].editBooking_id;
-    bookingInput(bookingsArray)
-      .then((result) => {
-        let isError = false;
-        let bookingsToState = [...userBookings];
-        result.forEach((newBookingObj) => {
-          const bookingToUpdate = parseBookingSave(newBookingObj, bookingsArray, isEdit);
-          if (!newBookingObj.existingBookingId) {
-            if (calendarPicker.selectedDate.format('YYYY-MM-DD') === newBookingObj.dateString) {
-              if (isEdit) {
-                bookingsToState = bookingsToState.map((b) => (b.id === bookingToUpdate.id ? bookingToUpdate : b));
+    if (bookingsArray.length > 0) {
+      bookingInput(bookingsArray)
+        .then((result) => {
+          let isError = false;
+          let bookingsToState = [...userBookings];
+          result.forEach((newBookingObj) => {
+            const bookingToUpdate = parseBookingSave(newBookingObj, bookingsArray, isEdit);
+            if (!newBookingObj.existingBookingId) {
+              if (calendarPicker.selectedDate.format('YYYY-MM-DD') === newBookingObj.dateString) {
+                if (isEdit) {
+                  bookingsToState = bookingsToState.map((b) => (b.id === bookingToUpdate.id ? bookingToUpdate : b));
+                } else {
+                  bookingsToState.push(bookingToUpdate);
+                }
               } else {
-                bookingsToState.push(bookingToUpdate);
+                bookingsToState = bookingsToState.filter((b) => b.id !== bookingToUpdate.id);
               }
             } else {
-              bookingsToState = bookingsToState.filter((b) => b.id !== bookingToUpdate.id);
+              isError = true;
             }
-          } else {
-            isError = true;
-          }
+          });
+          setUserBookings(bookingsToState);
+          setSelectedBooking(null);
+          setSelectedDaysAndRooms([]);
+          setIsLoading(false);
+          setIsShowError(isError);
+          setIsShowSuccess(!isError);
+          setBookingsToSave({ empty: [], busy: [] });
         });
-        setUserBookings(bookingsToState);
-        setSelectedBooking(null);
-        setSelectedDaysAndRooms([]);
-        setIsLoading(false);
-        setIsShowError(isError);
-        setIsShowSuccess(!isError);
-        setBookingsToSave({ empty: [], busy: [] });
-      });
+    } else {
+      setSelectedBooking(null);
+      setSelectedDaysAndRooms([]);
+      setIsLoading(false);
+      setIsShowError(false);
+      setIsShowSuccess(false);
+      setBookingsToSave({ empty: [], busy: [] });
+    }
   };
 
   const onSaveBooking = (isReserve) => {

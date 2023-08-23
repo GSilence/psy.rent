@@ -33,7 +33,7 @@ function BookingModal({
     }
     const weekDay = booking.date.day().toString();
     setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
-    || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom !== isAuditorium)
+    || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditorium)
       .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost);
   }, []);
 
@@ -74,7 +74,7 @@ function BookingModal({
     setIsRoom(isRoomInput);
     const weekDay = booking.date.day().toString();
     setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
-      || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === isRoomInput)
+      || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom !== isRoomInput)
         .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost);
   };
 
@@ -196,7 +196,7 @@ function BookingModal({
             <div>
               {booking.selectedDaysAndRooms.map((obj) => {
                 const objTime = Number(obj.time.split(':')[0]);
-                const isAuditoriumRoom = booking.isAllAuditorium;
+                const isAuditoriumRoom = booking.isAllAuditorium || !isRoom;
                 const defaultCost = obj.room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditoriumRoom).find((r) => (objTime <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost;
                 return (
                   <div className="typical-form__2row" key={obj.room.id + obj.time} style={{ marginBottom: '0px' }}>
@@ -227,13 +227,6 @@ function BookingModal({
               })}
             </div>
             )}
-
-            {/* {!booking.isMultipleRooms && (
-            <label className="typical-form__label" style={{ marginTop: '24px' }}>
-              <span>Комментарий</span>
-              <textarea className="typical-form__input" name="comment" placeholder="Комментарий" id="form-comment" disabled={isDisabled} defaultValue={booking.selectedDaysAndRooms[0].clientComment} />
-            </label>
-            )} */}
 
             <div className="modal-btns">
               {!isDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false)}>{booking.isEdit ? 'Принять' : 'Создать'}</button>}
