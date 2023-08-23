@@ -68,6 +68,8 @@ function BookingAlternativesModal({
     }));
   };
 
+  const isAllNoAlternatives = displayData.filter((d) => d.emptyRooms.length !== 0).length === 0;
+
   return (
     <>
       <div className="shadow active" />
@@ -138,7 +140,7 @@ function BookingAlternativesModal({
             })}
           </form>
           <div className="modal-btns">
-            <button className="action-close btn btn_yes btn_rounded" onClick={onSaveModal}>Подтвердить</button>
+            <button className="action-close btn btn_yes btn_rounded" onClick={onSaveModal}>{isAllNoAlternatives ? 'Все равно принять' : 'Подтвердить'}</button>
             <button className="action-close link-close" onClick={onCloseAlternativesModal}>Отменить</button>
           </div>
         </div>
