@@ -58,10 +58,10 @@ function UserModal({
               {user.balances.map((balance) => (
                 <label htmlFor="loc-1" className="typical-form__label typical-form__label_50" key={balance.id}>
                   <span>{balance.location?.name}</span>
-                  <input className="typical-form__input typical-form__label_long typical-form__label_margin input-editable" type="number" id={`user-sum-${balance.id}`} defaultValue={balance.sum} />
+                  <input className="typical-form__input typical-form__label_long typical-form__label_margin input-editable" type="number" min={0} id={`user-sum-${balance.id}`} defaultValue={balance.sum} />
                   <span>Скидка</span>
                   <div className="typical-form__discount">
-                    <input className="typical-form__input typical-form__50 input-editable" type="number" id={`user-discount-${balance.id}`} defaultValue={balance.discountPercent || balance.discountFixed} />
+                    <input className="typical-form__input typical-form__50 input-editable" type="number" min={0} id={`user-discount-${balance.id}`} defaultValue={balance.discountPercent || balance.discountFixed} />
                     <div className="typical-form__discount-50">
                       <div className="switch-button">
                         <input className="typical-form__input switch-button-checkbox" type="checkbox" id={`user-discountFixed-${balance.id}`} defaultChecked={!!balance.discountFixed} />

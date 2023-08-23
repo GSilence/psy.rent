@@ -183,6 +183,7 @@ function BookingModal({
                   className="typical-form__input input-editable"
                   name="cost"
                   type="number"
+                  min={0}
                   disabled
                   id={`form-cost-${booking.selectedDaysAndRooms[0].id}`}
                   value={defaultCostSingle}
@@ -215,6 +216,7 @@ function BookingModal({
                         className="typical-form__input input-editable"
                         name="cost"
                         type="number"
+                        min={0}
                         id={`form-cost-${obj.id}`}
                         defaultValue={defaultCost}
                         disabled

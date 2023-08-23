@@ -50,11 +50,11 @@ function RoomModal({
                 <sup>2</sup>
                 )
               </span>
-              <input className="typical-form__input input-editable" type="number" defaultValue={room.area} id="room-area" />
+              <input className="typical-form__input input-editable" type="number" defaultValue={room.area} id="room-area" min={0} />
             </label>
             <label htmlFor="email" className="typical-form__label typical-form__label_50">
               <span>Вместимость (чел)</span>
-              <input className="typical-form__input input-editable" type="number" defaultValue={room.people} id="room-people" />
+              <input className="typical-form__input input-editable" type="number" defaultValue={room.people} id="room-people" min={0} />
             </label>
             <label htmlFor="email" className="typical-form__label typical-form__label_50">
               <span>Порядковый номер в выдаче</span>
@@ -83,6 +83,7 @@ function RoomModal({
                     <input
                       className="price-row__cell input-editable"
                       type="number"
+                      min={0}
                       placeholder="руб\час"
                       defaultValue={roomCost?.cost}
                       id={`17:00-${day.value}`}
@@ -102,6 +103,7 @@ function RoomModal({
                     <input
                       className="price-row__cell input-editable"
                       type="number"
+                      min={0}
                       placeholder="руб\час"
                       defaultValue={roomCost?.cost}
                       id={`18:00-${day.value}`}
@@ -125,6 +127,7 @@ function RoomModal({
                       <input
                         className="price-row__cell input-editable"
                         type="number"
+                        min={0}
                         placeholder="руб\час"
                         defaultValue={roomCost?.cost}
                         id={`17:00-isAuditoriumRoom-${day.value}`}
@@ -144,6 +147,7 @@ function RoomModal({
                       <input
                         className="price-row__cell input-editable"
                         type="number"
+                        min={0}
                         placeholder="руб\час"
                         defaultValue={roomCost?.cost}
                         id={`18:00-isAuditoriumRoom-${day.value}`}

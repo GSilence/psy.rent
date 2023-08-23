@@ -117,6 +117,7 @@ function BookingAlternativesModal({
                       className="typical-form__input input-editable"
                       name="cost"
                       type="number"
+                      min={0}
                       id={`bookingAlternativesModal-cost-${id}`}
                       value={bo.cost}
                       onChange={(e) => onChangeCost(e.target.value, id)}

@@ -66,7 +66,7 @@ function TopUp({ onClose, onSave }) {
               </select>
             </label>
             <label htmlFor="sum" className="typical-form__label typical-form__label_long">
-              <input className="typical-form__input input-editable" name="sum" type="number" placeholder="Введите сумму" disabled={isLoading} id="topUp-sum" />
+              <input className="typical-form__input input-editable" name="sum" type="number" placeholder="Введите сумму" disabled={isLoading} id="topUp-sum" min={0} />
             </label>
             <label htmlFor="location" className="typical-form__label typical-form__label_long">
               <select name="user" className="typical-form__input input-editable" id="topUp-location" disabled={isLoading}>
