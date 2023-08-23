@@ -111,6 +111,30 @@
 			font-size: 1em
 			line-height: 1.4
 
+.row-slots
+	+flexible
+	width: 100%
+	max-height: 20vh
+	margin: 32px 0 0 0
+	padding: 16px 0
+	overflow: auto
+	&__title
+		display: block
+		width: 100%
+		margin: 0 0 16px 0
+		font-size: 1em
+		font-weight: 600
+	&__item
+		width: 20%
+		margin: 0 0 8px 0
+		padding: 0 16px 0 0
+		@media screen and (max-width: 720px)
+			width: 33.3333%
+		@media screen and (max-width: 400px)
+			width: 50%
+	&__border
+		display: block
+		padding: 4px
 .h2_nomaring
 	margin: 0 0 16px 0
 
