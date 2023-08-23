@@ -329,10 +329,32 @@
 				font-weight: 500
 				line-height: 24px
 				color: #fff
+	&__comment
+		+flexible
+		flex-direction: column
+		justify-content: end
+		position: absolute
+		bottom: 4px
+		left: 4px
+		width: calc(100% - 8px)
+		text-align: center
+		font-size: 0.875em
+		background-color: rgba(0, 0, 0, 0.3)
+		color: rgba(255, 255, 255, 0.7)
+		padding: 4px
+		border-radius: 4px
 	&__admin
 		.booked
 			cursor: pointer
-
+.show-comment
+	display: inline-block
+	margin: 0 0 24px 24px
+	border-bottom: 1.5px #2c2c2c dashed
+	cursor: pointer
+	@media screen and (max-width: 500px)
+		margin: 0 0 16px 16px
+	&:hover
+		border-bottom: 1.5px transparent dashed
 .order
 	&-active
 		+flexible
@@ -787,7 +809,6 @@
 		margin: 0 0 24px 0
 	&__3row
 		+flexible
-		align-items: center
 		gap: 24px
 		margin: 0
 	&__input
@@ -805,7 +826,9 @@
 			color: #a7a7a7
 		&_time
 			padding: 16px
-
+	&__string
+		padding: 16px 0
+		font-weight: 600
 	&__textarea
 		display: block
 		width: 100%
@@ -859,6 +882,18 @@
 			width: calc(30% - 24px)
 		&_3half
 			width: 40%
+		&_busy-slots
+			width: 132px
+			flex-shrink: 0
+		&_alternative-slots
+			width: 208px
+			flex-shrink: 0
+		&_cost
+			width: 108px
+			flex-shrink: 0
+		&_switch-narrow
+			width: auto
+			flex-grow: 1
 	&__50
 		width: calc(50% - 6px)
 		@media screen and (max-width: 720px)
@@ -923,7 +958,6 @@
 .label-text
 	margin: 0
 	&__title
-		margin: 0 0 8px 0
 		font-weight: 600
 	&__sub
 		font-size: 0.875em

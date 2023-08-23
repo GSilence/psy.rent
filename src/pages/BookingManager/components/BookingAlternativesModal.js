@@ -90,38 +90,27 @@ function BookingAlternativesModal({
                 Доступны не все слоты для выбранного помещения
               </p>
             </div>
-            <div className="typical-form__3row typical-form__3row_title">
-              <label htmlFor="blockedslots" className="typical-form__label typical-form__label_3long">
-                <span>Занятые слоты</span>
-              </label>
-              <label htmlFor="alternateslots" className="typical-form__label typical-form__label_3half">
-                <span>Альтернативы</span>
-              </label>
-              <label htmlFor="alternateslots" className="typical-form__label typical-form__label_3half">
-                <span>Стоимость</span>
-              </label>
-              <label htmlFor="switchslots" className="typical-form__label typical-form__label_3long">
-                <span>Изменить?</span>
-              </label>
-            </div>
             {displayData.map((bo) => {
               const id = bo.newBooking_id || bo.editBooking_id;
               return (
                 <div className="typical-form__3row" key={bo.dateString}>
-                  <label htmlFor="blockedslots" className="typical-form__label typical-form__label_3long">
+                  <label htmlFor="blockedslots" className="typical-form__label typical-form__label_busy-slots">
                     <div className="typical-form__label label-text">
-                      <div className="label-text__title">{bo.dateString}</div>
+                      <span>Занятые слоты</span>
+                      <div className="typical-form__string">{bo.dateString}</div>
                     </div>
                   </label>
                   {bo.emptyRooms.length > 0 && (
-                  <label htmlFor="alternateslots" className="typical-form__label typical-form__label_3half">
+                  <label htmlFor="alternateslots" className="typical-form__label typical-form__label_alternative-slots">
+                    <span>Альтернативы</span>
                     <select className="typical-form__input input-editable" id={`bookingAlternativesModal-room-${id}`} onChange={(e) => onChangeRoom(e.target.value, id)}>
                       {bo.emptyRooms.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
                     </select>
                   </label>
                   )}
                   {bo.emptyRooms.length > 0 && (
-                  <label htmlFor="alternateslots" className="typical-form__label typical-form__label_3half">
+                  <label htmlFor="alternateslots" className="typical-form__label typical-form__label_cost">
+                    <span>Стоимость</span>
                     <input
                       className="typical-form__input input-editable"
                       name="cost"
@@ -133,7 +122,8 @@ function BookingAlternativesModal({
                   </label>
                   )}
                   {bo.emptyRooms.length > 0 && (
-                  <label htmlFor="switchslots" className="typical-form__label typical-form__label_3long">
+                  <label htmlFor="switchslots" className="typical-form__label typical-form__label_switch-narrow">
+                    <span>Изменить?</span>
                     <div className="switch-button switch-button__change">
                       <input className="typical-form__input switch-button-checkbox" type="checkbox" id={`bookingAlternativesModal-isChange-${id}`} />
                       <div className="switch-button-label">

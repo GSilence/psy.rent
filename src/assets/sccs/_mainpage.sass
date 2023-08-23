@@ -10,15 +10,22 @@
     align-content: stretch
     width: 100%
     min-height: 100%
+    @media screen and (max-width: 1000px)
+      min-height: auto
   &__left
     +flexible
     flex-direction: column
     justify-content: center
     width: 40%
     padding: 0 80px
+    @media screen and (max-width: 1400px)
+      width: 50%
     @media screen and (max-width: 1000px)
       width: 100%
       padding: 40px
+      order: 2
+    @media screen and (max-width: 720px)
+      padding: 40px 16px
     &-header
       margin: 0 0 32px 0
       text-align: center
@@ -47,10 +54,15 @@
     padding: 64px 0
     background-color: #f1eee3
     border-radius: 24px 0 0 24px
+    @media screen and (max-width: 1400px)
+      width: 50%
     @media screen and (max-width: 1000px)
       width: 100%
       padding: 40px 0
       border-radius: 0
+      order: 1
+    @media screen and (max-width: 720px)
+      padding: 40px 16px
 
 .list-location
   color: #fff
@@ -79,7 +91,7 @@
   margin: 0 auto 32px auto
   @media screen and (max-width: 600px)
     width: 100%
-    padding: 0 40px
+    padding: 0
 
 .or-registration
   position: relative

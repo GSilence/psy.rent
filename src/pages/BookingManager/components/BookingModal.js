@@ -258,32 +258,24 @@ function BookingModal({
             </div>
           </div>
           { isWeekly && (
-          <div style={{
-            display: 'flex',
-            flexDirection: 'column',
-            width: '150px',
-            alignItems: 'center',
-            margin: '80px 0px',
-            height: '30vh',
-            overflowY: 'scroll',
-          }}
-          >
-            <span style={{ fontSize: '16px' }}>Ряд</span>
+          <div className="modal__row-slots row-slots">
+            <span className="row-slots__title">Выбранные слоты</span>
             {futureBookings.map((b) => {
               const isDone = dayjs().startOf('d').isAfter(dayjs(b.dateString).startOf('d'));
               const isBorder = booking.date.startOf('d').isSame(dayjs(b.dateString).startOf('d'), 'd') || (dayjs(b.dateString).startOf('d').isAfter(booking.date.startOf('d')) && isMoveAll);
               return (
-                <div
-                  key={b.dateString}
-                  style={{
-                    margin: '5px 0px',
-                    textDecoration: isDone ? 'line-through' : '',
-                    border: isBorder ? '1px solid green' : '',
-                    borderRadius: isBorder ? '5px' : '',
-                    padding: '5px',
-                  }}
-                >
-                  {b.dateString}
+                <div className="row-slots__item">
+                  <span
+                    className="row-slots__border"
+                    key={b.dateString}
+                    style={{
+                      textDecoration: isDone ? 'line-through' : '',
+                      border: isBorder ? '1px solid green' : '',
+                      borderRadius: isBorder ? '5px' : '',
+                    }}
+                  >
+                    {b.dateString}
+                  </span>
                 </div>
               );
             })}

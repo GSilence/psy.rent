@@ -104,9 +104,9 @@ function BookingManagerPage({
             </div>
           </div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '24px' }}>
-          <h2 style={{ marginBottom: '0px' }} className="h2_common">{selectedLocation?.name}</h2>
-          <span onClick={toggleShowComments} style={{ cursor: 'pointer', marginLeft: '20px', textDecoration: 'underline' }}>{isShowComments ? 'скрыть комментарии' : 'показать комментарии'}</span>
+        <div>
+          <h2 className="h2_common h2_common_nomargin">{selectedLocation?.name}</h2>
+          <span onClick={toggleShowComments} className="show-comment">{isShowComments ? 'скрыть комментарии' : 'показать комментарии'}</span>
         </div>
         {selectedLocation && (
         <div className="calendar-list__wrapper calendar-list__admin">
@@ -137,7 +137,7 @@ function BookingManagerPage({
                           <div style={booking?.room?.linkedRoomId && booking?.type === 'group' ? { width: '290px' } : {}} className="order-active order_reserv" onClick={() => onSelectBooking(booking)}>
                             <span className="order-title">{booking.dateEnd ? booking.type === 'group' ? 'Резерв еженед. группа' : 'Резерв еженед. кабинет' : booking.type === 'group' ? 'Резерв группа' : 'Резерв кабинет'}</span>
                             <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
-                            {isShowComments && <span style={{ fontSize: '10px', overflow: 'hidden', whiteSpace: 'nowrap' }}>{booking.comment}</span>}
+                            {isShowComments && <div className="calendar-list__comment">{booking.comment}</div>}
                           </div>
                         </li>
                       );
@@ -147,7 +147,7 @@ function BookingManagerPage({
                         <div style={booking?.room?.linkedRoomId && booking?.type === 'group' ? { width: '290px' } : {}} className={`order-active order_${booking.type === 'group' ? 'group' : booking.dateEnd ? 'regular' : 'normal'} ${booking.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(booking)}>
                           <span>{booking.user?.shortName}</span>
                           <span className="order-title">{`${getBookingTypeName(booking.type, !!booking.dateEnd)} (${booking.cost}₽)`}</span>
-                          {isShowComments && <span style={{ fontSize: '10px', overflow: 'hidden', whiteSpace: 'nowrap' }}>{booking.comment}</span>}
+                          {isShowComments && <div className="calendar-list__comment">{booking.comment}</div>}
                         </div>
                       </li>
                     );
