@@ -236,8 +236,8 @@ function BookingManagerModule() {
   };
 
   const confirmSave = (bookingsArray) => {
-    const isEdit = !!bookingsArray[0].editBooking_id;
     if (bookingsArray.length > 0) {
+      const isEdit = !!bookingsArray[0].editBooking_id;
       bookingInput(bookingsArray)
         .then((result) => {
           let isError = false;
@@ -349,7 +349,7 @@ function BookingManagerModule() {
           const busyBookings = [];
           result.forEach((newBookingObj) => {
             const bookingToUpdate = parseBookingSave(newBookingObj, bookingsArray, selectedBooking.isEdit);
-            if (!newBookingObj.existingBookingId && !(newBookingObj.existingLinkedBookingId && newBookingObj.type === 'group')) {
+            if (!newBookingObj.existingBookingId && !(newBookingObj.existingLinkedBookingId && (newBookingObj.type === 'group' || newBookingObj.existingLinkedBookingType === 'group'))) {
               if (calendarPicker.selectedDate.format('YYYY-MM-DD') === newBookingObj.dateString) {
                 if (selectedBooking.isEdit) {
                   bookingsToState = bookingsToState.map((b) => (b.id === bookingToUpdate.id ? bookingToUpdate : b));

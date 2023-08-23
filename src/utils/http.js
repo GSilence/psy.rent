@@ -385,18 +385,27 @@ export function editRoomCost(values) {
     .catch(handleError);
 }
 
+function parseBookingInput(object) {
+  if (!get(object, 'id')) {
+    return null;
+  }
+  return {
+    id: get(object, 'id'),
+    type: get(object, 'type'),
+    existingBookingId: get(object, 'existingBooking_id', null),
+    editBooking_id: get(object, 'editBooking_id', null),
+    newBooking_id: get(object, 'newBooking_id', null),
+    dateString: get(object, 'dateString', null),
+    existingLinkedBookingId: get(object, 'existingLinkedBooking_id.id', null),
+    existingLinkedBookingType: get(object, 'existingLinkedBooking_id.type', null),
+  };
+}
+
 export function bookingInput(values) {
   return api
     .structure('bookingInput')
     .sendData('bookingInput', values)
-    .then((resp) => get(resp, 'result', []).map((r) => ({
-      existingBookingId: get(r, 'existingBooking_id', null),
-      editBooking_id: get(r, 'editBooking_id', null),
-      newBooking_id: get(r, 'newBooking_id', null),
-      dateString: get(r, 'dateString', null),
-      existingLinkedBookingId: get(r, 'existingLinkedBooking_id', null),
-      type: get(r, 'type', null),
-    })))
+    .then((resp) => get(resp, 'result', []).map((r) => parseBookingInput(r)))
     .catch(handleError);
 }
 
