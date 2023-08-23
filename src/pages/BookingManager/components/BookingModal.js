@@ -23,7 +23,7 @@ function BookingModal({
   useEffect(async () => {
     setBookingRoomId(booking.selectedDaysAndRooms[0].room.id);
     const isAuditorium = booking.selectedDaysAndRooms[0].room.type !== 'room';
-    setBookingDate(booking.selectedDaysAndRooms[0].dateString);
+    setBookingDate(booking.dateString);
     const weekly = booking.isEdit && booking.selectedDaysAndRooms[0].dateEnd;
     setIsWeekly(weekly);
     setDateEnd(booking.isEdit && booking.selectedDaysAndRooms[0].dateEnd ? booking.selectedDaysAndRooms[0].dateEnd.format('YYYY-MM-DD') : null);

@@ -148,7 +148,7 @@ function BookingClientPage({
 
                   if (bookingBusy) {
                     return (
-                      <li className="calendar-list__cell booked" key={index} />
+                      <li className="calendar-list__cell booked" style={bookingUser?.room?.linkedRoomId && bookingUser?.type === 'group' ? { width: '290px', cursor: 'initial' } : { cursor: 'initial' }} key={index} />
                     );
                   }
 
