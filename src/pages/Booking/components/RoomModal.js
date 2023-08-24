@@ -3,6 +3,7 @@
 /* eslint-disable jsx-a11y/control-has-associated-label */
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
+import Slides from './Slides';
 import weekDays from '../../../utils/weekDays';
 
 
@@ -25,6 +26,8 @@ function RoomModal({
               <h2>{room.name}</h2>
               <button className="action-close btn__close" onClick={onCloseRoomModal} />
             </div>
+
+            <Slides photos={room.photos} />
 
             <label htmlFor="phone" className="typical-form__label">
               <span>Комментарий</span>
