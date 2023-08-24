@@ -6,6 +6,7 @@ import Cookies from 'universal-cookie';
 import BookingClientPage from './BookingClientPage';
 import BookingManagerPage from './BookingManagerPage';
 import BookingModal from './components/BookingModal';
+import RoomModal from './components/RoomModal';
 import {
   getBookings, getLocations, getUsers, getWeeklyBookings, bookingInput, getUserBalance, getBookingsBusy, getBookingsUser,
 } from '../../utils/http';
@@ -41,6 +42,7 @@ function BookingModule() {
   const [isShowError, setIsShowError] = useState(false);
   const [isShowSuccess, setIsShowSuccess] = useState(false);
   const [bookingsToSave, setBookingsToSave] = useState({ empty: [], busy: [] });
+  const [selectedRoom, setSelectedRoom] = useState(null);
 
   const getProperDateString = (year, month, day) => `${year}-${month.toString().length === 1 ? `0${month}` : month}-${day.toString().length === 1 ? `0${day}` : day}`;
 
@@ -747,6 +749,7 @@ function BookingModule() {
         onSelectDaysAndRooms={onSelectDaysAndRooms}
         onBookClick={onBookClick}
         onSelectToday={onSelectToday}
+        onSelectRoom={setSelectedRoom}
       />
       )}
       {!isClient && (
@@ -766,6 +769,7 @@ function BookingModule() {
         onSelectToday={onSelectToday}
         isShowComments={isShowComments}
         toggleShowComments={() => setIsShowComments(!isShowComments)}
+        onSelectRoom={setSelectedRoom}
       />
       )}
       {selectedBooking && (
@@ -791,6 +795,7 @@ function BookingModule() {
       />
       )}
       <Notification isSuccess={isShowSuccess} handleClose={setIsShowSuccess} />
+      {selectedRoom && <RoomModal room={selectedRoom} onCloseRoomModal={() => setSelectedRoom(null)} />}
     </>
   );
 }

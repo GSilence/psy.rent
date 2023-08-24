@@ -13,7 +13,7 @@ import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 
 function BookingClientPage({
-  calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings, onRoomDescription,
+  calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings, onSelectRoom,
   onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick, onSelectToday, userBookings,
 }) {
   const startDays = (calendarPicker.firstDayDayOfWeek === 0 ? 1 : 8 - calendarPicker.firstDayDayOfWeek);
@@ -118,7 +118,7 @@ function BookingClientPage({
                   <div style={{ display: 'flex', flexDirection: 'column' }}>
                     <span>{room.name}</span>
                     <span
-                      onClick={() => onRoomDescription(room)}
+                      onClick={() => onSelectRoom(room)}
                       style={{
                         fontWeight: 'normal', fontSize: '12px', marginTop: '10px', cursor: 'pointer',
                       }}
@@ -199,7 +199,7 @@ BookingClientPage.propTypes = {
   onBookClick: PropTypes.func.isRequired,
   onSelectToday: PropTypes.func.isRequired,
   userBookings: PropTypes.arrayOf(PropTypes.shape()).isRequired,
-  onRoomDescription: PropTypes.func.isRequired,
+  onSelectRoom: PropTypes.func.isRequired,
 };
 
 BookingClientPage.defaultProps = {
