@@ -13,7 +13,7 @@ import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 
 function BookingClientPage({
-  calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings,
+  calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings, onRoomDescription,
   onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick, onSelectToday, userBookings,
 }) {
   const startDays = (calendarPicker.firstDayDayOfWeek === 0 ? 1 : 8 - calendarPicker.firstDayDayOfWeek);
@@ -114,7 +114,19 @@ function BookingClientPage({
             </ul>
             {selectedLocation.rooms.map((room) => (
               <ul className="calendar-list__row calendar-list__office" key={room.id}>
-                <li className="calendar-list__title">{room.name}</li>
+                <li className="calendar-list__title">
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    <span>{room.name}</span>
+                    <span
+                      onClick={() => onRoomDescription(room)}
+                      style={{
+                        fontWeight: 'normal', fontSize: '12px', marginTop: '10px', cursor: 'pointer',
+                      }}
+                    >
+                      описание
+                    </span>
+                  </div>
+                </li>
                 {Array(timeLength).fill(0).map((_, index) => {
                   const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
                   const bookingBusy = bookings.find((b) => (b.room?.id === room.id || (b.room?.linkedRoomId === room.id && b.type === 'group')) && b.time === `${time}:00`);
@@ -187,6 +199,7 @@ BookingClientPage.propTypes = {
   onBookClick: PropTypes.func.isRequired,
   onSelectToday: PropTypes.func.isRequired,
   userBookings: PropTypes.arrayOf(PropTypes.shape()).isRequired,
+  onRoomDescription: PropTypes.func.isRequired,
 };
 
 BookingClientPage.defaultProps = {

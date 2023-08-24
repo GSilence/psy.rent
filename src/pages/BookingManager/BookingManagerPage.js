@@ -14,7 +14,7 @@ import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 
 function BookingManagerPage({
-  calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings,
+  calendarPicker, onChangeMonth, selectedLocation, locations, onSelectLocation, onSelectDate, bookings, onRoomDescription,
   onSelectBooking, selectedDaysAndRooms, onSelectDaysAndRooms, onBookClick, onSelectToday, isShowComments, toggleShowComments,
 }) {
   const startDays = (calendarPicker.firstDayDayOfWeek === 0 ? 1 : 8 - calendarPicker.firstDayDayOfWeek);
@@ -117,7 +117,19 @@ function BookingManagerPage({
             </ul>
             {selectedLocation.rooms.map((room) => (
               <ul className="calendar-list__row calendar-list__office" key={room.id}>
-                <li className="calendar-list__title">{room.name}</li>
+                <li className="calendar-list__title">
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    <span>{room.name}</span>
+                    <span
+                      onClick={() => onRoomDescription(room)}
+                      style={{
+                        fontWeight: 'normal', fontSize: '12px', marginTop: '10px', cursor: 'pointer',
+                      }}
+                    >
+                      описание
+                    </span>
+                  </div>
+                </li>
                 {Array(timeLength).fill(0).map((_, index) => {
                   const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
                   const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
@@ -188,6 +200,7 @@ BookingManagerPage.propTypes = {
   onSelectToday: PropTypes.func.isRequired,
   isShowComments: PropTypes.bool.isRequired,
   toggleShowComments: PropTypes.func.isRequired,
+  onRoomDescription: PropTypes.func.isRequired,
 };
 
 BookingManagerPage.defaultProps = {

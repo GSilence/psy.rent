@@ -7,7 +7,7 @@ import ProfilePageManager from './ProfilePageManager';
 import getRole from '../../utils/getRole';
 import Loader from '../../components/Loader/Loader';
 import {
-  getUserBalance, getFutureUserBookings, getUser, editUser, getUserActivity,
+  getUserBalance, getFutureUserBookings, getUser, editUser, getUserActivity, uploadFile,
 } from '../../utils/http';
 
 
@@ -18,6 +18,7 @@ function ProfileModule({ history }) {
   const [balance, setBalance] = useState([]);
   const [isEdit, setIsEdit] = useState(false);
   const [activities, setActivities] = useState([]);
+
 
   useEffect(() => {
     const isLogin = get(history, 'location.state.isLogin', false);
@@ -45,7 +46,7 @@ function ProfileModule({ history }) {
     }
   }, []);
 
-  const onEdit = () => {
+  const onEdit = async () => {
     if (isEdit) {
       const fullName = document.getElementById('profile-fullName')?.value || null;
       const email = document.getElementById('profile-email')?.value || null;
@@ -53,6 +54,18 @@ function ProfileModule({ history }) {
       const firstName = fullName.split(' ')[1];
       const lastName = fullName.split(' ')[0];
       const middleName = fullName.split(' ')[2];
+      const logoFile = document.getElementById('profile-logo')?.files[0];
+      const { logo } = user;
+      if (logoFile) {
+        const form = new FormData();
+        const headers = {
+          'Content-Type': 'multipart/form-data',
+        };
+        form.append('file', logoFile);
+        const logoUpload = await uploadFile(form, headers);
+        logo.id = logoUpload.id;
+        logo.urlLink = logoUpload.urlLink;
+      }
       editUser({
         id: user.id,
         email,
@@ -60,6 +73,7 @@ function ProfileModule({ history }) {
         firstName,
         lastName,
         middleName,
+        logo_id: logo.id,
       }).then((updatedUser) => {
         setUser(updatedUser);
         setIsEdit(false);

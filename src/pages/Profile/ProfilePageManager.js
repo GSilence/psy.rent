@@ -1,7 +1,7 @@
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-import React from 'react';
+import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
 import Activity from '../../components/Activity/Activity';
 import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
@@ -11,11 +11,43 @@ import getRole from '../../utils/getRole';
 function ProfilePageManager({
   user, onEdit, isEdit, activities,
 }) {
+  useEffect(() => {
+    const fileInput = document.getElementById('profile-logo');
+    if (fileInput) {
+      fileInput.addEventListener('change', (event) => {
+        const { files } = event.target;
+        const file = files[0];
+        const reader = new FileReader();
+        const imgtag = document.getElementById('profile-img');
+
+        reader.onload = (e) => {
+          imgtag.src = e.target.result;
+        };
+
+        if (file) {
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+  }, []);
+
   return (
     <div className="content">
       <div className="content-wrapper">
         <div className="client-header profile-header">
-          <img className="profile-ava" src={user.logoURL ? user.logoURL : userDefaultLogo} alt="Имя клиента" />
+          <div style={{
+            width: '120px', height: '120px', position: 'relative',
+          }}
+          >
+            <img id="profile-img" className="profile-ava" src={user?.logo?.urlLink ? user.logo.urlLink : userDefaultLogo} alt="Имя клиента" />
+            <input
+              type="file"
+              id="profile-logo"
+              style={{
+                position: 'absolute', top: 0, left: 0, zIndex: 2, width: '120px', height: '120px', opacity: 0, cursor: 'pointer', display: isEdit ? 'block' : 'none',
+              }}
+            />
+          </div>
           {!isEdit && (
           <div className="profile-foto">
             <div className="profile-foto__fullname">{user.fullName}</div>

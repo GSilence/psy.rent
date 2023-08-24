@@ -1,13 +1,34 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable react/button-has-type */
 /* eslint-disable jsx-a11y/control-has-associated-label */
-import React from 'react';
+import React, { useEffect } from 'react';
 import PropTypes from 'prop-types';
+import userDefaultLogo from '../../../assets/images/defaultuserlogo.jpg';
 
 
 function LocationModal({
   location, onCancelLocationInEdit, onSaveLocationInEdit,
 }) {
+  useEffect(() => {
+    const fileInput = document.getElementById('location-logo');
+    if (fileInput) {
+      fileInput.addEventListener('change', (event) => {
+        const { files } = event.target;
+        const file = files[0];
+        const reader = new FileReader();
+        const imgtag = document.getElementById('location-img');
+
+        reader.onload = (e) => {
+          imgtag.src = e.target.result;
+        };
+
+        if (file) {
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+  }, []);
+
   return (
     <>
       <div className="shadow active" />
@@ -17,6 +38,20 @@ function LocationModal({
             <h2>Редактирование адреса</h2>
             <button className="action-close btn__close" onClick={onCancelLocationInEdit} />
           </div>
+          <div style={{
+            width: '100px', height: '100px', position: 'relative', marginBottom: '10px',
+          }}
+          >
+            <img id="location-img" src={location?.logo?.urlLink || userDefaultLogo} alt="лого" style={{ width: '100px', height: '100px' }} />
+            <input
+              type="file"
+              id="location-logo"
+              style={{
+                position: 'absolute', top: 0, left: 0, zIndex: 2, width: '100px', height: '100px', opacity: 0, cursor: 'pointer',
+              }}
+            />
+          </div>
+
           <label htmlFor="full-name" className="typical-form__label">
             <span>Полный адрес и название локации</span>
             <input className="typical-form__input input-editable" type="text" defaultValue={location.address} id="location-address" />

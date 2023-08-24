@@ -4,7 +4,7 @@ import LocationPage from './LocationPage';
 import RoomModal from './components/RoomModal';
 import LocationModal from './components/LocationModal';
 import {
-  getLocations, editLocation, editRoom, editRoomCost,
+  getLocations, editLocation, editRoom, editRoomCost, uploadFile,
 } from '../../utils/http';
 import Loader from '../../components/Loader/Loader';
 import weekDays from '../../utils/weekDays';
@@ -33,7 +33,7 @@ function LocationModule() {
   const onCancelLocationInEdit = () => setLoctionInEdit(null);
   const onCancelRoomInEdit = () => setRoomInEdit(null);
 
-  const onSaveLocationInEdit = () => {
+  const onSaveLocationInEdit = async () => {
     const fields = ['address', 'name', 'description', 'email', 'phone', 'orderIndex', 'status', 'timeFrom', 'timeTo'];
     const objToSave = { id: locationInEdit.id };
     fields.forEach((field) => {
@@ -48,6 +48,19 @@ function LocationModule() {
       }
     });
     setIsLoading(true);
+    const logoFile = document.getElementById('location-logo')?.files[0];
+    const { logo } = locationInEdit;
+    if (logoFile) {
+      const form = new FormData();
+      const headers = {
+        'Content-Type': 'multipart/form-data',
+      };
+      form.append('file', logoFile);
+      const logoUpload = await uploadFile(form, headers);
+      logo.id = logoUpload.id;
+      logo.urlLink = logoUpload.urlLink;
+    }
+    objToSave.logo_id = logo?.id;
     editLocation(objToSave)
       .then((resp) => {
         if (!objToSave.id) {

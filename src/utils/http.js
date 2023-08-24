@@ -15,9 +15,6 @@ function handleError(error) {
 
 
 function parseFile(file) {
-  if (!get(file, 'id')) {
-    return null;
-  }
   return {
     id: get(file, 'id', null),
     urlLink: get(file, 'urlLink', null),
@@ -48,7 +45,6 @@ function parseRoom(object) {
     id: get(object, 'id'),
     name: get(object, 'name'),
     type: get(object, 'type', 'room'),
-    logo: parseFile(get(object, 'logo')),
     locationName: get(object, 'location_id.name', ''),
     people: get(object, 'people'),
     area: get(object, 'area'),
@@ -73,7 +69,7 @@ function parseLocation(object) {
     timeTo: get(object, 'timeTo', '00:00'),
     timeFrom: get(object, 'timeFrom', '00:00'),
     rooms: get(object, 'room_ids', []).map((r) => parseRoom(r)),
-    logo: parseFile(get(object, 'logo')),
+    logo: parseFile(get(object, 'logo_id')),
     email: get(object, 'email'),
     phone: get(object, 'phone'),
     description: get(object, 'description'),
@@ -106,7 +102,7 @@ function parseUser(user) {
     id: get(user, 'id', null),
     fullName: `${get(user, 'lastName', '')} ${get(user, 'firstName', '')} ${get(user, 'middleName', '')}`,
     shortName: `${get(user, 'lastName', '')} ${Array.from(get(user, 'firstName', ''))[0]}.`,
-    logoURL: get(user, 'logo_id.urlLink', null),
+    logo: parseFile(get(user, 'logo_id')),
     role: get(user, 'role[0]', ''),
     firstName: get(user, 'firstName', ''),
     lastName: get(user, 'lastName', ''),
@@ -135,7 +131,7 @@ export function getUser() {
 
 export function uploadFile(file, headers) {
   return api
-    .structure('inputFiles')
+    .structure('inputFile')
     .sendData('uploadFile', file, headers)
     .then((resp) => parseFile(get(resp, 'result[0].file', {})))
     .catch(handleError);
