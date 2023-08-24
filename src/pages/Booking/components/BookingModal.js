@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 /* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable react/button-has-type */
 /* eslint-disable jsx-a11y/control-has-associated-label */
@@ -11,6 +12,7 @@ import getRole from '../../../utils/getRole';
 function BookingModal({
   booking, onSaveBooking, onCancelBooking, users, rooms, locationTimeOptions, onDeleteBooking, getEmptySlots, onBookReserve,
 }) {
+  const [isClient, setIsClient] = useState(true);
   const [isWeekly, setIsWeekly] = useState(false);
   const [dateEnd, setDateEnd] = useState(null);
   const [bookingRoomId, setBookingRoomId] = useState(null);
@@ -21,6 +23,7 @@ function BookingModal({
   const [isRoom, setIsRoom] = useState(true);
 
   useEffect(async () => {
+    setIsClient(getRole()?.value === 'client');
     setBookingRoomId(booking.selectedDaysAndRooms[0].room.id);
     const isAuditorium = booking.selectedDaysAndRooms[0].room.type !== 'room';
     setBookingDate(booking.dateString);
@@ -81,14 +84,18 @@ function BookingModal({
 
   const weekDay = booking.date.day().toString();
   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
-
-  let isDisabled = false;
-  if (getRole()?.value === 'specialist') {
-    isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
-  }
-  const isReservDisabled = booking.date.startOf('d').isAfter(moscowDate.startOf('d').add(isRoom ? 8 : 31, 'd'));
-
   const isSmallPart = booking.selectedDaysAndRooms[0].room.linkedRoomId && !booking.selectedDaysAndRooms[0].room.isMain;
+  let isDisabled = false;
+  let isReservDisabled = false;
+  if (isClient) {
+    isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
+    isReservDisabled = moscowDate.startOf('d').add(isRoom ? 8 : 31, 'd').isAfter(booking.date.startOf('d'));
+  } else {
+    if (getRole()?.value === 'specialist') {
+      isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
+    }
+    isReservDisabled = booking.date.startOf('d').isAfter(moscowDate.startOf('d').add(isRoom ? 8 : 31, 'd'));
+  }
 
   return (
     <>
@@ -149,7 +156,16 @@ function BookingModal({
           <div className="typical-form__2row">
             <label className="typical-form__label typical-form__label_50">
               <span>Дата</span>
-              <input style={{ backgroundImage: 'none', paddingRight: '12px' }} className="typical-form__input input-editable" type="date" id="form-date" disabled={isDisabled} defaultValue={booking.dateString} onChange={(e) => onChangeDate(e.target.value)} max={getRole()?.value === 'specialist' ? dayjs().add(14, 'd').toISOString().split('T')[0] : ''} />
+              <input
+                style={{ backgroundImage: 'none', paddingRight: '12px' }}
+                className="typical-form__input input-editable"
+                type="date"
+                id="form-date"
+                disabled={isDisabled}
+                defaultValue={booking.dateString}
+                onChange={(e) => onChangeDate(e.target.value)}
+                max={getRole()?.value === 'specialist' ? dayjs().add(14, 'd').toISOString().split('T')[0] : isClient ? dayjs().add(14, 'd').toISOString().split('T')[0] : ''}
+              />
             </label>
             <label className="typical-form__label typical-form__label_50">
               <span>Время</span>
@@ -184,22 +200,25 @@ function BookingModal({
           </div>
           )}
 
+
             <div className="typical-form__2row">
+              {!isClient && (
               <label className="typical-form__label typical-form__label_50">
                 <span>Пользователь</span>
                 <select name="user" className="typical-form__input input-editable" id="form-user" defaultValue={booking.selectedDaysAndRooms[0].user?.id} disabled={isDisabled}>
                   {users.map((u) => <option key={u.id} value={u.id}>{u.fullName}</option>)}
                 </select>
               </label>
+              )}
               {!booking.isMultipleRooms && (
               <label className="typical-form__label typical-form__label_50">
-                <span>Индивидуальная стоимость (₽)</span>
+                <span>Стоимость (₽)</span>
                 <input
                   className="typical-form__input input-editable"
                   name="cost"
                   type="number"
                   min={0}
-                  disabled={isDisabled}
+                  disabled={isClient ? true : isDisabled}
                   id={`form-cost-${booking.selectedDaysAndRooms[0].id}`}
                   value={defaultCostSingle}
                   onChange={(e) => setDefaultCostSingle(e.target.value)}
@@ -215,19 +234,19 @@ function BookingModal({
                 const isAuditoriumRoom = booking.isAllAuditorium || !isRoom;
                 const defaultCost = obj.room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditoriumRoom).find((r) => (objTime <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost;
                 return (
-                  <div className="typical-form__2row" key={obj.room.id + obj.time}>
-                    <label className="typical-form__label typical-form__label_20 typical-form__label_room">
+                  <div className="typical-form__2row" key={obj.room.id + obj.time} style={{ marginBottom: '0px' }}>
+                    <label className="typical-form__label typical-form__label_20">
                       <span>Помещение</span>
                       <input className="typical-form__input" type="text" value={obj.room.name} disabled />
                       <input className="typical-form__input" type="hidden" value={obj.room.id} id={`form-room-${obj.id}`} disabled={isDisabled} />
                     </label>
-                    <label className="typical-form__label typical-form__label_20 typical-form__label_time">
+                    <label className="typical-form__label typical-form__label_20" style={{ width: '15%' }}>
                       <span>Время</span>
-                      <input className="typical-form__input typical-form__input_time" type="text" value={obj.time} disabled />
+                      <input className="typical-form__input" type="text" value={obj.time} disabled />
                       <input className="typical-form__input" type="hidden" value={obj.time} id={`form-time-${obj.id}`} disabled={isDisabled} />
                     </label>
-                    <label className="typical-form__label typical-form__label_20 typical-form__label_cost">
-                      <span>Индивидуальная стоимость (₽)</span>
+                    <label className="typical-form__label typical-form__label_20" style={{ width: '40%' }}>
+                      <span>Стоимость (₽)</span>
                       <input
                         className="typical-form__input input-editable"
                         name="cost"
@@ -235,7 +254,7 @@ function BookingModal({
                         min={0}
                         id={`form-cost-${obj.id}`}
                         defaultValue={defaultCost}
-                        disabled={isDisabled}
+                        disabled={isClient ? true : isDisabled}
                       />
                     </label>
                   </div>
@@ -244,7 +263,7 @@ function BookingModal({
             </div>
             )}
 
-            {!booking.isMultipleRooms && (
+            {!booking.isMultipleRooms && !isClient && (
             <label className="typical-form__label">
               <span>Комментарий</span>
               <textarea className="typical-form__input input-editable" name="comment" placeholder="Комментарий" id="form-comment" disabled={isDisabled} defaultValue={booking.selectedDaysAndRooms[0].comment} />

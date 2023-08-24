@@ -9,6 +9,7 @@ import {
   getWeeklyBookings,
 } from '../../../utils/http';
 import Loader from '../../../components/Loader/Loader';
+import getRole from '../../../utils/getRole';
 
 
 function BookingAlternativesModal({
@@ -56,6 +57,10 @@ function BookingAlternativesModal({
     onSaveAlternativesModal(resultArray);
   };
 
+  const onChangeCost = (newCost, id) => {
+    setDisplayData(displayData.map((d) => ((d.newBooking_id === id || d.editBooking_id === id) ? { ...d, cost: newCost } : d)));
+  };
+
   const onChangeRoom = (roomId, id) => {
     setDisplayData(displayData.map((d) => {
       if (d.newBooking_id === id || d.editBooking_id === id) {
@@ -80,7 +85,7 @@ function BookingAlternativesModal({
             <h2>Оповещение</h2>
             <button className="action-close btn__close" onClick={onCloseAlternativesModal} />
           </div>
-          <form className="typical-form">
+          <form className="typical-form" style={{ flexDirection: 'column' }}>
             <div className="typical-form__note">
               <p>
                 <strong>Внимание!</strong>
@@ -116,7 +121,8 @@ function BookingAlternativesModal({
                       min={0}
                       id={`bookingAlternativesModal-cost-${id}`}
                       value={bo.cost}
-                      disabled
+                      onChange={(e) => onChangeCost(e.target.value, id)}
+                      disabled={getRole()?.value === 'client'}
                     />
                   </label>
                   )}
