@@ -131,27 +131,27 @@
 			p
 				font-size: 0.875em
 				text-transform: none
+		&__img-counter 
+			content: "+3"
+			display: block
+			position: absolute
+			z-index: 2
+			top: -8px
+			right: -8px
+			width: 24px
+			height: 24px
+			border-radius: 50%
+			background-color: #8ca473
+			color: #fff
+			line-height: 24px
+			text-align: center
+			font-size: 0.75em
+			font-weight: 600
+			cursor: pointer
 		&__img
 			flex-shrink: 0
 			position: relative
 			width: 90px
-			&::before
-				content: "+3"
-				display: block
-				position: absolute
-				z-index: 2
-				top: -8px
-				right: -8px
-				width: 24px
-				height: 24px
-				border-radius: 50%
-				background-color: #8ca473
-				color: #fff
-				line-height: 24px
-				text-align: center
-				font-size: 0.75em
-				font-weight: 600
-				cursor: pointer
 			img
 				position: relative
 				z-index: 1

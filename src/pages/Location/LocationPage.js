@@ -69,7 +69,10 @@ function LocationPage({
                 <li className="edit-data__description">
                   <p>{room.description}</p>
                 </li>
-                <li className="edit-data__img"><img src={room.photos[0]?.urlLink || userDefaultLogo} alt="Кабинет 1" /></li>
+                <li className="edit-data__img">
+                  {room.photos.length > 0 && <span className="edit-data__img-counter">{room.photos.length}</span>}
+                  <img src={room.photos[0]?.urlLink || userDefaultLogo} alt="Кабинет 1" />
+                </li>
                 <li><button className="action-common edit-data__delete" /></li>
               </ul>
             ))}
