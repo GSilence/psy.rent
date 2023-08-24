@@ -795,7 +795,7 @@ function BookingModule() {
       />
       )}
       <Notification isSuccess={isShowSuccess} handleClose={setIsShowSuccess} />
-      {selectedRoom && <RoomModal room={selectedRoom} onCloseRoomModal={() => setSelectedRoom(null)} />}
+      {selectedRoom && <RoomModal room={selectedRoom} onCloseRoomModal={() => setSelectedRoom(null)} selectedLocation={selectedLocation} />}
     </>
   );
 }
