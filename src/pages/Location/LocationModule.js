@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { orderBy } from 'lodash';
 import LocationPage from './LocationPage';
 import RoomModal from './components/RoomModal';
+import RoomPhotosModal from './components/RoomPhotosModal';
 import LocationModal from './components/LocationModal';
 import {
   getLocations, editLocation, editRoom, editRoomCost, uploadFile,
@@ -16,6 +17,7 @@ function LocationModule() {
   const [selectedLocationId, setSelectedLocationId] = useState(null);
   const [locationInEdit, setLoctionInEdit] = useState(null);
   const [roomInEdit, setRoomInEdit] = useState(null);
+  const [roomPhotos, setRoomPhotos] = useState(null);
 
   useEffect(() => {
     getLocations()
@@ -158,6 +160,27 @@ function LocationModule() {
       });
   };
 
+  const onSelectRoomPhotos = (room) => setRoomPhotos(room);
+
+  const onSaveRoomPhotos = (photos) => {
+    setIsLoading(true);
+    editRoom({ id: roomPhotos.id, photo_ids: photos.map((p) => p.id).join(',') })
+      .then(() => {
+        setLocations(locations.map((l) => (l.id === selectedLocationId
+          ? ({
+            ...l,
+            rooms: l.rooms.map((r) => (r.id === roomPhotos.id
+              ? ({ ...r, photos })
+              : r)),
+          })
+          : l)));
+        setRoomPhotos(null);
+        setIsLoading(false);
+      });
+  };
+
+  const onCancelRoomPhotos = () => setRoomPhotos(null);
+
   return (
     <>
       <LocationPage
@@ -166,6 +189,7 @@ function LocationModule() {
         selectedLocationId={selectedLocationId}
         onSetLocationInEdit={onSetLocationInEdit}
         onSetRoomInEdit={onSetRoomInEdit}
+        onSelectRoomPhotos={onSelectRoomPhotos}
       />
       {locationInEdit && (
       <LocationModal
@@ -180,6 +204,13 @@ function LocationModule() {
         onCancelRoomInEdit={onCancelRoomInEdit}
         onSaveRoomInEdit={onSaveRoomInEdit}
         selectedLocation={locations.find((l) => l.id === selectedLocationId)}
+      />
+      )}
+      {roomPhotos && (
+      <RoomPhotosModal
+        room={roomPhotos}
+        onCancelRoomPhotos={onCancelRoomPhotos}
+        onSaveRoomPhotos={onSaveRoomPhotos}
       />
       )}
       {isLoading && <Loader />}

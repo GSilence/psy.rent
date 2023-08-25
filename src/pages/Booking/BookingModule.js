@@ -317,6 +317,7 @@ function BookingModule() {
           } else {
             bookingsToState = [...bookings];
           }
+          let totalCost = 0;
           result.forEach((newBookingObj) => {
             const bookingToUpdate = parseBookingSave(newBookingObj, bookingsArray, isEdit);
             if (!newBookingObj.existingBookingId) {
@@ -329,12 +330,20 @@ function BookingModule() {
               } else {
                 bookingsToState = bookingsToState.filter((b) => b.id !== bookingToUpdate.id);
               }
+
+              if (!selectedBooking.isEdit && isClient && !bookingToUpdate.dateEnd) {
+                totalCost += Number(bookingToUpdate.cost);
+              }
             } else {
               isError = true;
             }
           });
           if (isClient) {
             setUserBookings(bookingsToState);
+            if (totalCost > 0) {
+              setLocations(locations.map((l) => (l.id === selectedLocation.id ? ({ ...l, sum: l.sum - totalCost }) : l)));
+              setSelectedLocation({ ...selectedLocation, sum: selectedLocation.sum - totalCost });
+            }
           } else {
             setBookings(bookingsToState);
           } setSelectedBooking(null);
@@ -355,7 +364,7 @@ function BookingModule() {
   };
 
   const onSaveBooking = (isReserve) => {
-    setIsLoading(true);
+    // setIsLoading(true);
     let user_id = null;
     if (isClient) {
       user_id = cookies.get('userId');
@@ -372,6 +381,7 @@ function BookingModule() {
     // Обычная бронь, создание/редактирование, зал/кабинет, одно/несколько
     if ((!dateEnd && !moveAll) || (dateEnd && !moveAll && selectedBooking.isEdit)) {
       const bookingsArray = [];
+      let isAllowBooking = true;
       selectedBooking.selectedDaysAndRooms.forEach((obj) => {
         const roomCost = document.getElementById(`form-cost-${obj.id}`).value || null;
         const roomTime = document.getElementById(`form-time-${obj.id}`).value || null;
@@ -420,6 +430,9 @@ function BookingModule() {
 
         if (isClient) {
           bookingObj.clientComment = clientComment;
+          if (isAllowBooking && bookingObj.type === 'group' && selectedLocation.sum < 0) {
+            isAllowBooking = false;
+          }
         } else {
           bookingObj.comment = comment;
         }
@@ -427,50 +440,64 @@ function BookingModule() {
         bookingsArray.push(bookingObj);
       });
 
-      bookingInput(bookingsArray)
-        .then((result) => {
-          let isError = false;
-          let bookingsToState = [];
-          if (isClient) {
-            bookingsToState = [...userBookings];
-          } else {
-            bookingsToState = [...bookings];
-          }
-          const emptyBookings = [];
-          const busyBookings = [];
-          result.forEach((newBookingObj) => {
-            const bookingToUpdate = parseBookingSave(newBookingObj, bookingsArray, selectedBooking.isEdit);
-            if (!newBookingObj.existingBookingId && !(newBookingObj.existingLinkedBookingId && (newBookingObj.type === 'group' || newBookingObj.existingLinkedBookingType === 'group'))) {
-              if (calendarPicker.selectedDate.format('YYYY-MM-DD') === newBookingObj.dateString) {
-                if (selectedBooking.isEdit) {
-                  bookingsToState = bookingsToState.map((b) => (b.id === bookingToUpdate.id ? bookingToUpdate : b));
+      if (isAllowBooking) {
+        bookingInput(bookingsArray)
+          .then((result) => {
+            let isError = false;
+            let bookingsToState = [];
+            if (isClient) {
+              bookingsToState = [...userBookings];
+            } else {
+              bookingsToState = [...bookings];
+            }
+            const emptyBookings = [];
+            const busyBookings = [];
+            let totalCost = 0;
+            result.forEach((newBookingObj) => {
+              const bookingToUpdate = parseBookingSave(newBookingObj, bookingsArray, selectedBooking.isEdit);
+              if (!newBookingObj.existingBookingId && !(newBookingObj.existingLinkedBookingId && (newBookingObj.type === 'group' || newBookingObj.existingLinkedBookingType === 'group'))) {
+                if (calendarPicker.selectedDate.format('YYYY-MM-DD') === newBookingObj.dateString) {
+                  if (selectedBooking.isEdit) {
+                    bookingsToState = bookingsToState.map((b) => (b.id === bookingToUpdate.id ? bookingToUpdate : b));
+                  } else {
+                    bookingsToState.push(bookingToUpdate);
+                  }
                 } else {
-                  bookingsToState.push(bookingToUpdate);
+                  bookingsToState = bookingsToState.filter((b) => b.id !== bookingToUpdate.id);
+                }
+
+                if (!selectedBooking.isEdit && isClient) {
+                  totalCost += Number(bookingToUpdate.cost);
                 }
               } else {
-                bookingsToState = bookingsToState.filter((b) => b.id !== bookingToUpdate.id);
+                busyBookings.push(bookingsArray.find((ba) => (selectedBooking.isEdit ? ba.editBooking_id : ba.newBooking_id) === bookingToUpdate.id));
+                isError = true;
               }
-            } else {
-              busyBookings.push(bookingsArray.find((ba) => (selectedBooking.isEdit ? ba.editBooking_id : ba.newBooking_id) === bookingToUpdate.id));
-              isError = true;
-            }
-          });
-          setBookingsToSave({
-            empty: emptyBookings,
-            busy: busyBookings,
-          });
+            });
+            setBookingsToSave({
+              empty: emptyBookings,
+              busy: busyBookings,
+            });
 
-          if (isClient) {
-            setUserBookings(bookingsToState);
-          } else {
-            setBookings(bookingsToState);
-          }
-          setSelectedBooking(null);
-          setSelectedDaysAndRooms([]);
-          setIsLoading(false);
-          setIsShowError(isError);
-          setIsShowSuccess(!isError);
-        });
+            if (isClient) {
+              setLocations(locations.map((l) => (l.id === selectedLocation.id ? ({ ...l, sum: l.sum - totalCost }) : l)));
+              setSelectedLocation({ ...selectedLocation, sum: selectedLocation.sum - totalCost });
+              setUserBookings(bookingsToState);
+            } else {
+              setBookings(bookingsToState);
+            }
+            setSelectedBooking(null);
+            setSelectedDaysAndRooms([]);
+            setIsLoading(false);
+            setIsShowError(isError);
+            setIsShowSuccess(!isError);
+          });
+      } else {
+        setIsShowError(true);
+        setSelectedBooking(null);
+        setSelectedDaysAndRooms([]);
+        setIsLoading(false);
+      }
     } else {
       // работа с еженедельными бронированиями
 
@@ -515,7 +542,8 @@ function BookingModule() {
             }
             const bookingsArray = [];
             const busyDays = [];
-            dateStringArray.forEach((dateString) => {
+            let totalCost = 0;
+            dateStringArray.forEach((dateString, index) => {
               const existingBooking = existBookings.find((b) => b.dateString === dateString && b.time === time);
               const bookObj = {
                 dateEnd,
@@ -540,6 +568,9 @@ function BookingModule() {
                 bookObj.comment = comment;
               }
               if (!existingBooking) {
+                if (isClient && index === 0) {
+                  totalCost += Number(bookObj.cost);
+                }
                 bookingsArray.push(bookObj);
               } else {
                 busyDays.push(bookObj);
@@ -547,6 +578,10 @@ function BookingModule() {
             });
 
             if (busyDays.length === 0) {
+              if (isClient) {
+                setLocations(locations.map((l) => (l.id === selectedLocation.id ? ({ ...l, sum: l.sum - totalCost }) : l)));
+                setSelectedLocation({ ...selectedLocation, sum: selectedLocation.sum - totalCost });
+              }
               // сохраняем бронирования
               confirmSave(bookingsArray);
             } else {

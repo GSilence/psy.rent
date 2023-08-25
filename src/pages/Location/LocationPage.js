@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable react/button-has-type */
 /* eslint-disable jsx-a11y/control-has-associated-label */
@@ -8,7 +9,7 @@ import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 
 function LocationPage({
-  onSelectLocation, locations, selectedLocationId, onSetRoomInEdit, onSetLocationInEdit,
+  onSelectLocation, locations, selectedLocationId, onSetRoomInEdit, onSetLocationInEdit, onSelectRoomPhotos,
 }) {
   return (
     <div className="content">
@@ -69,7 +70,7 @@ function LocationPage({
                 <li className="edit-data__description">
                   <p>{room.description}</p>
                 </li>
-                <li className="edit-data__img">
+                <li className="edit-data__img" onClick={() => onSelectRoomPhotos(room)} style={{ cursor: 'pointer' }}>
                   {room.photos.length > 0 && <span className="edit-data__img-counter">{room.photos.length}</span>}
                   <img src={room.photos[0]?.urlLink || userDefaultLogo} alt="Кабинет 1" />
                 </li>
@@ -95,6 +96,7 @@ LocationPage.propTypes = {
   selectedLocationId: PropTypes.string,
   onSetRoomInEdit: PropTypes.func.isRequired,
   onSetLocationInEdit: PropTypes.func.isRequired,
+  onSelectRoomPhotos: PropTypes.func.isRequired,
 };
 
 LocationPage.defaultProps = {
