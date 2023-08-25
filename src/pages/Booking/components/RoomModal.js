@@ -29,13 +29,13 @@ function RoomModal({
 
             <Slides photos={room.photos} />
 
-            <label htmlFor="phone" className="typical-form__label">
+            <label htmlFor="text" className="typical-form__label typical-form__label_margin">
               <span>Комментарий</span>
               <textarea className="typical-form__input" defaultValue={room.description} id="room-description" disabled />
             </label>
 
             <div className="typical-form__2row">
-              <label htmlFor="phone" className="typical-form__label typical-form__label_50">
+              <label htmlFor="squa" className="typical-form__label typical-form__label_50">
                 <span>
                   Площадь (м
                   <sup>2</sup>

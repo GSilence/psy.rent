@@ -34,17 +34,17 @@ function RoomModal({
                 </div>
               </div>
             </label>
-            <label htmlFor="phone" className="typical-form__label typical-form__label_50">
+            <label htmlFor="name" className="typical-form__label typical-form__label_50">
               <span>Название кабинета\зала</span>
               <input className="typical-form__input input-editable" type="text" defaultValue={room.name} id="room-name" />
             </label>
           </div>
-          <label htmlFor="phone" className="typical-form__label">
+          <label htmlFor="text" className="typical-form__label typical-form__label_margin">
             <span>Комментарий</span>
             <textarea className="typical-form__input" defaultValue={room.description} id="room-description" />
           </label>
           <div className="typical-form__2row">
-            <label htmlFor="phone" className="typical-form__label typical-form__label_50">
+            <label htmlFor="squa" className="typical-form__label typical-form__label_50">
               <span>
                 Площадь (м
                 <sup>2</sup>

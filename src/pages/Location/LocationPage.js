@@ -28,7 +28,7 @@ function LocationPage({
                 <p>{location.description}</p>
                 <ul className="location-block__param">
                   <li>{location.phone}</li>
-                  <li>{`C ${location.timeFrom} до ${location.timeTo}`}</li>
+                  <li>{`C ${location.timeFrom}:00 до ${location.timeTo}:00`}</li>
                   <li>{location.email}</li>
                 </ul>
               </div>
