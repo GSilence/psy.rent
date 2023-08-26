@@ -65,13 +65,13 @@ function BookingModule() {
     }
     const orderedLocations = orderBy(respLocations.data, 'orderIndex').map((l) => {
       const rooms = [];
-      l.rooms.forEach((r) => {
+      orderBy(l.rooms, 'orderIndex').forEach((r) => {
         if (!r.isMain && !r.linkedRoomId) {
           rooms.push(r);
         } else if (r.isMain && r.linkedRoomId) {
           const childRoom = l.rooms.find((cr) => !cr.isMain && cr.linkedRoomId === r.id);
-          rooms.push(r);
           rooms.push(childRoom);
+          rooms.push(r);
         }
       });
 
