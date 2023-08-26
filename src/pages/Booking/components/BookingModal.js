@@ -38,7 +38,7 @@ function BookingModal({
     setIsRoom(!isAuditorium);
     setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
     || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditorium)
-      .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost);
+      .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && (r.weekDay === weekDay || (r.weekDay === '6' && weekDay === '0')))?.cost);
   }, []);
 
   const onChangeType = (isChecked) => {
@@ -232,7 +232,7 @@ function BookingModal({
               {booking.selectedDaysAndRooms.map((obj) => {
                 const objTime = Number(obj.time.split(':')[0]);
                 const isAuditoriumRoom = booking.isAllAuditorium || !isRoom;
-                const defaultCost = obj.room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditoriumRoom).find((r) => (objTime <= 17 ? r.time === '17:00' : r.time === '18:00') && r.weekDay === weekDay)?.cost;
+                const defaultCost = obj.room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditoriumRoom).find((r) => (objTime <= 17 ? r.time === '17:00' : r.time === '18:00') && (r.weekDay === weekDay || (r.weekDay === '6' && weekDay === '0')))?.cost;
                 return (
                   <div className="typical-form__2row" key={obj.room.id + obj.time} style={{ marginBottom: '0px' }}>
                     <label className="typical-form__label typical-form__label_20">

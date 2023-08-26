@@ -73,7 +73,7 @@ function RoomModal({
           <div className="typical-form__label typical-form__price">
             <span>Стоимость слотов</span>
             <div className="price-row">
-              <div className="price-row__title">{`С ${selectedLocation.timeFrom} до 17:00`}</div>
+              <div className="price-row__title">{`С ${selectedLocation.timeFrom} до 18:00`}</div>
               {weekDays.map((day) => {
                 const roomCost = room.roomCosts.filter((r) => !r.isAuditoriumRoom).find((r) => r.time === '17:00' && r.weekDay === day.value);
                 return (
@@ -117,7 +117,7 @@ function RoomModal({
             <div className="typical-form__label typical-form__price">
               <span>Стоимость слотов (Кабинет)</span>
               <div className="price-row">
-                <div className="price-row__title">{`С ${selectedLocation.timeFrom} до 17:00`}</div>
+                <div className="price-row__title">{`С ${selectedLocation.timeFrom} до 18:00`}</div>
                 {weekDays.map((day) => {
                   const roomCost = room.roomCosts.filter((r) => r.isAuditoriumRoom).find((r) => r.time === '17:00' && r.weekDay === day.value);
                   return (
