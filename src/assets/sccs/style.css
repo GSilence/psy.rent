@@ -3893,6 +3893,18 @@ table {
   color: #ea7a57;
 }
 
+.swiper-container {
+  margin: 0 0 32px 0;
+}
+
+.swiper-slide {
+  width: auto;
+  height: auto;
+}
+.swiper-slide img {
+  height: 320px;
+}
+
 .edit-wrapper {
   display: -webkit-box;
   display: -ms-flexbox;
