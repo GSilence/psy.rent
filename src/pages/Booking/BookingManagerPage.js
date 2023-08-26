@@ -118,14 +118,9 @@ function BookingManagerPage({
             {selectedLocation.rooms.map((room) => (
               <ul className="calendar-list__row calendar-list__office" key={room.id}>
                 <li className="calendar-list__title">
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <span>{room.name}</span>
-                    <span
-                      onClick={() => onSelectRoom(room)}
-                      style={{
-                        fontWeight: 'normal', fontSize: '12px', marginTop: '10px', cursor: 'pointer',
-                      }}
-                    >
+                  <div className="calendar-list__title-wrap">
+                    <span className="calendar-list__title-name">{room.name}</span>
+                    <span className="calendar-list__title-more" onClick={() => onSelectRoom(room)}>
                       описание
                     </span>
                   </div>

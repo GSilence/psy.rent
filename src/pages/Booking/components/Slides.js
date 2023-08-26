@@ -9,7 +9,7 @@ function Slides({
   photos,
 }) {
   return (
-    <div className="container">
+    <div className="container slider-container">
 
       <div data-am-fadeshow="next-prev-navigation">
 

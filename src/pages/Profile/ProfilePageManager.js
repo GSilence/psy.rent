@@ -35,18 +35,14 @@ function ProfilePageManager({
     <div className="content">
       <div className="content-wrapper">
         <div className="client-header profile-header">
-          <div style={{
-            width: '120px', height: '120px', position: 'relative',
-          }}
-          >
-            <img id="profile-img" className="profile-ava" src={user?.logo?.urlLink ? user.logo.urlLink : userDefaultLogo} alt="Имя клиента" />
+          <div className="profile-ava">
+            <img id="profile-img" src={user?.logo?.urlLink ? user.logo.urlLink : userDefaultLogo} alt="Имя клиента" />
             <input
               type="file"
               id="profile-logo"
-              style={{
-                position: 'absolute', top: 0, left: 0, zIndex: 2, width: '120px', height: '120px', opacity: 0, cursor: 'pointer', display: isEdit ? 'block' : 'none',
-              }}
+              className="profile-ava__edit-input"
             />
+            <span className="profile-ava__edit"> </span>
           </div>
           {!isEdit && (
           <div className="profile-foto">
