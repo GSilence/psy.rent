@@ -213,10 +213,23 @@ export function getBookings(searchData) {
   return api
     .structure('booking')
     .getData('getBookings', { ...searchData, pageSize: 30 })
-    .then((resp) => ({
-      tableSize: get(resp, 'pageInfo.tableSize', 0),
-      data: get(resp, 'payload', []).map((o) => parseBooking(o)),
-    }))
+    .then((resp) => {
+      const tableSize = get(resp, 'pageInfo.tableSize', 0);
+      if (tableSize > 30) {
+        return api
+          .structure('booking')
+          .getData('getBookings', { ...searchData, pageSize: tableSize })
+          .then((rsp) => ({
+            tableSize: get(rsp, 'pageInfo.tableSize', 0),
+            data: get(rsp, 'payload', []).map((o) => parseBooking(o)),
+          }))
+          .catch(handleError);
+      }
+      return {
+        tableSize: get(resp, 'pageInfo.tableSize', 0),
+        data: get(resp, 'payload', []).map((o) => parseBooking(o)),
+      };
+    })
     .catch(handleError);
 }
 
@@ -224,10 +237,23 @@ export function getBookingsBusy(searchData) {
   return api
     .structure('booking')
     .getData('getBookingsBusy', { ...searchData, pageSize: 30 })
-    .then((resp) => ({
-      tableSize: get(resp, 'pageInfo.tableSize', 0),
-      data: get(resp, 'payload', []).map((o) => parseBooking(o)),
-    }))
+    .then((resp) => {
+      const tableSize = get(resp, 'pageInfo.tableSize', 0);
+      if (tableSize > 30) {
+        return api
+          .structure('booking')
+          .getData('getBookings', { ...searchData, pageSize: tableSize })
+          .then((rsp) => ({
+            tableSize: get(rsp, 'pageInfo.tableSize', 0),
+            data: get(rsp, 'payload', []).map((o) => parseBooking(o)),
+          }))
+          .catch(handleError);
+      }
+      return {
+        tableSize: get(resp, 'pageInfo.tableSize', 0),
+        data: get(resp, 'payload', []).map((o) => parseBooking(o)),
+      };
+    })
     .catch(handleError);
 }
 
@@ -235,10 +261,23 @@ export function getBookingsUser(searchData) {
   return api
     .structure('booking')
     .getData('getBookingsUser', { ...searchData, pageSize: 30 })
-    .then((resp) => ({
-      tableSize: get(resp, 'pageInfo.tableSize', 0),
-      data: get(resp, 'payload', []).map((o) => parseBooking(o)),
-    }))
+    .then((resp) => {
+      const tableSize = get(resp, 'pageInfo.tableSize', 0);
+      if (tableSize > 30) {
+        return api
+          .structure('booking')
+          .getData('getBookings', { ...searchData, pageSize: tableSize })
+          .then((rsp) => ({
+            tableSize: get(rsp, 'pageInfo.tableSize', 0),
+            data: get(rsp, 'payload', []).map((o) => parseBooking(o)),
+          }))
+          .catch(handleError);
+      }
+      return {
+        tableSize: get(resp, 'pageInfo.tableSize', 0),
+        data: get(resp, 'payload', []).map((o) => parseBooking(o)),
+      };
+    })
     .catch(handleError);
 }
 

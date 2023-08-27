@@ -63,15 +63,17 @@ function BookingModule() {
       const respBalance = await getUserBalance();
       userBalances = respBalance.data;
     }
-    const orderedLocations = orderBy(respLocations.data, 'orderIndex').map((l) => {
+    const orderedLocations = orderBy(respLocations.data.filter((l) => l.status === 'active'), 'orderIndex').map((l) => {
       const rooms = [];
       orderBy(l.rooms, 'orderIndex').forEach((r) => {
-        if (!r.isMain && !r.linkedRoomId) {
-          rooms.push(r);
-        } else if (r.isMain && r.linkedRoomId) {
-          const childRoom = l.rooms.find((cr) => !cr.isMain && cr.linkedRoomId === r.id);
-          rooms.push(childRoom);
-          rooms.push(r);
+        if (r.status === 'active' || !client) {
+          if (!r.isMain && !r.linkedRoomId) {
+            rooms.push(r);
+          } else if (r.isMain && r.linkedRoomId) {
+            const childRoom = l.rooms.find((cr) => !cr.isMain && cr.linkedRoomId === r.id);
+            rooms.push(childRoom);
+            rooms.push(r);
+          }
         }
       });
 
