@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { get } from 'lodash';
+import { get, orderBy } from 'lodash';
 import { withRouter } from 'react-router';
 import dayjs from 'dayjs';
 import getRole from '../../utils/getRole';
@@ -29,11 +29,11 @@ function Logs({ history }) {
     let newLocations = [];
     if (getRole().value === 'client' || getRole().value === 'specialist') {
       const clientLocations = await getUserBalance();
-      newLocations = clientLocations.data;
+      newLocations = orderBy(clientLocations.data.filter((l) => l.location.status === 'active').map((l) => ({ ...l.location, ...l })), 'orderIndex');
     }
     if (getRole().value === 'manager' || getRole().value === 'admin') {
       const managerLocations = await getLocations();
-      newLocations = managerLocations.data;
+      newLocations = orderBy(managerLocations.data.filter((l) => l.status === 'active'), 'orderIndex');
     }
     setLocations(newLocations);
     const location = newLocations[0]?.id;
