@@ -71,7 +71,7 @@ function RoomModal({
             </label>
           </div>
           <div className="typical-form__label typical-form__price">
-            <span>Стоимость слотов</span>
+            <span>{`Стоимость слотов${isAuditorium ? ' (кабинет)' : ''}`}</span>
             <div className="price-row">
               <div className="price-row__title">{`С ${selectedLocation.timeFrom} до 18:00`}</div>
               {weekDays.map((day) => {
@@ -115,7 +115,7 @@ function RoomModal({
           </div>
           {isAuditorium && (
             <div className="typical-form__label typical-form__price">
-              <span>Стоимость слотов (Кабинет)</span>
+              <span>Стоимость слотов (Зал)</span>
               <div className="price-row">
                 <div className="price-row__title">{`С ${selectedLocation.timeFrom} до 18:00`}</div>
                 {weekDays.map((day) => {
