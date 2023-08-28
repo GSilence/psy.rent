@@ -94,7 +94,7 @@ function ProfilePageClient({
                 </div>
               ))}
             </div>
-            <a className="profile-balance__link link link_border" href="history-client.html">История записей и изменений баланса</a>
+            <a className="profile-balance__link link link_border" href="logs">История записей и изменений баланса</a>
           </div>
         </div>
       </div>

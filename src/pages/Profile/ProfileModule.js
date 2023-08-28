@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { withRouter } from 'react-router';
 import PropTypes from 'prop-types';
-import { get } from 'lodash';
+import { get, orderBy } from 'lodash';
 import ProfilePageClient from './ProfilePageClient';
 import ProfilePageManager from './ProfilePageManager';
 import getRole from '../../utils/getRole';
@@ -31,7 +31,7 @@ function ProfileModule({ history }) {
           .then((res) => {
             setUser(res[0] || {});
             setBookings(res[1]?.data || []);
-            setBalance(res[2]?.data || []);
+            setBalance(orderBy(res[2]?.data.filter((l) => l.location.status === 'active').map((l) => ({ ...l.location, ...l })), 'orderIndex') || []);
             setIsLoading(false);
           });
       }
