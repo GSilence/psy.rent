@@ -39,6 +39,7 @@ function Sidebar({ history }) {
   const handleButtonClick = (route) => {
     const menu = document.getElementById('sideZone');
     menu.classList.remove('active');
+    document.body.classList.toggle('overflow');
     history.push(route);
   };
   const pathname = get(history, 'location.pathname', '');
