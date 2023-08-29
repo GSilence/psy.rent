@@ -62,7 +62,7 @@ function LoginPage({
               <input className="typical-form__input" name="email" type="text" placeholder="Введите свою почту" id="login-email" disabled={isLoading} />
             </label>
             <label htmlFor="sum" className="typical-form__label typical-form__label_long">
-              <input className="typical-form__input" name="pass" type="text" placeholder="Пароль" id="login-password" disabled={isLoading} />
+              <input className="typical-form__input" name="pass" type="password" placeholder="Пароль" id="login-password" disabled={isLoading} />
             </label>
             <a className="action-close btn btn_yes btn_full" onClick={onLogin}>Войти</a>
           </form>
