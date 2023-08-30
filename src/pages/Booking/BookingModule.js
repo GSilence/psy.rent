@@ -235,7 +235,7 @@ function BookingModule() {
   const onSelectBooking = async (booking) => {
     let usersList = users;
     if (usersList.length === 0 && !isClient) {
-      const usersListResult = await getUsers();
+      const usersListResult = await getUsers({ isActive: true, pageSize: 120 });
       usersList = usersListResult.data;
       setUsers(usersList);
     }
@@ -262,7 +262,7 @@ function BookingModule() {
   const onBookClick = async () => {
     let usersList = users;
     if (usersList.length === 0 && !isClient) {
-      const usersListResult = await getUsers();
+      const usersListResult = await getUsers({ isActive: true, pageSize: 120 });
       usersList = usersListResult.data;
       setUsers(usersList);
     }

@@ -46,6 +46,12 @@ function UserModal({
               </label>
             </div>
             <div className="typical-form__2row">
+              <label htmlFor="phone" className="typical-form__label typical-form__label_50">
+                <span>Пароль</span>
+                <input className="typical-form__input input-editable" name="pass" type="text" placeholder="Пароль" id="user-password" defaultValue={user.passwordView} />
+              </label>
+            </div>
+            <div className="typical-form__2row">
               <label htmlFor="role" className="typical-form__label typical-form__label_50">
                 <span>Роль</span>
                 <select className="typical-form__input input-editable" id="user-role" defaultValue={user.role || selectedRole}>

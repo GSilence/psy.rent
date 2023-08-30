@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Cookies from 'universal-cookie';
+import md5 from 'md5';
 import UsersPage from './UsersPage';
 import Loader from '../../components/Loader/Loader';
 import {
@@ -123,6 +124,7 @@ function UsersModule() {
     const phone = document.getElementById('user-phone')?.value || null;
     const comment = document.getElementById('user-comment')?.value || null;
     const role = document.getElementById('user-role')?.value || null;
+    const password = document.getElementById('user-password')?.value || null;
 
     const userToSave = {
       id: selectedUser.id,
@@ -135,6 +137,8 @@ function UsersModule() {
       isActive: selectedUser.isNew ? true : selectedUser.isActive,
       isBlocked: selectedUser.isBlocked,
       token: cookies.get('token'),
+      password: md5(password),
+      passwordView: password,
     };
 
     const balances = [];

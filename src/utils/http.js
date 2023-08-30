@@ -115,6 +115,7 @@ function parseUser(user) {
     isBlocked: get(user, 'isBlocked', false),
     balances,
     totalBalance: (balances.map((b) => parseFloat(b.sum)).reduce((a, c) => a + c, 0)).toFixed(0),
+    passwordView: get(user, 'passwordView'),
   };
 }
 
