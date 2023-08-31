@@ -19,14 +19,26 @@ function BookingModal({
   const [bookingDate, setBookingDate] = useState(null);
   const [futureBookings, setFutureBookings] = useState([]);
   const [isMoveAll, setIsMoveAll] = useState(false);
-  const [defaultCostSingle, setDefaultCostSingle] = useState(null);
+  // const [defaultCostSingle, setDefaultCostSingle] = useState(null);
+  // const [costInputMultiple, setCostInputMultiple] = useState([]);
+  const [costs, setCosts] = useState([]);
   const [isRoom, setIsRoom] = useState(true);
 
   useEffect(async () => {
     setIsClient(getRole()?.value === 'client');
     setBookingRoomId(booking.selectedDaysAndRooms[0].room.id);
-    const isAuditorium = booking.selectedDaysAndRooms[0].room.type !== 'room';
-    setBookingDate(booking.dateString);
+
+    const isAuditorium = booking.selectedDaysAndRooms.length === 1 ? booking.selectedDaysAndRooms[0].room.type !== 'room' : booking.isAllAuditorium;
+    const weekDay = booking.date.day().toString();
+    const newCosts = [];
+    booking.selectedDaysAndRooms.forEach((b) => {
+      const setCost = b.cost
+      || b.room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditorium)
+        .find((r) => (Number(b.time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && (r.weekDay === weekDay || (r.weekDay === '6' && weekDay === '0')))?.cost;
+      newCosts.push({ id: b.id, cost: setCost });
+    });
+    setCosts(newCosts);
+
     const weekly = booking.isEdit && booking.selectedDaysAndRooms[0].dateEnd;
     setIsWeekly(weekly);
     setDateEnd(booking.isEdit && booking.selectedDaysAndRooms[0].dateEnd ? booking.selectedDaysAndRooms[0].dateEnd.format('YYYY-MM-DD') : null);
@@ -34,11 +46,8 @@ function BookingModal({
       const res = await getWeeklyBookings({ parentBooking: booking.selectedDaysAndRooms[0].parentBooking, pageSize: 30 });
       setFutureBookings(res.data);
     }
-    const weekDay = booking.date.day().toString();
     setIsRoom(!isAuditorium);
-    setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
-    || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditorium)
-      .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && (r.weekDay === weekDay || (r.weekDay === '6' && weekDay === '0')))?.cost);
+    setBookingDate(booking.dateString);
   }, []);
 
   const onChangeType = (isChecked) => {
@@ -76,13 +85,22 @@ function BookingModal({
 
   const onChangeRoomType = (isRoomInput) => {
     setIsRoom(isRoomInput);
+    const isAuditorium = !isRoomInput;
     const weekDay = booking.date.day().toString();
-    setDefaultCostSingle(booking.selectedDaysAndRooms[0].cost
-      || booking.selectedDaysAndRooms[0].room?.roomCosts.filter((r) => r.isAuditoriumRoom !== isRoomInput)
-        .find((r) => (Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && (r.weekDay === weekDay || (r.weekDay === '6' && weekDay === '0')))?.cost);
+    const newCosts = [];
+    booking.selectedDaysAndRooms.forEach((b) => {
+      const setCost = b.cost
+      || b.room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditorium)
+        .find((r) => (Number(b.time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && (r.weekDay === weekDay || (r.weekDay === '6' && weekDay === '0')))?.cost;
+      newCosts.push({ id: b.id, cost: setCost });
+    });
+    setCosts(newCosts);
   };
 
-  const weekDay = booking.date.day().toString();
+  const onChangePrice = (newCost, id) => {
+    setCosts(costs.map((c) => (c.id === id ? { ...c, cost: newCost } : c)));
+  };
+
   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
   const isSmallPart = booking.selectedDaysAndRooms[0].room.linkedRoomId && !booking.selectedDaysAndRooms[0].room.isMain;
   let isDisabled = false;
@@ -113,7 +131,7 @@ function BookingModal({
               <label className="typical-form__label typical-form__label_50">
                 <span>Вид бронирования</span>
                 <div className="switch-button switch-button__room">
-                  <input className="typical-form__input switch-button-checkbox" type="checkbox" id="form-isAuditorium" disabled={isDisabled} onChange={(e) => onChangeRoomType(e.target.checked)} />
+                  <input className="typical-form__input switch-button-checkbox" type="checkbox" id="form-isAuditorium" disabled={isDisabled} onChange={(e) => onChangeRoomType(e.target.checked)} checked={isRoom} />
                   <div className="switch-button-label">
                     <div className="switch-button-label-span">Зал</div>
                   </div>
@@ -220,8 +238,8 @@ function BookingModal({
                   min={0}
                   disabled={isClient ? true : isDisabled}
                   id={`form-cost-${booking.selectedDaysAndRooms[0].id}`}
-                  value={defaultCostSingle}
-                  onChange={(e) => setDefaultCostSingle(e.target.value)}
+                  value={costs.find((c) => c.id === booking.selectedDaysAndRooms[0].id)?.cost}
+                  onChange={(e) => onChangePrice(e.target.value, booking.selectedDaysAndRooms[0].id)}
                 />
               </label>
               )}
@@ -229,37 +247,33 @@ function BookingModal({
 
             {booking.isMultipleRooms && (
             <div>
-              {booking.selectedDaysAndRooms.map((obj) => {
-                const objTime = Number(obj.time.split(':')[0]);
-                const isAuditoriumRoom = booking.isAllAuditorium || !isRoom;
-                const defaultCost = obj.room?.roomCosts.filter((r) => r.isAuditoriumRoom === isAuditoriumRoom).find((r) => (objTime <= 17 ? r.time === '17:00' : r.time === '18:00') && (r.weekDay === weekDay || (r.weekDay === '6' && weekDay === '0')))?.cost;
-                return (
-                  <div className="typical-form__2row" key={obj.room.id + obj.time} style={{ marginBottom: '0px' }}>
-                    <label className="typical-form__label typical-form__label_20">
-                      <span>Помещение</span>
-                      <input className="typical-form__input" type="text" value={obj.room.name} disabled />
-                      <input className="typical-form__input" type="hidden" value={obj.room.id} id={`form-room-${obj.id}`} disabled={isDisabled} />
-                    </label>
-                    <label className="typical-form__label typical-form__label_20" style={{ width: '15%' }}>
-                      <span>Время</span>
-                      <input className="typical-form__input" type="text" value={obj.time} disabled />
-                      <input className="typical-form__input" type="hidden" value={obj.time} id={`form-time-${obj.id}`} disabled={isDisabled} />
-                    </label>
-                    <label className="typical-form__label typical-form__label_20" style={{ width: '40%' }}>
-                      <span>Стоимость (₽)</span>
-                      <input
-                        className="typical-form__input input-editable"
-                        name="cost"
-                        type="number"
-                        min={0}
-                        id={`form-cost-${obj.id}`}
-                        defaultValue={defaultCost}
-                        disabled={isClient ? true : isDisabled}
-                      />
-                    </label>
-                  </div>
-                );
-              })}
+              {booking.selectedDaysAndRooms.map((obj) => (
+                <div className="typical-form__2row" key={obj.room.id + obj.time} style={{ marginBottom: '0px' }}>
+                  <label className="typical-form__label typical-form__label_20">
+                    <span>Помещение</span>
+                    <input className="typical-form__input" type="text" value={obj.room.name} disabled />
+                    <input className="typical-form__input" type="hidden" value={obj.room.id} id={`form-room-${obj.id}`} disabled={isDisabled} />
+                  </label>
+                  <label className="typical-form__label typical-form__label_20" style={{ width: '15%' }}>
+                    <span>Время</span>
+                    <input className="typical-form__input" type="text" value={obj.time} disabled />
+                    <input className="typical-form__input" type="hidden" value={obj.time} id={`form-time-${obj.id}`} disabled={isDisabled} />
+                  </label>
+                  <label className="typical-form__label typical-form__label_20" style={{ width: '40%' }}>
+                    <span>Стоимость (₽)</span>
+                    <input
+                      className="typical-form__input input-editable"
+                      name="cost"
+                      type="number"
+                      min={0}
+                      id={`form-cost-${obj.id}`}
+                      value={costs.find((c) => c.id === obj.id)?.cost}
+                      onChange={(e) => onChangePrice(e.target.value, obj.id)}
+                      disabled={isClient ? true : isDisabled}
+                    />
+                  </label>
+                </div>
+              ))}
             </div>
             )}
 
