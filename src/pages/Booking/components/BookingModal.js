@@ -156,10 +156,20 @@ function BookingModal({
                <div className="typical-form__label typical-form__label_50 typical-form__3elm">
                  <span>Длительность</span>
                  <div className="typical-form__3elm-wrapper">
-                   <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(365, 'd').format('YYYY-MM-DD'))}>Год</button>
-                   <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(184, 'd').format('YYYY-MM-DD'))}>6 мес</button>
+                   {!isClient && getRole()?.value !== 'specialist' && <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(365, 'd').format('YYYY-MM-DD'))}>Год</button>}
+                   {!isClient && getRole()?.value !== 'specialist' && <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(184, 'd').format('YYYY-MM-DD'))}>6 мес</button>}
                    <label htmlFor="email" className="typical-form__label typical-form__label_3elm">
-                     <input style={{ backgroundImage: 'none', paddingRight: '12px' }} disabled={isDisabled} className="typical-form__input input-editable" name="dateEnd" type="date" id="form-dateEnd" onChange={(e) => onDateEnd(e.target.value)} value={dateEnd} />
+                     <input
+                       style={{ backgroundImage: 'none', paddingRight: '12px' }}
+                       disabled={isDisabled}
+                       className="typical-form__input input-editable"
+                       name="dateEnd"
+                       type="date"
+                       id="form-dateEnd"
+                       onChange={(e) => onDateEnd(e.target.value)}
+                       value={dateEnd}
+                       max={getRole()?.value === 'specialist' || isClient ? dayjs().add(30, 'd').toISOString().split('T')[0] : ''}
+                     />
                    </label>
                  </div>
                </div>
