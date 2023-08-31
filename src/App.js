@@ -18,6 +18,7 @@ import ProfileModule from './pages/Profile/ProfileModule';
 import SupportModule from './pages/Support/SupportModule';
 import UsersModule from './pages/Users/UsersModule';
 import LoginModule from './pages/Login/LoginModule';
+import ActivationModule from './pages/Activation/ActivationModule';
 import PasswordModule from './pages/Password/PasswordModule';
 
 
@@ -41,6 +42,7 @@ export default function App() {
             <PrivateRoute path={routes.payment}><PaymentModule /></PrivateRoute>
             <PrivateRoute path={routes.support}><SupportModule /></PrivateRoute>
             <PrivateRoute path={routes.users}><UsersModule /></PrivateRoute>
+            <Route path={routes.activation} component={ActivationModule} />
             <Route path={routes.password} component={PasswordModule} />
             <Redirect exact from={routes.any} to={routes.login} />
           </Switch>

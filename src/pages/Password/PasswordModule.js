@@ -6,34 +6,47 @@ import { withRouter } from 'react-router';
 import Password from './Password';
 import { routes } from '../../utils/routes';
 import { setPassword } from '../../utils/http';
-import Loader from '../../components/Loader/Loader';
 
 
 function PasswordModule({ history }) {
-  const [isLoading, setIsLoading] = useState(false);
-
-  const onSetPassword = (code) => {
-    setIsLoading(true);
-    setPassword({ inputCode: code, createDate: dayjs().format('YYYY-MM-DD') })
-      .then(() => {
-        setIsLoading(false);
-      });
-  };
+  const [loading, setLoading] = useState(false);
+  const [code, setCode] = useState(null);
 
   useEffect(() => {
     const setPasswordCode = get(history, 'location.pathname', '').split('/')[2];
-    onSetPassword(setPasswordCode);
+    setCode(setPasswordCode);
   }, []);
 
-  const onRedirect = () => {
-    history.push(routes.profile);
+  const onSetPassword = () => {
+    const password = document.getElementById('password-password')?.value || null;
+    const passwordRepeat = document.getElementById('password-passwordRepeat')?.value || null;
+
+    if (!password) {
+      return;
+    }
+    if (!passwordRepeat) {
+      return;
+    }
+    if (password !== passwordRepeat) {
+      return;
+    }
+    setLoading(true);
+    setPassword({ inputCode: code, password, createDate: dayjs().format('YYYY-MM-DD') })
+      .then((rsp) => {
+        if (rsp.code === 'success') {
+          history.push(routes.login);
+        }
+        if (rsp.code === 'error') {
+          setLoading(false);
+        }
+      });
   };
 
   return (
-    <>
-      <Password onRedirect={onRedirect} />
-      {isLoading && <Loader />}
-    </>
+    <Password
+      onSetPassword={onSetPassword}
+      isLoading={loading}
+    />
   );
 }
 

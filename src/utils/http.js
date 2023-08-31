@@ -164,6 +164,26 @@ export function setPassword(values) {
     .catch(handleError);
 }
 
+export function activate(values) {
+  return api
+    .structure('passwordSetup')
+    .sendData('activate', values)
+    .then((resp) => ({
+      code: get(resp, 'result[0].rsp_code', null),
+    }))
+    .catch(handleError);
+}
+
+export function requestRecoverPassword(values) {
+  return api
+    .structure('passwordSetup')
+    .sendData('requestRecoverPassword', values)
+    .then((resp) => ({
+      id: get(resp, 'result[0].id', null),
+    }))
+    .catch(handleError);
+}
+
 export function register(values) {
   return api
     .structure('register')

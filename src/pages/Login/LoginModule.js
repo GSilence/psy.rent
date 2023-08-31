@@ -6,10 +6,11 @@ import dayjs from 'dayjs';
 import { withRouter } from 'react-router';
 import { routes } from '../../utils/routes';
 import {
-  auth, register,
+  auth, register, requestRecoverPassword,
 } from '../../utils/http';
 import Notification from '../../components/Notification/Notification';
 import LoginPage from './LoginPage';
+import RecoverPassword from './RecoverPassword';
 
 
 const cookies = new Cookies();
@@ -19,6 +20,7 @@ function LoginModule({ history }) {
   const [errorMessage, setErrorMessage] = useState(null);
   const [isShowRegister, setIsShowRegister] = useState(true);
   const [isShowSuccessRegister, setIsShowSuccessRegister] = useState(false);
+  const [isShowRecoverPassword, setIsShowRecoverPassword] = useState(false);
 
   useEffect(() => {
     if (cookies.get('token')) {
@@ -67,7 +69,7 @@ function LoginModule({ history }) {
     }
     setIsLoading(true);
     register({
-      email, phone, firstName, createDate: dayjs().format('YYYY-MM-DD'), password: md5(password), lastName,
+      email, phone, firstName, createDate: dayjs().format('YYYY-MM-DD'), password, lastName,
     })
       .then((rsp) => {
         setIsLoading(false);
@@ -86,6 +88,12 @@ function LoginModule({ history }) {
       });
   };
 
+  const onSaveRecoverPassword = () => {
+    const email = document.getElementById('recover-email')?.value || null;
+    requestRecoverPassword({ email })
+      .then(() => setIsShowRecoverPassword(false));
+  };
+
   return (
     <>
       <LoginPage
@@ -93,9 +101,11 @@ function LoginModule({ history }) {
         onRegister={onRegister}
         isLoading={isLoading}
         isShowRegister={isShowRegister}
+        onRecoverPassword={() => setIsShowRecoverPassword(true)}
       />
       <Notification isError={isShowError} handleClose={setIsShowError} errorMessage={errorMessage} />
       <Notification isSuccess={isShowSuccessRegister} handleClose={() => setIsShowSuccessRegister(false)} />
+      {isShowRecoverPassword && <RecoverPassword onSave={onSaveRecoverPassword} onClose={() => setIsShowRecoverPassword(false)} />}
     </>
   );
 }

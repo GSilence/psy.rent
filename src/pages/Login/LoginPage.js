@@ -8,7 +8,7 @@ import PropTypes from 'prop-types';
 
 
 function LoginPage({
-  isLoading, onRegister, onLogin, isShowRegister,
+  isLoading, onRegister, onLogin, isShowRegister, onRecoverPassword,
 }) {
   return (
     <div className="main-page">
@@ -64,6 +64,14 @@ function LoginPage({
             <label htmlFor="sum" className="typical-form__label typical-form__label_long">
               <input className="typical-form__input" name="pass" type="password" placeholder="Пароль" id="login-password" disabled={isLoading} />
             </label>
+            <a
+              onClick={onRecoverPassword}
+              style={{
+                fontSize: '12px', color: '#8cb4ff', margin: '-5px 0',
+              }}
+            >
+              Восстановить пароль
+            </a>
             <a className="action-close btn btn_yes btn_full" onClick={onLogin}>Войти</a>
           </form>
         </div>
@@ -117,6 +125,7 @@ LoginPage.propTypes = {
   onRegister: PropTypes.func.isRequired,
   onLogin: PropTypes.func.isRequired,
   isShowRegister: PropTypes.bool.isRequired,
+  onRecoverPassword: PropTypes.func.isRequired,
 };
 
 export default LoginPage;
