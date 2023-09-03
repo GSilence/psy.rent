@@ -137,7 +137,7 @@ function BookingModal({
             </div>
             )}
 
-            {!booking.isEdit && !booking.isMultipleRooms && !booking.isAuditorium
+            {!booking.isEdit && !booking.isMultipleRooms && (!booking.isAuditorium || (booking.isAuditorium && !isClient))
              && !(booking.selectedDaysAndRooms[0].room.linkedRoomId && !booking.selectedDaysAndRooms[0].room.isMain) && (
              <div className="typical-form__2row typical-form__switch">
                <label className="typical-form__label typical-form__label_50">
