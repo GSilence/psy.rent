@@ -11,8 +11,9 @@ import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 function LogsPage({
   onChangeLocation, locations, selectedLocationId, selectedDate, onChageMonth, activities, isShowFilter, onPaginationClick,
-  paginationTotal, paginationCurrent,
+  paginationTotal, paginationCurrent, onChangeFilter, selectedFilter,
 }) {
+  const filters = [{ id: 'system', value: 'Системное' }, { id: 'finance', value: 'Финансы' }, { id: 'booking', value: 'Бронирования' }, { id: 'administration', value: 'Управление' }];
   return (
     <div className="content">
       <div className="content-wrapper">
@@ -43,9 +44,7 @@ function LogsPage({
         <h2 className="h2_common">История операций</h2>
         {isShowFilter && (
         <div className="tabs-content">
-          <a className="tabs-content__item" href="#">Системное</a>
-          <a className="tabs-content__item active" href="#">Финансы</a>
-          <a className="tabs-content__item" href="#">Процессы</a>
+          {filters.map((f) => <a className={`tabs-content__item ${f.id === selectedFilter ? 'active' : ''}`} key={f.id} onClick={() => onChangeFilter(f.id)}>{f.value}</a>)}
         </div>
         )}
         <div className="switch-calendar switch-calendar__light">
@@ -97,10 +96,13 @@ LogsPage.propTypes = {
   onPaginationClick: PropTypes.func.isRequired,
   paginationTotal: PropTypes.number.isRequired,
   paginationCurrent: PropTypes.number.isRequired,
+  onChangeFilter: PropTypes.func.isRequired,
+  selectedFilter: PropTypes.string,
 };
 
 LogsPage.defaultProps = {
   selectedLocationId: null,
+  selectedFilter: null,
 };
 
 

@@ -5,8 +5,11 @@ import React from 'react';
 function SupportPage() {
 // function SupportPage({ onSelectLocation, locations, selectedLocation }) {
   return (
-    <div>
-      1
+    <div className="content">
+      <div className="content-wrapper">
+        <p>По всем вопросам обращаться по телефону: +7 495 120-00-85</p>
+        <p>Время работы пн-вс с 10:00 до 18:00</p>
+      </div>
     </div>
   );
 }

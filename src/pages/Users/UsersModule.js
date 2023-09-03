@@ -27,7 +27,7 @@ function UsersModule() {
       pageSize, searchText, page: 0, role: selectedRole,
     })
       .then((res) => {
-        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+        setPaginationTotal(Math.ceil(res.tableSize / pageSize));
         setUsers(res.data || []);
         setIsLoading(false);
       });
@@ -43,7 +43,7 @@ function UsersModule() {
     })
       .then((res) => {
         setPaginationCurrent(1);
-        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+        setPaginationTotal(Math.ceil(res.tableSize / pageSize));
         setUsers(res.data || []);
         setIsLoading(false);
         setSearchText(search);
@@ -63,7 +63,7 @@ function UsersModule() {
     })
       .then((res) => {
         setPaginationCurrent(1);
-        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+        setPaginationTotal(Math.ceil(res.tableSize / pageSize));
         setUsers(res.data || []);
         setIsLoading(false);
         setSelectedRole(newRole);
@@ -86,7 +86,7 @@ function UsersModule() {
     })
       .then((res) => {
         setPaginationCurrent(newPage);
-        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+        setPaginationTotal(Math.ceil(res.tableSize / pageSize));
         setUsers(res.data || []);
         setIsLoading(false);
       });
@@ -151,12 +151,15 @@ function UsersModule() {
       const discount = document.getElementById(discountField)?.value || null;
       const sumField = `user-sum-${balance.id}`;
       const sum = document.getElementById(sumField)?.value || null;
+      const minSumField = `user-minSum-${balance.id}`;
+      const minSum = document.getElementById(minSumField)?.value || null;
 
       totalBalance += parseFloat(sum);
 
       const balanceObj = {
         id: balance.id,
         sum,
+        minSum,
         user_id: selectedUser.id,
         token: cookies.get('token'),
         location_id: balance.location.id,

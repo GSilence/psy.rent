@@ -16,7 +16,7 @@ function TopUp({ onClose, onSave }) {
   const [users, setUsers] = useState([]);
 
   useEffect(() => {
-    Promise.all([getLocations(), getUsers()])
+    Promise.all([getLocations(), getUsers({ isActive: true, pageSize: 120 })])
       .then((res) => {
         setLocations(res[0].data);
         setIsLoading(false);

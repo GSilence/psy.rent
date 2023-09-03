@@ -9,7 +9,6 @@ import PropTypes from 'prop-types';
 import dayjs from 'dayjs';
 import monthNames from '../../utils/monthNames';
 import getBookingTypeName from '../../utils/getBookingTypeName';
-import getRole from '../../utils/getRole';
 import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 
@@ -129,18 +128,11 @@ function BookingManagerPage({
                   const time = (selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index;
                   const booking = bookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
                   const picked = selectedDaysAndRooms.find((cell) => cell.room?.id === room.id && cell.time === `${time}:00`);
-                  const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
-                  let isDisabled = false;
-                  if (getRole()?.value === 'specialist') {
-                    isDisabled = (!calendarPicker.selectedDate.isAfter(moscowDate) && !moscowDate.isSame(calendarPicker.selectedDate, 'D'))
-                  || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour())
-                  || (getRole()?.value === 'specialist' && calendarPicker.selectedDate.isAfter(moscowDate.add(14, 'd')));
-                  }
 
                   if (booking) {
                     if (booking.isReserve) {
                       return (
-                        <li style={{ zIndex: 2 }} className="calendar-list__cell" key={index} title={getRole()?.value !== 'specialist' ? booking.comment : ''}>
+                        <li style={{ zIndex: 2 }} className="calendar-list__cell" key={index} title={booking.comment}>
                           <div style={booking?.room?.linkedRoomId && booking?.type === 'group' ? { width: '290px', marginLeft: '-150px' } : {}} className="order-active order_reserv" onClick={() => onSelectBooking(booking)}>
                             <span className="order-title">{booking.dateEnd ? booking.type === 'group' ? 'Резерв еженед. группа' : 'Резерв еженед. кабинет' : booking.type === 'group' ? 'Резерв группа' : 'Резерв кабинет'}</span>
                             <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
@@ -150,7 +142,7 @@ function BookingManagerPage({
                       );
                     }
                     return (
-                      <li style={{ zIndex: 2 }} className="calendar-list__cell" key={index} title={getRole()?.value !== 'specialist' ? booking.comment : ''}>
+                      <li style={{ zIndex: 2 }} className="calendar-list__cell" key={index} title={booking.comment}>
                         <div style={booking?.room?.linkedRoomId && booking?.type === 'group' ? { width: '290px', marginLeft: '-150px' } : {}} className={`order-active order_${booking.type === 'group' ? 'group' : booking.dateEnd ? 'regular' : 'normal'} ${booking.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(booking)}>
                           <span>{booking.user?.shortName}</span>
                           <span className="order-title">{`${getBookingTypeName(booking.type, !!booking.dateEnd)} (${booking.cost}₽)`}</span>
@@ -159,13 +151,11 @@ function BookingManagerPage({
                       </li>
                     );
                   }
-                  if (!isDisabled) {
-                    if (picked) {
-                      return <li className="calendar-list__cell pick" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index} />;
-                    }
-                    return <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index} />;
+                  if (picked) {
+                    return <li className="calendar-list__cell pick" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index} />;
                   }
-                  return <li className="calendar-list__cell expired" style={{ cursor: 'initial' }} key={index} />;
+                  return <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index} />;
+                  // return <li className="calendar-list__cell expired" style={{ cursor: 'initial' }} key={index} />;
                 })}
 
               </ul>

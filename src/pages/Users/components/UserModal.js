@@ -64,7 +64,13 @@ function UserModal({
               {user.balances.map((balance) => (
                 <label htmlFor="loc-1" className="typical-form__label typical-form__label_50" key={balance.id}>
                   <span>{balance.location?.name}</span>
-                  <input className="typical-form__input typical-form__label_long typical-form__label_margin input-editable" type="number" min={0} id={`user-sum-${balance.id}`} defaultValue={balance.sum} />
+                  <div style={{
+                    display: 'flex', flexDirection: 'row', justifyContent: 'space-between', gap: '10px',
+                  }}
+                  >
+                    <input style={{ width: '60%' }} className="typical-form__input typical-form__label_long typical-form__label_margin input-editable" type="number" id={`user-sum-${balance.id}`} defaultValue={balance.sum} />
+                    <input style={{ width: '40%' }} className="typical-form__input typical-form__label_long typical-form__label_margin input-editable" type="number" id={`user-minSum-${balance.id}`} defaultValue={balance.minSum} />
+                  </div>
                   <span>Скидка</span>
                   <div className="typical-form__discount">
                     <input className="typical-form__input typical-form__50 input-editable" type="number" min={0} id={`user-discount-${balance.id}`} defaultValue={balance.discountPercent || balance.discountFixed} />

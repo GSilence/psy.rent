@@ -15,7 +15,7 @@ import getRole from '../../utils/getRole';
 const cookies = new Cookies();
 function Sidebar({ history }) {
   let buttons = [];
-  if (getRole()?.value === 'client' || getRole()?.value === 'specialist') {
+  if (getRole()?.value === 'client') {
     buttons = [
       { route: routes.profile, name: 'Профиль' },
       { route: routes.calendar, name: 'Бронирования' },

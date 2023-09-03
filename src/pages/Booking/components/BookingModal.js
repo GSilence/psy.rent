@@ -109,9 +109,6 @@ function BookingModal({
     isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
     isReservDisabled = moscowDate.startOf('d').add(isRoom ? 8 : 31, 'd').isAfter(booking.date.startOf('d'));
   } else {
-    if (getRole()?.value === 'specialist') {
-      isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
-    }
     isReservDisabled = booking.date.startOf('d').isAfter(moscowDate.startOf('d').add(isRoom ? 8 : 31, 'd'));
   }
 
@@ -140,7 +137,7 @@ function BookingModal({
             </div>
             )}
 
-            {!booking.isEdit && !booking.isMultipleRooms && (!booking.isAuditorium || (booking.isAuditorium && getRole()?.value !== 'specialist'))
+            {!booking.isEdit && !booking.isMultipleRooms && !booking.isAuditorium
              && !(booking.selectedDaysAndRooms[0].room.linkedRoomId && !booking.selectedDaysAndRooms[0].room.isMain) && (
              <div className="typical-form__2row typical-form__switch">
                <label className="typical-form__label typical-form__label_50">
@@ -156,8 +153,8 @@ function BookingModal({
                <div className="typical-form__label typical-form__label_50 typical-form__3elm">
                  <span>Длительность</span>
                  <div className="typical-form__3elm-wrapper">
-                   {!isClient && getRole()?.value !== 'specialist' && <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(365, 'd').format('YYYY-MM-DD'))}>Год</button>}
-                   {!isClient && getRole()?.value !== 'specialist' && <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(184, 'd').format('YYYY-MM-DD'))}>6 мес</button>}
+                   {!isClient && <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(365, 'd').format('YYYY-MM-DD'))}>Год</button>}
+                   {!isClient && <button className="link-dotted" onClick={() => onDateEnd(booking.date.add(184, 'd').format('YYYY-MM-DD'))}>6 мес</button>}
                    <label htmlFor="email" className="typical-form__label typical-form__label_3elm">
                      <input
                        style={{ backgroundImage: 'none', paddingRight: '12px' }}
@@ -168,7 +165,7 @@ function BookingModal({
                        id="form-dateEnd"
                        onChange={(e) => onDateEnd(e.target.value)}
                        value={dateEnd}
-                       max={getRole()?.value === 'specialist' || isClient ? dayjs().add(30, 'd').toISOString().split('T')[0] : ''}
+                       max={isClient ? dayjs().add(30, 'd').toISOString().split('T')[0] : ''}
                      />
                    </label>
                  </div>
@@ -192,7 +189,7 @@ function BookingModal({
                 disabled={isDisabled}
                 defaultValue={booking.dateString}
                 onChange={(e) => onChangeDate(e.target.value)}
-                max={getRole()?.value === 'specialist' ? dayjs().add(14, 'd').toISOString().split('T')[0] : isClient ? dayjs().add(14, 'd').toISOString().split('T')[0] : ''}
+                max={isClient ? dayjs().add(28, 'd').toISOString().split('T')[0] : ''}
               />
             </label>
             <label className="typical-form__label typical-form__label_50">

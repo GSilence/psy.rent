@@ -5,12 +5,15 @@ import { withRouter } from 'react-router';
 import dayjs from 'dayjs';
 import getRole from '../../utils/getRole';
 import LogsPage from './LogsPage';
-import { getUserBalance, getUserActivity, getLocations } from '../../utils/http';
+import {
+  getUserBalance, getUserActivity, getLocations, getUserActivityAdmin,
+} from '../../utils/http';
 import { routes } from '../../utils/routes';
 import Loader from '../Loader/Loader';
+import getTypes from './getTypes';
 
 
-const pageSize = 5;
+const pageSize = 30;
 function Logs({ history }) {
   const [isLoading, setIsLoading] = useState(true);
   const [locations, setLocations] = useState([]);
@@ -20,28 +23,46 @@ function Logs({ history }) {
   const [paginationTotal, setPaginationTotal] = useState(1);
   const [paginationCurrent, setPaginationCurrent] = useState(1);
   const [isShowFilter, setIsShowFilter] = useState(false);
+  const [selectedFilter, setSelectedFilter] = useState(null);
+
+  const getData = (monthYear, location, filter, page) => {
+    if (getRole() === 'manager' || getRole().value === 'admin') {
+      return getUserActivityAdmin({
+        monthYear, location: filter === 'system' || filter === 'finance' ? null : location, pageSize, page, types: getTypes(filter),
+      });
+    }
+    return getUserActivity({
+      monthYear, location: filter === 'system' || filter === 'finance' || !filter ? null : location, pageSize,
+    });
+  };
 
   useEffect(async () => {
     const pathname = get(history, 'location.pathname', '');
-    if (pathname === routes.logs && (getRole() === 'manager' || getRole().value === 'admin')) {
-      setIsShowFilter(true);
-    }
     let newLocations = [];
-    if (getRole().value === 'client' || getRole().value === 'specialist') {
-      const clientLocations = await getUserBalance();
-      newLocations = orderBy(clientLocations.data.filter((l) => l.location.status === 'active').map((l) => ({ ...l.location, ...l })), 'orderIndex');
-    }
-    if (getRole().value === 'manager' || getRole().value === 'admin') {
+
+    // Логи для админов + менеджеров
+    if (getRole() === 'manager' || getRole().value === 'admin') {
+      if (pathname === routes.logs) {
+        setIsShowFilter(true);
+        setSelectedFilter('finance');
+      }
       const managerLocations = await getLocations();
       newLocations = orderBy(managerLocations.data.filter((l) => l.status === 'active'), 'orderIndex');
     }
+
+    // логи для клиентов
+    if (getRole().value === 'client') {
+      const clientLocations = await getUserBalance();
+      newLocations = orderBy(clientLocations.data.filter((l) => l.location.status === 'active').map((l) => ({ ...l.location, ...l })), 'orderIndex');
+    }
+
     setLocations(newLocations);
     const location = newLocations[0]?.id;
     if (location) {
       const monthYear = dayjs().format('YYYY-MM');
-      getUserActivity({ monthYear, location, pageSize })
+      getData(monthYear, location, getRole() === 'manager' || getRole().value === 'admin' ? 'finance' : null, 0)
         .then((res) => {
-          setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+          setPaginationTotal(Math.ceil(res.tableSize / pageSize));
           setSelectedLocationId(location);
           setActivity(res.data || []);
           setSelectedDate(dayjs());
@@ -54,10 +75,10 @@ function Logs({ history }) {
   const onChageMonth = (newDate) => {
     setIsLoading(true);
     const monthYear = newDate.format('YYYY-MM');
-    getUserActivity({ monthYear, location: selectedLocationId, pageSize })
+    getData(monthYear, selectedLocationId, selectedFilter, 0)
       .then((res) => {
         setPaginationCurrent(1);
-        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+        setPaginationTotal(Math.ceil(res.tableSize / pageSize));
         setActivity(res.data || []);
         setSelectedDate(newDate);
         setIsLoading(false);
@@ -67,10 +88,10 @@ function Logs({ history }) {
   const onChangeLocation = (newLocationId) => {
     setIsLoading(true);
     const monthYear = selectedDate.format('YYYY-MM');
-    getUserActivity({ monthYear, location: newLocationId, pageSize })
+    getData(monthYear, newLocationId, selectedFilter, 0)
       .then((res) => {
         setPaginationCurrent(1);
-        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+        setPaginationTotal(Math.ceil(res.tableSize / pageSize));
         setActivity(res.data || []);
         setSelectedLocationId(newLocationId);
         setIsLoading(false);
@@ -89,12 +110,24 @@ function Logs({ history }) {
       newPage = paginationValue;
     }
     setIsLoading(true);
-    getUserActivity({
-      monthYear, location: selectedLocationId, pageSize, page: newPage - 1,
-    })
+    getData(
+      monthYear, selectedLocationId, selectedFilter, newPage - 1,
+    )
       .then((res) => {
         setPaginationCurrent(newPage);
-        setPaginationTotal(Number((res.tableSize / pageSize).toFixed(0)));
+        setPaginationTotal(Math.ceil(res.tableSize / pageSize));
+        setActivity(res.data || []);
+        setIsLoading(false);
+      });
+  };
+
+  const onChangeFilter = (newFilter) => {
+    setSelectedFilter(newFilter);
+    const monthYear = selectedDate.format('YYYY-MM');
+    getData(monthYear, selectedLocationId, newFilter, 0)
+      .then((res) => {
+        setPaginationCurrent(1);
+        setPaginationTotal(Math.ceil(res.tableSize / pageSize));
         setActivity(res.data || []);
         setIsLoading(false);
       });
@@ -113,6 +146,8 @@ function Logs({ history }) {
         onPaginationClick={onPaginationClick}
         paginationTotal={paginationTotal}
         paginationCurrent={paginationCurrent}
+        onChangeFilter={onChangeFilter}
+        selectedFilter={selectedFilter}
       />
       {isLoading && <Loader />}
     </>

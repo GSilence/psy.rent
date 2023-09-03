@@ -89,6 +89,7 @@ function parseBalance(object) {
     discountPercent: get(object, 'discountPercent', 0),
     discountFixed: get(object, 'discountFixed', 0),
     location: parseLocation(get(object, 'location_id', {})),
+    minSum: get(object, 'minSum', 0),
   };
 }
 
@@ -403,6 +404,8 @@ function parseActivity(object) {
     bookingTime: get(object, 'bookingTime'),
     newBookingDateString: get(object, 'newBookingDateString'),
     newBookingTime: get(object, 'newBookingTime'),
+    author: parseUser(get(object, 'author_id', {})),
+    user: parseUser(get(object, 'user_id', {})),
   };
 }
 
@@ -410,6 +413,17 @@ export function getUserActivity(searchData) {
   return api
     .structure('activity')
     .getData('getUserActivity', searchData)
+    .then((resp) => ({
+      tableSize: get(resp, 'pageInfo.tableSize', 0),
+      data: get(resp, 'payload', []).map((o) => parseActivity(o)),
+    }))
+    .catch(handleError);
+}
+
+export function getUserActivityAdmin(searchData) {
+  return api
+    .structure('activity')
+    .getData('getUserActivityAdmin', searchData)
     .then((resp) => ({
       tableSize: get(resp, 'pageInfo.tableSize', 0),
       data: get(resp, 'payload', []).map((o) => parseActivity(o)),

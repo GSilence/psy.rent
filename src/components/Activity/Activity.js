@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import getRole from '../../utils/getRole';
 
 
 function Activity({
@@ -17,6 +18,12 @@ function Activity({
             {`${activity.dateString} ${activity.time}`}
           </div>
         </div>
+        {getRole().value === 'admin' && (
+        <div className="history-list__location" style={{ marginLeft: '100px' }}>
+          <span className="history-list__title">Пользователь</span>
+          <div className="history-list__location-1">{activity.author?.id ? `${activity.author.lastName} ${activity.author.firstName}` : ''}</div>
+        </div>
+        )}
       </div>
     );
   }
@@ -37,6 +44,12 @@ function Activity({
           <div className="history-list__location-1">{activity.locationName}</div>
           <div className="history-list__location-2">{activity.roomName}</div>
         </div>
+        {getRole().value === 'admin' && (
+        <div className="history-list__location" style={{ marginLeft: '100px' }}>
+          <span className="history-list__title">Пользователь</span>
+          <div className="history-list__location-1">{activity.author?.id ? `${activity.author.lastName} ${activity.author.firstName}` : ''}</div>
+        </div>
+        )}
       </div>
     );
   }
@@ -56,6 +69,12 @@ function Activity({
           <span className="history-list__title">Локация</span>
           <div className="history-list__location-1">{activity.locationName}</div>
         </div>
+        {getRole().value === 'admin' && (
+        <div className="history-list__location" style={{ marginLeft: '100px' }}>
+          <span className="history-list__title">Пользователь</span>
+          <div className="history-list__location-1">{activity.author?.id ? `${activity.author.lastName} ${activity.author.firstName}` : ''}</div>
+        </div>
+        )}
       </div>
     );
   }
@@ -80,6 +99,39 @@ function Activity({
           <span className="history-list__title">Дата и время</span>
           <div className="history-list__time-1">{activity.bookingDateString}</div>
           <div className="history-list__time-2">{activity.bookingTime}</div>
+        </div>
+        {getRole().value === 'admin' && (
+        <div className="history-list__location" style={{ marginLeft: '100px' }}>
+          <span className="history-list__title">Пользователь</span>
+          <div className="history-list__location-1">{activity.author?.id ? `${activity.author.lastName} ${activity.author.firstName}` : ''}</div>
+        </div>
+        )}
+      </div>
+    );
+  }
+  if (activity.type === 'Изменение баланса') {
+    return (
+      <div className="history-list__item history-list__process">
+        <div className="history-list__info">
+          <span className="history-list__title">Событие</span>
+          <div className="history-list__info-1">
+            {activity.type}
+          </div>
+          <div className="history-list__info-2">
+            {`${activity.dateString} ${activity.time}`}
+          </div>
+        </div>
+        <div className="history-list__time">
+          <span className="history-list__title">Сумма</span>
+          <div className="history-list__time-1">{activity.sum}</div>
+        </div>
+        <div className="history-list__location" style={{ marginLeft: '100px' }}>
+          <span className="history-list__title">Кто поменял</span>
+          <div className="history-list__location-1">{activity.author?.id ? `${activity.author.lastName} ${activity.author.firstName}` : ''}</div>
+        </div>
+        <div className="history-list__location" style={{ marginLeft: '100px' }}>
+          <span className="history-list__title">Кому поменял</span>
+          <div className="history-list__location-1">{activity.user?.id ? `${activity.user.lastName} ${activity.user.firstName}` : ''}</div>
         </div>
       </div>
     );

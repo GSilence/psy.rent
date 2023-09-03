@@ -432,7 +432,7 @@ function BookingModule() {
 
         if (isClient) {
           bookingObj.clientComment = clientComment;
-          if (isAllowBooking && bookingObj.type === 'group' && selectedLocation.sum < 0) {
+          if (isAllowBooking && ((bookingObj.type === 'group' && selectedLocation.sum < 0) || (selectedLocation.sum <= selectedLocation.minSum))) {
             isAllowBooking = false;
           }
         } else {
