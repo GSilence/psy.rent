@@ -26,7 +26,7 @@ function Logs({ history }) {
   const [selectedFilter, setSelectedFilter] = useState(null);
 
   const getData = (monthYear, location, filter, page) => {
-    if (getRole() === 'manager' || getRole().value === 'admin') {
+    if (getRole().value === 'manager' || getRole().value === 'admin') {
       return getUserActivityAdmin({
         monthYear, location: filter === 'system' || filter === 'finance' ? null : location, pageSize, page, types: getTypes(filter),
       });
@@ -39,12 +39,18 @@ function Logs({ history }) {
   useEffect(async () => {
     const pathname = get(history, 'location.pathname', '');
     let newLocations = [];
+    let filter = null;
 
     // Логи для админов + менеджеров
-    if (getRole() === 'manager' || getRole().value === 'admin') {
+    if (getRole().value === 'manager' || getRole().value === 'admin') {
       if (pathname === routes.logs) {
         setIsShowFilter(true);
         setSelectedFilter('finance');
+        filter = 'finance';
+      }
+      if (pathname === routes.payment) {
+        setSelectedFilter('finance');
+        filter = 'finance';
       }
       const managerLocations = await getLocations();
       newLocations = orderBy(managerLocations.data.filter((l) => l.status === 'active'), 'orderIndex');
@@ -60,7 +66,7 @@ function Logs({ history }) {
     const location = newLocations[0]?.id;
     if (location) {
       const monthYear = dayjs().format('YYYY-MM');
-      getData(monthYear, location, getRole() === 'manager' || getRole().value === 'admin' ? 'finance' : null, 0)
+      getData(monthYear, location, filter, 0)
         .then((res) => {
           setPaginationTotal(Math.ceil(res.tableSize / pageSize));
           setSelectedLocationId(location);
