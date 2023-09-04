@@ -18,9 +18,9 @@ function LoginPage({
             <div className="main-page__left-header">
               <h2>Добро пожаловать на psy.rent</h2>
               <p>
-                Заполните форму регистрации и вы сможете бронировать кабинеты в наших локациях. Список локаций
+                Заполните форму регистрации и вы сможете бронировать кабинеты в наших локациях.
                 {' '}
-                <a href="#list-location">ниже</a>
+                <a href="#list-location">Читать правила бронирования.</a>
               </p>
             </div>
             <form action="" className="typical-form form-registration typical-form__white-input">
@@ -64,56 +64,30 @@ function LoginPage({
             <label htmlFor="sum" className="typical-form__label typical-form__label_long">
               <input className="typical-form__input" name="pass" type="password" placeholder="Пароль" id="login-password" disabled={isLoading} />
             </label>
+            <a className="action-close btn btn_yes btn_full" onClick={onLogin}>Войти</a>
             <a
               onClick={onRecoverPassword}
-              style={{
-                fontSize: '12px', color: '#8cb4ff', margin: '-5px 0',
-              }}
+              className="forget-password"
             >
               Восстановить пароль
             </a>
-            <a className="action-close btn btn_yes btn_full" onClick={onLogin}>Войти</a>
           </form>
         </div>
       </div>
-      <div>
-        <h1 id="list-location">Почасовая аренда кабинетов для&nbsp;психологов</h1>
-        <ul className="list-location">
-          <li>
-            МИГиП. Старомонетный переулок, 9, стр. 2 (
-            <div className="show-loc show_loc-3 js-active">Карта</div>
-            )
-          </li>
-          <li>
-            Вознесенский. м. Охотный ряд, м. Тверская, Вознесенский пер., д. 20, стр. 3 (
-            <div className="show-loc show_loc-1 js-active">Карта</div>
-            )
-          </li>
-          <li>
-            Пестовский. м. Таганская, м. Марксистская, Пестовский пер., д.9 (
-            <div className="show-loc show_loc-2 js-active">Карта</div>
-            )
-          </li>
-        </ul>
-        <div className="gallery-list">
-          <div className="gallery-item"><img src="images/cabinets/location-1.jpg" alt="" /></div>
-          <div className="gallery-item"><img src="images/cabinets/location-2.jpg" alt="" /></div>
-        </div>
-        <div className="list-button">
-          <button className="btn btn_yes btn_rounded rules-content js-active">Правила бронирования</button>
-        </div>
-        <div className="about-us">
-          <p>Уютные кабинеты для индивидуальной работы с клиентами и просторные залы для тренингов в стильном трехэтажном особняке на Якиманке. Станции метро Третьяковская и Полянка в пешей доступности.</p>
-          <h3>Аренда кабинетов:</h3>
+      <div className="white-zone">
+        <div id="list-location" className="about-us">
+          <h1>Условия бронирования кабинетов</h1>
           <ul>
-            <li>При отмене бронирования за 48 часов возвращается 100% стоимости брони. При отмене за 24 часа возвращается 50%.</li>
-            <li>При отмене менее чем за сутки — 10%.</li>
+            <li>Вы можете бронировать кабинеты на 4 недели вперед с текущей даты.</li>
+            <li>Календарь бронирования и баланс доступен в профиле пользователя.</li>
+            <li>При задолженности более 3000 руб возможность бронирования блокируется.</li>
+            <li>Пополнения баланса осуществляется через администратора.</li>
+            <li>Вы можете отменить постоянную бронь в своем профиле.</li>
+            <li>Если вы бронируете зал через раздел «Кабинеты», то можете его использовать только для индивидуальной работы. Для работы с группой вам необходимо забронировать зал как «Залы».</li>
           </ul>
-          <h3>Аренда залов:</h3>
-          <ul>
-            <li>Отмена до 10 рабочих дней — возврат 100% стоимости брони.</li>
-            <li>Оплата производится на месте.</li>
-          </ul>
+          <h2>Правила отмены бронирования:</h2>
+          <p>Отмена доступна онлайн в профиле пользователя. При отмене более, чем за 48 часов до наступления часа бронирования, возврат составит 100% от стоимости брони. При отмене в промежуток от 48 до 24 часов до наступления часа бронирования, возврат - 50% стоимости брони. При отмене менее, чем за 24 часа до наступления часа бронирования, возврат составит 10% от стоимости.</p>
+          <p>Пример. Бронь на 18.00 29.08. При отмене до 18.00 27.08 возврат составит 100% стоимости, при отмене в промежуток от 18:01 27.08 до 18:00 28.08 - 50% стоимости. При отмене позже  - 10% стоимости</p>
         </div>
       </div>
     </div>
