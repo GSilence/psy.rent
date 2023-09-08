@@ -8,7 +8,7 @@ import PropTypes from 'prop-types';
 
 
 function LoginPage({
-  isLoading, onRegister, onLogin, isShowRegister, onRecoverPassword,
+  isLoading, onRegister, onLogin, isShowRegister, onRecoverPassword, isShowPasswordLogin, onShowPasswordLogin, isShowPasswordReg, onShowPasswordReg,
 }) {
   return (
     <div className="main-page">
@@ -36,8 +36,16 @@ function LoginPage({
               <label htmlFor="sum" className="typical-form__label typical-form__label_long">
                 <input className="typical-form__input" name="pass" type="text" placeholder="Телефон" id="register-phone" disabled={isLoading} />
               </label>
-              <label htmlFor="sum" className="typical-form__label typical-form__label_long">
-                <input className="typical-form__input" name="pass" type="password" placeholder="Пароль" id="register-password" disabled={isLoading} />
+              <label htmlFor="sum" className="typical-form__label typical-form__label_long" style={{ position: 'relative' }}>
+                <input className="typical-form__input" name="pass" type={isShowPasswordLogin ? 'text' : 'password'} placeholder="Пароль" id="register-password" disabled={isLoading} />
+                <a
+                  onClick={onShowPasswordLogin}
+                  style={{
+                    position: 'absolute', top: '40%', right: '3%', fontSize: '11px', color: '#0074cc',
+                  }}
+                >
+                  {isShowPasswordLogin ? 'скрыть' : 'показать'}
+                </a>
               </label>
               <p className="typical-form__lic-text">
                 Нажимая на кнопку «Зарегистрироваться», вы соглашаетесь с
@@ -61,8 +69,16 @@ function LoginPage({
             <label htmlFor="fio" className="typical-form__label typical-form__label_long">
               <input className="typical-form__input" name="email" type="text" placeholder="Введите свою почту" id="login-email" disabled={isLoading} />
             </label>
-            <label htmlFor="sum" className="typical-form__label typical-form__label_long">
-              <input className="typical-form__input" name="pass" type="password" placeholder="Пароль" id="login-password" disabled={isLoading} />
+            <label htmlFor="sum" className="typical-form__label typical-form__label_long" style={{ position: 'relative' }}>
+              <input className="typical-form__input" name="pass" type={isShowPasswordLogin ? 'text' : 'password'} placeholder="Пароль" id="login-password" disabled={isLoading} />
+              <a
+                onClick={onShowPasswordLogin}
+                style={{
+                  position: 'absolute', top: '40%', right: '3%', fontSize: '11px', color: '#0074cc',
+                }}
+              >
+                {isShowPasswordLogin ? 'скрыть' : 'показать'}
+              </a>
             </label>
             <a className="action-close btn btn_yes btn_full" onClick={onLogin}>Войти</a>
             <a
@@ -100,6 +116,10 @@ LoginPage.propTypes = {
   onLogin: PropTypes.func.isRequired,
   isShowRegister: PropTypes.bool.isRequired,
   onRecoverPassword: PropTypes.func.isRequired,
+  onShowPasswordLogin: PropTypes.func.isRequired,
+  isShowPasswordLogin: PropTypes.bool.isRequired,
+  onShowPasswordReg: PropTypes.func.isRequired,
+  isShowPasswordReg: PropTypes.bool.isRequired,
 };
 
 export default LoginPage;

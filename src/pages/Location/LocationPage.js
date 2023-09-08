@@ -16,7 +16,7 @@ function LocationPage({
       <div className="content-wrapper">
         <div className="edit-wrapper">
           <div className="edit-left">
-            {orderBy(locations, 'orderIndex', ['asc']).map((location) => (
+            {orderBy(orderBy(locations, 'orderIndex', ['asc']), 'status').map((location) => (
               <div
                 className={`location-block ${location.id === selectedLocationId ? 'active' : ''}`}
                 key={location.id}
@@ -24,7 +24,8 @@ function LocationPage({
               >
                 <button className="btn__edit-location action-common" onClick={() => onSetLocationInEdit(location)} />
                 <h3>{location.address}</h3>
-                <h4>{location.name}</h4>
+                {/* Ниже в классе логика проверки на активная/не активная локация */}
+                <h4 className={location.status === 'active' ? 'active' : ''}>{location.name}</h4>
                 <p>{location.description}</p>
                 <ul className="location-block__param">
                   <li>{location.phone}</li>
@@ -50,7 +51,7 @@ function LocationPage({
               <li>Описание</li>
               <li>Фото</li>
             </ul>
-            {orderBy(locations.find((l) => l.id === selectedLocationId)?.rooms, 'orderIndex', ['asc']).map((room) => (
+            {orderBy(orderBy(locations.find((l) => l.id === selectedLocationId)?.rooms, 'orderIndex', ['asc']), 'status').map((room) => (
               <ul className="edit-data" key={room.id}>
                 <li className="edit-data__name">
                   <button className="action-common edit-data__btn" onClick={() => onSetRoomInEdit(room)} />

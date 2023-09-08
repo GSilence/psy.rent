@@ -11,6 +11,7 @@ import { setPassword } from '../../utils/http';
 function PasswordModule({ history }) {
   const [loading, setLoading] = useState(false);
   const [code, setCode] = useState(null);
+  const [isShowPassword, setIsShowPassword] = useState(false);
 
   useEffect(() => {
     const setPasswordCode = get(history, 'location.pathname', '').split('/')[2];
@@ -46,6 +47,8 @@ function PasswordModule({ history }) {
     <Password
       onSetPassword={onSetPassword}
       isLoading={loading}
+      isShowPassword={isShowPassword}
+      onShowPassword={() => setIsShowPassword(!isShowPassword)}
     />
   );
 }

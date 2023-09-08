@@ -21,6 +21,8 @@ function LoginModule({ history }) {
   const [isShowRegister, setIsShowRegister] = useState(true);
   const [isShowSuccessRegister, setIsShowSuccessRegister] = useState(false);
   const [isShowRecoverPassword, setIsShowRecoverPassword] = useState(false);
+  const [isShowPasswordLogin, setIsShowPasswordLogin] = useState(false);
+  const [isShowPasswordReg, setIsShowPasswordReg] = useState(false);
 
   useEffect(() => {
     if (cookies.get('token')) {
@@ -97,6 +99,10 @@ function LoginModule({ history }) {
   return (
     <>
       <LoginPage
+        isShowPasswordLogin={isShowPasswordLogin}
+        onShowPasswordLogin={() => setIsShowPasswordLogin(!isShowPasswordLogin)}
+        isShowPasswordReg={isShowPasswordReg}
+        onShowPasswordReg={() => setIsShowPasswordReg(!isShowPasswordReg)}
         onLogin={onLogin}
         onRegister={onRegister}
         isLoading={isLoading}
