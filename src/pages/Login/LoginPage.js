@@ -37,14 +37,14 @@ function LoginPage({
                 <input className="typical-form__input" name="pass" type="text" placeholder="Телефон" id="register-phone" disabled={isLoading} />
               </label>
               <label htmlFor="sum" className="typical-form__label typical-form__label_long" style={{ position: 'relative' }}>
-                <input className="typical-form__input" name="pass" type={isShowPasswordLogin ? 'text' : 'password'} placeholder="Пароль" id="register-password" disabled={isLoading} />
+                <input className="typical-form__input" name="pass" type={isShowPasswordReg ? 'text' : 'password'} placeholder="Пароль" id="register-password" disabled={isLoading} />
                 <a
-                  onClick={onShowPasswordLogin}
+                  onClick={onShowPasswordReg}
                   style={{
                     position: 'absolute', top: '40%', right: '3%', fontSize: '11px', color: '#0074cc',
                   }}
                 >
-                  {isShowPasswordLogin ? 'скрыть' : 'показать'}
+                  {isShowPasswordReg ? 'скрыть' : 'показать'}
                 </a>
               </label>
               <p className="typical-form__lic-text">
