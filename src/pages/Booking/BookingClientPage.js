@@ -139,9 +139,9 @@ function BookingClientPage({
                         <li style={{ zIndex: 2 }} className="calendar-list__cell" key={index}>
                           <div style={bookingUser?.room?.linkedRoomId && bookingUser?.type === 'group' ? { width: '290px', marginLeft: '-150px' } : {}} className="order-active order_reserv" onClick={() => onSelectBooking(bookingUser)}>
                             <span className="order-title">{bookingUser.dateEnd ? bookingUser.type === 'group' ? 'Резерв еженед. группа' : 'Резерв еженед. кабинет' : bookingUser.type === 'group' ? 'Резерв группа' : 'Резерв кабинет'}</span>
-                            <div style={{ display: 'none' }}>
-                              <p>{bookingUser?.room?.name}</p>
-                              <p>{bookingUser?.time}</p>
+                            <div className="slot-adress">
+                              <span>{bookingUser?.room?.name}</span>
+                              <span>{bookingUser?.time}</span>
                             </div>
                           </div>
                         </li>
@@ -152,9 +152,9 @@ function BookingClientPage({
                         <div style={bookingUser?.room?.linkedRoomId && bookingUser?.type === 'group' ? { width: '290px', marginLeft: '-150px' } : {}} className={`order-active order_${bookingUser.type === 'group' ? 'group' : bookingUser.dateEnd ? 'regular' : 'normal'} ${bookingUser.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(bookingUser)}>
                           <span className="order-title">{getBookingTypeName(bookingUser.type, !!bookingUser.dateEnd)}</span>
                           <span>{`${bookingUser.cost}₽`}</span>
-                          <div style={{ display: 'none' }}>
-                            <p>{bookingUser?.room?.name}</p>
-                            <p>{bookingUser?.time}</p>
+                          <div className="slot-adress">
+                            <span>{bookingUser?.room?.name}</span>
+                            <span>{bookingUser?.time}</span>
                           </div>
                         </div>
                       </li>

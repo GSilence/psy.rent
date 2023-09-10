@@ -18,7 +18,7 @@ function LocationPage({
           <div className="edit-left">
             {orderBy(orderBy(locations, 'orderIndex', ['asc']), 'status').map((location) => (
               <div
-                className={`location-block ${location.id === selectedLocationId ? 'active' : ''}`}
+                className={`location-block ${location.id === selectedLocationId ? 'active' : ''} ${location.status === 'active' ? 'activated' : ''}`}
                 key={location.id}
                 onClick={() => onSelectLocation(location.id)}
               >

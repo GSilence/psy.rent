@@ -137,9 +137,9 @@ function BookingManagerPage({
                             <span className="order-title">{booking.dateEnd ? booking.type === 'group' ? 'Резерв еженед. группа' : 'Резерв еженед. кабинет' : booking.type === 'group' ? 'Резерв группа' : 'Резерв кабинет'}</span>
                             <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
                             {isShowComments && <div className="calendar-list__comment">{booking.comment}</div>}
-                            <div style={{ display: 'none' }}>
-                              <p>{booking?.room?.name}</p>
-                              <p>{booking?.time}</p>
+                            <div className="slot-adress">
+                              <span>{booking?.room?.name}</span>
+                              <span>{booking?.time}</span>
                             </div>
                           </div>
                         </li>
@@ -151,9 +151,9 @@ function BookingManagerPage({
                           <span>{booking.user?.shortName}</span>
                           <span className="order-title">{`${getBookingTypeName(booking.type, !!booking.dateEnd)} (${booking.cost}₽)`}</span>
                           {isShowComments && <div className="calendar-list__comment">{booking.comment}</div>}
-                          <div style={{ display: 'none' }}>
-                            <p>{booking?.room?.name}</p>
-                            <p>{booking?.time}</p>
+                          <div className="slot-adress">
+                            <span>{booking?.room?.name}</span>
+                            <span>{booking?.time}</span>
                           </div>
                         </div>
                       </li>
