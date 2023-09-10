@@ -169,11 +169,32 @@ function BookingClientPage({
 
                   if (!isDisabled) {
                     if (picked) {
-                      return <li className="calendar-list__cell pick" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index} />;
+                      return (
+                        <li className="calendar-list__cell pick" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index}>
+                          <div className="slot-adress">
+                            <span>{room?.name}</span>
+                            <span>{`${time}:00`}</span>
+                          </div>
+                        </li>
+                      );
                     }
-                    return <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index} />;
+                    return (
+                      <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index}>
+                        <div className="slot-adress">
+                          <span>{room?.name}</span>
+                          <span>{`${time}:00`}</span>
+                        </div>
+                      </li>
+                    );
                   }
-                  return <li className="calendar-list__cell booked" style={{ cursor: 'initial' }} key={index} />;
+                  return (
+                    <li className="calendar-list__cell booked" style={{ cursor: 'initial' }} key={index}>
+                      <div className="slot-adress">
+                        <span>{room?.name}</span>
+                        <span>{`${time}:00`}</span>
+                      </div>
+                    </li>
+                  );
                 })}
 
               </ul>
