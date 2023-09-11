@@ -28,7 +28,7 @@ function Logs({ history, user }) {
   const getData = (monthYear, location, filter, page) => {
     if (getRole().value === 'manager' || getRole().value === 'admin') {
       return getUserActivityAdmin({
-        monthYear, location: filter === 'system' || filter === 'finance' ? null : location, pageSize, page, types: getTypes(filter), userId: user.id,
+        monthYear, location: filter === 'system' || filter === 'finance' ? null : location, pageSize, page, types: getTypes(filter), userId: user?.id,
       });
     }
     return getUserActivity({
@@ -158,6 +158,7 @@ function Logs({ history, user }) {
         paginationCurrent={paginationCurrent}
         onChangeFilter={onChangeFilter}
         selectedFilter={selectedFilter}
+        isUserLogs={!!user}
       />
       {isLoading && <Loader />}
     </>

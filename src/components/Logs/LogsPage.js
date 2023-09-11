@@ -11,11 +11,11 @@ import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 
 function LogsPage({
   onChangeLocation, locations, selectedLocationId, selectedDate, onChageMonth, activities, isShowFilter, onPaginationClick,
-  paginationTotal, paginationCurrent, onChangeFilter, selectedFilter,
+  paginationTotal, paginationCurrent, onChangeFilter, selectedFilter, isUserLogs,
 }) {
   const filters = [{ id: 'system', value: 'Системное' }, { id: 'finance', value: 'Финансы' }, { id: 'booking', value: 'Бронирования' }, { id: 'administration', value: 'Управление' }];
   return (
-    <div className="content">
+    <div className="content" style={isUserLogs ? { width: '100%' } : {}}>
       <div className="content-wrapper">
         <div className="profile-wrapper">
           <div className="statistics-menu">
@@ -98,6 +98,7 @@ LogsPage.propTypes = {
   paginationCurrent: PropTypes.number.isRequired,
   onChangeFilter: PropTypes.func.isRequired,
   selectedFilter: PropTypes.string,
+  isUserLogs: PropTypes.bool.isRequired,
 };
 
 LogsPage.defaultProps = {
