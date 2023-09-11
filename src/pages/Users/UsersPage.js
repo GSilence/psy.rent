@@ -13,6 +13,7 @@ import roles from '../../utils/roleOptions';
 
 function UsersPage({
   paginationCurrent, paginationTotal, onPaginationClick, users, onSelectUser, onSearchByText, selectedRole, onSelectRole, handleKeyDown,
+  onShowUserLogs,
 }) {
   return (
     <div className="content">
@@ -40,7 +41,7 @@ function UsersPage({
                   <div className="profile-list__object-2">{user.lastActivityDate ? user.lastActivityDate.format('DD.MM.YYYY HH:mm:ss') : '-'}</div>
                   <div className="profile-list__btns">
                     <div className="profile-list__icon action-common" data-popup-data="jsdata__btn-edit-user" onClick={() => onSelectUser(user)} />
-                    <div className="profile-list__statistics" />
+                    <div className="profile-list__statistics" onClick={() => onShowUserLogs(user)} />
                     <div className="profile-list__top-up action-common" data-popup-data="jsdata__top-up-account" />
                   </div>
                 </div>
@@ -116,6 +117,7 @@ UsersPage.propTypes = {
   selectedRole: PropTypes.string.isRequired,
   onSelectRole: PropTypes.func.isRequired,
   handleKeyDown: PropTypes.func.isRequired,
+  onShowUserLogs: PropTypes.func.isRequired,
 };
 
 

@@ -14,7 +14,7 @@ import getTypes from './getTypes';
 
 
 const pageSize = 30;
-function Logs({ history }) {
+function Logs({ history, user }) {
   const [isLoading, setIsLoading] = useState(true);
   const [locations, setLocations] = useState([]);
   const [selectedDate, setSelectedDate] = useState(dayjs());
@@ -28,7 +28,7 @@ function Logs({ history }) {
   const getData = (monthYear, location, filter, page) => {
     if (getRole().value === 'manager' || getRole().value === 'admin') {
       return getUserActivityAdmin({
-        monthYear, location: filter === 'system' || filter === 'finance' ? null : location, pageSize, page, types: getTypes(filter),
+        monthYear, location: filter === 'system' || filter === 'finance' ? null : location, pageSize, page, types: getTypes(filter), userId: user.id,
       });
     }
     return getUserActivity({
@@ -49,6 +49,10 @@ function Logs({ history }) {
         filter = 'finance';
       }
       if (pathname === routes.payment) {
+        setSelectedFilter('finance');
+        filter = 'finance';
+      }
+      if (pathname === routes.users) {
         setSelectedFilter('finance');
         filter = 'finance';
       }
@@ -163,6 +167,11 @@ function Logs({ history }) {
 
 Logs.propTypes = {
   history: PropTypes.shape().isRequired,
+  user: PropTypes.shape(),
+};
+
+Logs.defaultProps = {
+  user: null,
 };
 
 export default withRouter(Logs);

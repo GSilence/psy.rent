@@ -7,6 +7,7 @@ import {
   getAllUsers, editBalance, editUser, getLocations,
 } from '../../utils/http';
 import UserModal from './components/UserModal';
+import UserLogsModal from './components/UserLogsModal';
 import getNewId from '../../utils/getNewId';
 import roles from '../../utils/roleOptions';
 
@@ -21,6 +22,7 @@ function UsersModule() {
   const [selectedUser, setSelectedUser] = useState(null);
   const [searchText, setSearchText] = useState('');
   const [selectedRole, setSelectedRole] = useState(roles[0].id);
+  const [isShowUserLogs, setIsShowUserLogs] = useState(null);
 
   useEffect(() => {
     getAllUsers({
@@ -223,6 +225,7 @@ function UsersModule() {
         selectedRole={selectedRole}
         onSelectRole={onSelectRole}
         handleKeyDown={handleKeyDown}
+        onShowUserLogs={setIsShowUserLogs}
       />
       {selectedUser && (
       <UserModal
@@ -231,6 +234,12 @@ function UsersModule() {
         onCancelUser={onCancelUser}
         onChangeStatusUser={onChangeStatusUser}
         selectedRole={selectedRole}
+      />
+      )}
+      {isShowUserLogs && (
+      <UserLogsModal
+        user={isShowUserLogs}
+        onCancelUserLogs={() => setIsShowUserLogs(null)}
       />
       )}
       {isLoading && <Loader />}
