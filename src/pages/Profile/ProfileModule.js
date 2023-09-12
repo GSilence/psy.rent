@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { withRouter } from 'react-router';
 import PropTypes from 'prop-types';
+import dayjs from 'dayjs';
 import { get, orderBy } from 'lodash';
 import ProfilePageClient from './ProfilePageClient';
 import ProfilePageManager from './ProfilePageManager';
@@ -29,8 +30,9 @@ function ProfileModule({ history }) {
       if (getRole().value === 'client') {
         Promise.all([getUser(), getFutureUserBookings(), getUserBalance()])
           .then((res) => {
+            const futureBookings = res[1]?.data || [];
             setUser(res[0] || {});
-            setBookings(res[1]?.data || []);
+            setBookings(futureBookings.filter((b) => dayjs(`${b.date.format('YYYY-MM-DD')}T${b.time}`).isAfter(dayjs())));
             setBalance(orderBy(res[2]?.data.filter((l) => l.location.status === 'active').map((l) => ({ ...l.location, ...l })), 'orderIndex') || []);
             setIsLoading(false);
           });
