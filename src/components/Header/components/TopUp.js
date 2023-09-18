@@ -87,8 +87,16 @@ function TopUp({ onClose, onSave }) {
           <form className="typical-form">
             <label htmlFor="fio" className="typical-form__label typical-form__label_long">
               <Select
-                className="basic-single"
-                classNamePrefix="select"
+                styles={{
+                  control: (baseStyles) => ({
+                    ...baseStyles,
+                    borderRadius: '8px',
+                    padding: '10px 24px 10px 8px',
+                    fontWeight: '500',
+                  }),
+                  dropdownIndicator: () => ({ display: 'none' }),
+                  indicatorsContainer: () => ({ display: 'none' }),
+                }}
                 defaultValue={null}
                 isDisabled={isSearchLoading}
                 isLoading={isSearchLoading}

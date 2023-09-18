@@ -8,7 +8,7 @@ import BookingManagerPage from './BookingManagerPage';
 import BookingModal from './components/BookingModal';
 import RoomModal from './components/RoomModal';
 import {
-  getBookings, getLocations, getUsers, getWeeklyBookings, bookingInput, getUserBalance, getBookingsBusy, getBookingsUser,
+  getBookings, getLocations, getWeeklyBookings, bookingInput, getUserBalance, getBookingsBusy, getBookingsUser,
 } from '../../utils/http';
 import Loader from '../../components/Loader/Loader';
 import getNewId from '../../utils/getNewId';
@@ -38,7 +38,7 @@ function BookingModule() {
   });
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [selectedDaysAndRooms, setSelectedDaysAndRooms] = useState([]);
-  const [users, setUsers] = useState([]);
+  // const [users, setUsers] = useState([]);
   const [isShowError, setIsShowError] = useState(false);
   const [isShowSuccess, setIsShowSuccess] = useState(false);
   const [bookingsToSave, setBookingsToSave] = useState({ empty: [], busy: [] });
@@ -233,12 +233,12 @@ function BookingModule() {
   };
 
   const onSelectBooking = async (booking) => {
-    let usersList = users;
-    if (usersList.length === 0 && !isClient) {
-      const usersListResult = await getUsers({ isActive: true, pageSize: 120 });
-      usersList = usersListResult.data;
-      setUsers(usersList);
-    }
+    // let usersList = users;
+    // if (usersList.length === 0 && !isClient) {
+    // const usersListResult = await getUsers({ isActive: true, pageSize: 120 });
+    // usersList = usersListResult.data;
+    // setUsers(usersList);
+    // }
     setSelectedBooking({
       dateString: calendarPicker.selectedDate.format('YYYY-MM-DD'),
       date: calendarPicker.selectedDate,
@@ -260,12 +260,12 @@ function BookingModule() {
   };
 
   const onBookClick = async () => {
-    let usersList = users;
-    if (usersList.length === 0 && !isClient) {
-      const usersListResult = await getUsers({ isActive: true, pageSize: 120 });
-      usersList = usersListResult.data;
-      setUsers(usersList);
-    }
+    // let usersList = users;
+    // if (usersList.length === 0 && !isClient) {
+    // const usersListResult = await getUsers({ isActive: true, pageSize: 120 });
+    // usersList = usersListResult.data;
+    // setUsers(usersList);
+    // }
     const isAuditorium = !!selectedDaysAndRooms.find((o) => o.room.type === 'auditorium');
     const isMultipleRooms = selectedDaysAndRooms.length > 1;
     let isAllAuditorium = true;
@@ -365,13 +365,13 @@ function BookingModule() {
     }
   };
 
-  const onSaveBooking = (isReserve) => {
+  const onSaveBooking = (isReserve, selectedUser) => {
     // setIsLoading(true);
     let user_id = null;
     if (isClient) {
       user_id = cookies.get('userId');
     } else {
-      user_id = document.getElementById('form-user')?.value || null;
+      user_id = selectedUser || null;
     }
     const date = document.getElementById('form-date')?.value || null; // 2023-08-02
     const clientComment = document.getElementById('form-comment')?.value || null;
@@ -814,7 +814,7 @@ function BookingModule() {
         booking={selectedBooking}
         onSaveBooking={onSaveBooking}
         onCancelBooking={onCancelBooking}
-        users={users}
+        // users={users}
         rooms={rooms}
         locationTimeOptions={locationTimeOptions}
         onDeleteBooking={onDeleteBooking}

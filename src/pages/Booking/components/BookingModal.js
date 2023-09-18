@@ -5,12 +5,14 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import dayjs from 'dayjs';
-import { getWeeklyBookings } from '../../../utils/http';
+import Select from 'react-select';
+import { orderBy } from 'lodash';
+import { getWeeklyBookings, getUsers } from '../../../utils/http';
 import getRole from '../../../utils/getRole';
 
 
 function BookingModal({
-  booking, onSaveBooking, onCancelBooking, users, rooms, locationTimeOptions, onDeleteBooking, getEmptySlots, onBookReserve,
+  booking, onSaveBooking, onCancelBooking, rooms, locationTimeOptions, onDeleteBooking, getEmptySlots, onBookReserve,
 }) {
   const [isClient, setIsClient] = useState(true);
   const [isWeekly, setIsWeekly] = useState(false);
@@ -19,14 +21,20 @@ function BookingModal({
   const [bookingDate, setBookingDate] = useState(null);
   const [futureBookings, setFutureBookings] = useState([]);
   const [isMoveAll, setIsMoveAll] = useState(false);
-  // const [defaultCostSingle, setDefaultCostSingle] = useState(null);
-  // const [costInputMultiple, setCostInputMultiple] = useState([]);
   const [costs, setCosts] = useState([]);
   const [isRoom, setIsRoom] = useState(true);
+  const [users, setUsers] = useState([]);
+  const [searchText, setSearchText] = useState('');
+  const [isSearchLoading, setIsSearchLoading] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
 
   useEffect(async () => {
     setIsClient(getRole()?.value === 'client');
     setBookingRoomId(booking.selectedDaysAndRooms[0].room.id);
+
+    if (booking.selectedDaysAndRooms[0].user?.id) {
+      setSelectedUser(booking.selectedDaysAndRooms[0].user?.id);
+    }
 
     const isAuditorium = booking.selectedDaysAndRooms.length === 1 ? booking.selectedDaysAndRooms[0].room.type !== 'room' : booking.isAllAuditorium;
     const weekDay = booking.date.day().toString();
@@ -100,6 +108,26 @@ function BookingModal({
   const onChangePrice = (newCost, id) => {
     setCosts(costs.map((c) => (c.id === id ? { ...c, cost: newCost } : c)));
   };
+
+  const fetchData = () => {
+    setIsSearchLoading(true);
+    getUsers({ isActive: true, pageSize: 30, searchText })
+      .then((res) => {
+        setIsSearchLoading(false);
+        setUsers(res.data);
+      });
+  };
+
+  useEffect(() => {
+    if (searchText !== '') {
+      const delayDebounceFn = setTimeout(() => {
+        fetchData();
+      }, 2000);
+
+      return () => clearTimeout(delayDebounceFn);
+    }
+    return null;
+  }, [searchText]);
 
   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
   const isSmallPart = booking.selectedDaysAndRooms[0].room.linkedRoomId && !booking.selectedDaysAndRooms[0].room.isMain;
@@ -230,9 +258,32 @@ function BookingModal({
               {!isClient && (
               <label className="typical-form__label typical-form__label_50">
                 <span>Пользователь</span>
-                <select name="user" className="typical-form__input input-editable" id="form-user" defaultValue={booking.selectedDaysAndRooms[0].user?.id} disabled={isDisabled}>
-                  {users.map((u) => <option key={u.id} value={u.id}>{u.fullName}</option>)}
-                </select>
+                <Select
+                  defaultValue={booking.selectedDaysAndRooms[0].user?.id
+                    ? { label: booking.selectedDaysAndRooms[0].user?.fullName, value: booking.selectedDaysAndRooms[0].user?.id } : null}
+                  isDisabled={isDisabled || isSearchLoading}
+                  isLoading={isSearchLoading}
+                  isSearchable
+                  styles={{
+                    control: (baseStyles) => ({
+                      ...baseStyles,
+                      borderRadius: '8px',
+                      padding: '10px 24px 10px 8px',
+                      fontWeight: '500',
+                    }),
+                    dropdownIndicator: () => ({ display: 'none' }),
+                    indicatorsContainer: () => ({ display: 'none' }),
+                  }}
+                  placeholder="фио клиента"
+                  onChange={(e) => setSelectedUser(e.value)}
+                  name="color"
+                  onInputChange={(e) => setSearchText(e)}
+                  options={
+                    booking.selectedDaysAndRooms[0].user?.id && !searchText
+                      ? [...orderBy(users, ['fullName']).map((u) => ({ label: u.fullName, value: u.id })), { label: booking.selectedDaysAndRooms[0].user?.fullName, value: booking.selectedDaysAndRooms[0].user?.id }]
+                      : orderBy(users, ['fullName']).map((u) => ({ label: u.fullName, value: u.id }))
+                  }
+                />
               </label>
               )}
               {!booking.isMultipleRooms && (
@@ -292,11 +343,11 @@ function BookingModal({
             )}
 
             <div className="modal-btns">
-              {!isDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false)}>{booking.isEdit ? 'Принять' : 'Создать'}</button>}
+              {!isDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false, selectedUser)}>{booking.isEdit ? 'Принять' : 'Создать'}</button>}
               {!isDisabled && booking.isEdit && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>{`Удалить ${booking.selectedDaysAndRooms[0].isReserve ? 'резерв' : 'бронь'}`}</button>}
               {!isDisabled && booking.isEdit && booking.selectedDaysAndRooms[0].isReserve && <button className="action-close btn btn_no btn_rounded" onClick={onBookReserve}>Забронировать</button>}
               <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
-              {!isDisabled && !booking.isEdit && !isReservDisabled && !isSmallPart && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true)}>Зарезервировать</button>}
+              {!isDisabled && !booking.isEdit && !isReservDisabled && !isSmallPart && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true, selectedUser)}>Зарезервировать</button>}
             </div>
           </div>
           { isWeekly && (
@@ -333,7 +384,6 @@ BookingModal.propTypes = {
   booking: PropTypes.shape().isRequired,
   onSaveBooking: PropTypes.func.isRequired,
   onCancelBooking: PropTypes.func.isRequired,
-  users: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   rooms: PropTypes.arrayOf(PropTypes.shape()).isRequired,
   locationTimeOptions: PropTypes.arrayOf(PropTypes.string).isRequired,
   onDeleteBooking: PropTypes.func.isRequired,
