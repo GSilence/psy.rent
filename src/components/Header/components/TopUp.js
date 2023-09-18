@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable react/button-has-type */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable jsx-a11y/control-has-associated-label */
@@ -6,6 +7,8 @@
 import React, { useState, useEffect } from 'react';
 import Cookies from 'universal-cookie';
 import PropTypes from 'prop-types';
+import Select from 'react-select';
+import { orderBy } from 'lodash';
 import { editBalanceChange, getLocations, getUsers } from '../../../utils/http';
 
 
@@ -14,22 +17,44 @@ function TopUp({ onClose, onSave }) {
   const [isLoading, setIsLoading] = useState(true);
   const [locations, setLocations] = useState([]);
   const [users, setUsers] = useState([]);
+  const [searchText, setSearchText] = useState('');
+  const [isSearchLoading, setIsSearchLoading] = useState(false);
+  const [selectedUser, setSelectedUser] = useState(null);
 
   useEffect(() => {
-    Promise.all([getLocations(), getUsers({ isActive: true, pageSize: 120 })])
+    Promise.all([getLocations()])
       .then((res) => {
         setLocations(res[0].data);
         setIsLoading(false);
-        setUsers(res[1].data);
       });
   }, []);
 
+  const fetchData = () => {
+    setIsSearchLoading(true);
+    getUsers({ isActive: true, pageSize: 30, searchText })
+      .then((res) => {
+        setIsSearchLoading(false);
+        setUsers(res.data);
+      });
+  };
+
+  useEffect(() => {
+    if (searchText !== '') {
+      const delayDebounceFn = setTimeout(() => {
+        fetchData();
+      }, 2000);
+
+      return () => clearTimeout(delayDebounceFn);
+    }
+    return null;
+  }, [searchText]);
+
   const onSaveModal = () => {
-    const user_id = document.getElementById('topUp-user')?.value || null;
+    const user_id = selectedUser;
     const location_id = document.getElementById('topUp-location')?.value || null;
     const sum = document.getElementById('topUp-sum')?.value || null;
 
-    if (!sum) {
+    if (!sum || !user_id) {
       onClose();
       return;
     }
@@ -61,9 +86,19 @@ function TopUp({ onClose, onSave }) {
           </div>
           <form className="typical-form">
             <label htmlFor="fio" className="typical-form__label typical-form__label_long">
-              <select name="user" className="typical-form__input input-editable" id="topUp-user" disabled={isLoading}>
-                {users.map((u) => <option key={u.id} value={u.id}>{u.fullName}</option>)}
-              </select>
+              <Select
+                className="basic-single"
+                classNamePrefix="select"
+                defaultValue={null}
+                isDisabled={isSearchLoading}
+                isLoading={isSearchLoading}
+                isSearchable
+                placeholder="фио клиента"
+                onChange={(e) => setSelectedUser(e.value)}
+                name="color"
+                onInputChange={(e) => setSearchText(e)}
+                options={orderBy(users, ['fullName']).map((u) => ({ label: u.fullName, value: u.id }))}
+              />
             </label>
             <label htmlFor="sum" className="typical-form__label typical-form__label_long">
               <input className="typical-form__input input-editable" name="sum" type="number" placeholder="Введите сумму" disabled={isLoading} id="topUp-sum" min={0} />
