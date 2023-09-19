@@ -2,7 +2,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable react/button-has-type */
 /* eslint-disable jsx-a11y/control-has-associated-label */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import PropTypes from 'prop-types';
 import dayjs from 'dayjs';
 import Select from 'react-select';
@@ -27,6 +27,7 @@ function BookingModal({
   const [searchText, setSearchText] = useState('');
   const [isSearchLoading, setIsSearchLoading] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const selectRef = useRef(null);
 
   useEffect(async () => {
     setIsClient(getRole()?.value === 'client');
@@ -115,6 +116,7 @@ function BookingModal({
       .then((res) => {
         setIsSearchLoading(false);
         setUsers(res.data);
+        selectRef.current.focus();
       });
   };
 
@@ -259,6 +261,8 @@ function BookingModal({
               <label className="typical-form__label typical-form__label_50">
                 <span>Пользователь</span>
                 <Select
+                  ref={selectRef}
+                  openMenuOnFocus
                   defaultValue={booking.selectedDaysAndRooms[0].user?.id
                     ? { label: booking.selectedDaysAndRooms[0].user?.fullName, value: booking.selectedDaysAndRooms[0].user?.id } : null}
                   isDisabled={isDisabled || isSearchLoading}

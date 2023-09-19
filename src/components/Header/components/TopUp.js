@@ -4,7 +4,7 @@
 /* eslint-disable jsx-a11y/control-has-associated-label */
 /* eslint-disable jsx-a11y/anchor-has-content */
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Cookies from 'universal-cookie';
 import PropTypes from 'prop-types';
 import Select from 'react-select';
@@ -20,6 +20,7 @@ function TopUp({ onClose, onSave }) {
   const [searchText, setSearchText] = useState('');
   const [isSearchLoading, setIsSearchLoading] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const selectRef = useRef(null);
 
   useEffect(() => {
     Promise.all([getLocations()])
@@ -35,6 +36,7 @@ function TopUp({ onClose, onSave }) {
       .then((res) => {
         setIsSearchLoading(false);
         setUsers(res.data);
+        selectRef.current.focus();
       });
   };
 
@@ -87,6 +89,7 @@ function TopUp({ onClose, onSave }) {
           <form className="typical-form">
             <label htmlFor="fio" className="typical-form__label typical-form__label_long">
               <Select
+                ref={selectRef}
                 styles={{
                   control: (baseStyles) => ({
                     ...baseStyles,
@@ -104,6 +107,7 @@ function TopUp({ onClose, onSave }) {
                 placeholder="фио клиента"
                 onChange={(e) => setSelectedUser(e.value)}
                 name="color"
+                openMenuOnFocus
                 onInputChange={(e) => setSearchText(e)}
                 options={orderBy(users, ['fullName']).map((u) => ({ label: u.fullName, value: u.id }))}
               />
