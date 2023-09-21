@@ -114,7 +114,7 @@ function BookingClientPage({
           <div className="calendar-list">
             <ul className="calendar-list__row calendar-list__time" style={{ position: 'relative' }}>
               <li className="calendar-list__cell calendar-list__noborder" />
-              {Array(timeLength).fill(0).map((_, index) => <li key={index} className="calendar-list__cell">{`${(selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index}:00`}</li>) }
+              {Array(timeLength).fill(0).map((_, index) => <li key={index} className="calendar-list__cell calendar-list__nopadding"><span>{`${(selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index}:00`}</span></li>) }
               {isCurrentDate && <CurrentTimeLine time={currentTime} width={selectedLocation.rooms.length * 150 + 110} />}
             </ul>
             {selectedLocation.rooms.map((room) => (
