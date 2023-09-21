@@ -5,16 +5,24 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable react/button-has-type */
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import getRole from '../../utils/getRole';
 import roles from '../../utils/roleOptions';
+import TopUp from '../../components/TopUp/TopUp';
 
 
 function UsersPage({
   paginationCurrent, paginationTotal, onPaginationClick, users, onSelectUser, onSearchByText, selectedRole, onSelectRole, handleKeyDown,
-  onShowUserLogs,
+  onShowUserLogs, onTopUp,
 }) {
+  const [topUpUserId, setTopUpUserId] = useState(null);
+
+  const onSaveTopUp = (obj) => {
+    onTopUp(obj);
+    setTopUpUserId(null);
+  };
+
   return (
     <div className="content">
       <div className="content-wrapper">
@@ -42,7 +50,7 @@ function UsersPage({
                   <div className="profile-list__btns">
                     <div className="profile-list__icon action-common" data-popup-data="jsdata__btn-edit-user" onClick={() => onSelectUser(user)} />
                     <div className="profile-list__statistics" onClick={() => onShowUserLogs(user)} />
-                    <div className="profile-list__top-up action-common" data-popup-data="jsdata__top-up-account" />
+                    <div className="profile-list__top-up action-common" onClick={() => setTopUpUserId(user.id)} />
                   </div>
                 </div>
                 <div className="profile-list__object">
@@ -102,6 +110,8 @@ function UsersPage({
           </div>
         </div>
       </div>
+
+      {topUpUserId && <TopUp onClose={() => setTopUpUserId(null)} onSave={(obj) => onSaveTopUp(obj)} userId={topUpUserId} />}
     </div>
   );
 }
@@ -118,6 +128,7 @@ UsersPage.propTypes = {
   onSelectRole: PropTypes.func.isRequired,
   handleKeyDown: PropTypes.func.isRequired,
   onShowUserLogs: PropTypes.func.isRequired,
+  onTopUp: PropTypes.func.isRequired,
 };
 
 

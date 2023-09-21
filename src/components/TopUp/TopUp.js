@@ -9,11 +9,11 @@ import Cookies from 'universal-cookie';
 import PropTypes from 'prop-types';
 import Select from 'react-select';
 import { orderBy } from 'lodash';
-import { editBalanceChange, getLocations, getUsers } from '../../../utils/http';
+import { editBalanceChange, getLocations, getUsers } from '../../utils/http';
 
 
 const cookies = new Cookies();
-function TopUp({ onClose, onSave }) {
+function TopUp({ onClose, onSave, userId }) {
   const [isLoading, setIsLoading] = useState(true);
   const [locations, setLocations] = useState([]);
   const [users, setUsers] = useState([]);
@@ -52,7 +52,7 @@ function TopUp({ onClose, onSave }) {
   }, [searchText]);
 
   const onSaveModal = () => {
-    const user_id = selectedUser;
+    const user_id = userId || selectedUser;
     const location_id = document.getElementById('topUp-location')?.value || null;
     const sum = document.getElementById('topUp-sum')?.value || null;
 
@@ -73,7 +73,7 @@ function TopUp({ onClose, onSave }) {
       .then(() => {
         setIsLoading(false);
         onClose();
-        onSave();
+        onSave(obj);
       });
   };
 
@@ -87,6 +87,7 @@ function TopUp({ onClose, onSave }) {
             <button className="action-close btn__close" onClick={onClose} />
           </div>
           <form className="typical-form">
+            {!userId && (
             <label htmlFor="fio" className="typical-form__label typical-form__label_long">
               <Select
                 ref={selectRef}
@@ -112,6 +113,7 @@ function TopUp({ onClose, onSave }) {
                 options={orderBy(users, ['fullName']).map((u) => ({ label: u.fullName, value: u.id }))}
               />
             </label>
+            )}
             <label htmlFor="sum" className="typical-form__label typical-form__label_long">
               <input className="typical-form__input input-editable" name="sum" type="number" placeholder="Введите сумму" disabled={isLoading} id="topUp-sum" min={0} />
             </label>
@@ -135,6 +137,11 @@ function TopUp({ onClose, onSave }) {
 TopUp.propTypes = {
   onClose: PropTypes.func.isRequired,
   onSave: PropTypes.func.isRequired,
+  userId: PropTypes.string,
+};
+
+TopUp.defaultProps = {
+  userId: null,
 };
 
 export default TopUp;

@@ -11,7 +11,7 @@ import PropTypes from 'prop-types';
 import { routes } from '../../utils/routes';
 import { logout } from '../../utils/http';
 import getRole from '../../utils/getRole';
-import TopUp from './components/TopUp';
+import TopUp from '../TopUp/TopUp';
 
 
 const cookies = new Cookies();

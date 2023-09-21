@@ -213,6 +213,17 @@ function UsersModule() {
       });
   };
 
+  const onTopUp = (obj) => {
+    setUsers(users.map((u) => (u.id === obj.user_id
+      ? {
+        ...u,
+        balances: u.balances.map((b) => (b.location.id === obj.location_id
+          ? { ...b, sum: parseFloat((b.sum + parseFloat(obj.sum)).toFixed(2)) }
+          : b)),
+      }
+      : u)));
+  };
+
   return (
     <>
       <UsersPage
@@ -226,6 +237,7 @@ function UsersModule() {
         onSelectRole={onSelectRole}
         handleKeyDown={handleKeyDown}
         onShowUserLogs={setIsShowUserLogs}
+        onTopUp={onTopUp}
       />
       {selectedUser && (
       <UserModal
