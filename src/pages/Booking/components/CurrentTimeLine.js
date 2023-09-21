@@ -11,7 +11,7 @@ function CurrentTimeLine({ time, width }) {
       position: 'absolute',
       width: `${width}px`,
       padding: '0px 24px',
-      top: `${((Math.floor(time) - 9) * 80 + 54) + (Number(time.toFixed(2).split('.')[1]) / 60) * 80}px`,
+      top: `${((Math.floor(time) - 10) * 80 + 54) + (Number(time.toFixed(2).split('.')[1]) / 60) * 80}px`,
       zIndex: 10,
     }}
     >

@@ -10,6 +10,7 @@ import dayjs from 'dayjs';
 import monthNames from '../../utils/monthNames';
 import getBookingTypeName from '../../utils/getBookingTypeName';
 import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
+import CurrentTimeLine from './components/CurrentTimeLine';
 
 
 function BookingClientPage({
@@ -21,6 +22,9 @@ function BookingClientPage({
   const isSameYearAndMonth = calendarPicker.year === calendarPicker.selectedDate.year()
   && calendarPicker.month === calendarPicker.selectedDate.month();
   const timeLength = selectedLocation ? selectedLocation.timeTo - selectedLocation.timeFrom : 0;
+
+  const isCurrentDate = dayjs().isSame(calendarPicker.selectedDate, 'D');
+  const currentTime = parseFloat(dayjs().format('HH.mm'));
   return (
     <div className="content content_booking">
       <div className="content-wrapper">
@@ -108,9 +112,10 @@ function BookingClientPage({
         {selectedLocation && (
         <div className="calendar-list__wrapper calendar-list__admin">
           <div className="calendar-list">
-            <ul className="calendar-list__row calendar-list__time">
+            <ul className="calendar-list__row calendar-list__time" style={{ position: 'relative' }}>
               <li className="calendar-list__cell calendar-list__noborder" />
               {Array(timeLength).fill(0).map((_, index) => <li key={index} className="calendar-list__cell">{`${(selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index}:00`}</li>) }
+              {isCurrentDate && <CurrentTimeLine time={currentTime} width={selectedLocation.rooms.length * 150 + 110} />}
             </ul>
             {selectedLocation.rooms.map((room) => (
               <ul className="calendar-list__row calendar-list__office" key={room.id}>
