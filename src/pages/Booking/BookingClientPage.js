@@ -168,7 +168,12 @@ function BookingClientPage({
 
                   if (bookingBusy) {
                     return (
-                      <li className="calendar-list__cell booked" style={bookingUser?.room?.linkedRoomId && bookingUser?.type === 'group' ? { width: '290px', cursor: 'initial' } : { cursor: 'initial' }} key={index} />
+                      <li className="calendar-list__cell booked" style={bookingUser?.room?.linkedRoomId && bookingUser?.type === 'group' ? { width: '290px', cursor: 'initial' } : { cursor: 'initial' }} key={index}>
+                        <div className="slot-adress">
+                          <span>{room?.name}</span>
+                          <span>{`${time}:00`}</span>
+                        </div>
+                      </li>
                     );
                   }
 
