@@ -1,3 +1,4 @@
+/* eslint-disable prefer-destructuring */
 /* eslint-disable no-nested-ternary */
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
@@ -11,6 +12,7 @@ import monthNames from '../../utils/monthNames';
 import getBookingTypeName from '../../utils/getBookingTypeName';
 import userDefaultLogo from '../../assets/images/defaultuserlogo.jpg';
 import CurrentTimeLine from './components/CurrentTimeLine';
+import customLocationsLogicIds from '../../utils/customLocationsLogicIds';
 
 
 function BookingClientPage({
@@ -25,6 +27,7 @@ function BookingClientPage({
 
   const isCurrentDate = dayjs().isSame(calendarPicker.selectedDate, 'D');
   const currentTime = parseFloat(dayjs().format('HH.mm'));
+
   return (
     <div className="content content_booking">
       <div className="content-wrapper">
@@ -100,6 +103,9 @@ function BookingClientPage({
                   <div className="subcontent-menu__title">
                     <h3>{l.name}</h3>
                     <div className="work-time">{`с ${l.timeFrom} до ${l.timeTo}`}</div>
+                    <div className="work-time">{l.address}</div>
+                    <div className="work-time">{l.phone}</div>
+                    <div className="work-time">{l.email}</div>
                     <div className={`balance-user ${l.sum >= 0 ? 'balance_up' : 'balance_down'}`}>{`${l.sum}₽`}</div>
                   </div>
                   <button className="subcontent-menu__action" />
@@ -135,7 +141,7 @@ function BookingClientPage({
 
                   const isDisabled = (!calendarPicker.selectedDate.isAfter(moscowDate) && !moscowDate.isSame(calendarPicker.selectedDate, 'D'))
                    || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour())
-                   || calendarPicker.selectedDate.isAfter(moscowDate.add(28, 'd'));
+                   || customLocationsLogicIds.includes(selectedLocation.id) ? calendarPicker.selectedDate.isAfter(moscowDate.add(14, 'd')) : calendarPicker.selectedDate.isAfter(moscowDate.add(28, 'd'));
 
                   const bookingUser = userBookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
                   if (bookingUser) {

@@ -814,12 +814,12 @@ function BookingModule() {
         booking={selectedBooking}
         onSaveBooking={onSaveBooking}
         onCancelBooking={onCancelBooking}
-        // users={users}
         rooms={rooms}
         locationTimeOptions={locationTimeOptions}
         onDeleteBooking={onDeleteBooking}
         getEmptySlots={getEmptySlots}
         onBookReserve={onBookReserve}
+        selectedLocation={selectedLocation}
       />
       )}
       {isLoading && <Loader />}

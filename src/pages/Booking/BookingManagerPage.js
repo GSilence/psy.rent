@@ -101,6 +101,9 @@ function BookingManagerPage({
                   <div className="subcontent-menu__title">
                     <h3>{l.name}</h3>
                     <div className="work-time">{`с ${l.timeFrom} до ${l.timeTo}`}</div>
+                    <div className="work-time">{l.address}</div>
+                    <div className="work-time">{l.phone}</div>
+                    <div className="work-time">{l.email}</div>
                   </div>
                   <button className="subcontent-menu__action" />
                 </div>
