@@ -138,7 +138,7 @@ function BookingManagerPage({
                   if (booking) {
                     if (booking.isReserve) {
                       return (
-                        <li style={{ zIndex: 2 }} className="calendar-list__cell" key={index} title={booking.comment}>
+                        <li style={{ zIndex: 2 }} className={`calendar-list__cell ${isShowComments ? 'comment-active' : ''}`} key={index} title={booking.comment}>
                           <div style={booking?.room?.linkedRoomId && booking?.type === 'group' ? { width: '290px', marginLeft: '-150px' } : {}} className="order-active order_reserv" onClick={() => onSelectBooking(booking)}>
                             <span className="order-title">{booking.dateEnd ? booking.type === 'group' ? 'Резерв еженед. группа' : 'Резерв еженед. кабинет' : booking.type === 'group' ? 'Резерв группа' : 'Резерв кабинет'}</span>
                             <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
@@ -152,7 +152,7 @@ function BookingManagerPage({
                       );
                     }
                     return (
-                      <li style={{ zIndex: 2 }} className="calendar-list__cell" key={index} title={booking.comment}>
+                      <li style={{ zIndex: 2 }} className={`calendar-list__cell ${isShowComments ? 'comment-active' : ''}`} key={index} title={booking.comment}>
                         <div style={booking?.room?.linkedRoomId && booking?.type === 'group' ? { width: '290px', marginLeft: '-150px' } : {}} className={`order-active order_${booking.type === 'group' ? 'group' : booking.dateEnd ? 'regular' : 'normal'} ${booking.isWasRegular ? 'order_alone' : ''}`} onClick={() => onSelectBooking(booking)}>
                           <span>{booking.user?.shortName}</span>
                           <span className="order-title">{`${getBookingTypeName(booking.type, !!booking.dateEnd)} (${booking.cost}₽)`}</span>
