@@ -2587,6 +2587,9 @@ table {
   line-height: 24px;
   color: #fff;
 }
+.calendar-list__cell.comment-active {
+  height: 120px;
+}
 .calendar-list__comment {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -2601,12 +2604,13 @@ table {
       -ms-flex-pack: end;
           justify-content: end;
   position: absolute;
-  bottom: 4px;
+  top: 24px;
   left: 4px;
   width: calc(100% - 8px);
   text-align: center;
-  font-size: 0.875em;
-  background-color: rgba(0, 0, 0, 0.3);
+  font-size: 1em;
+  line-height: 1.2;
+  background-color: rgba(0, 0, 0, 0.5);
   color: rgba(255, 255, 255, 0.7);
   padding: 4px;
   border-radius: 4px;
