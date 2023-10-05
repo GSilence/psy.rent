@@ -141,7 +141,7 @@ function BookingClientPage({
 
                   const isDisabled = (!calendarPicker.selectedDate.isAfter(moscowDate) && !moscowDate.isSame(calendarPicker.selectedDate, 'D'))
                    || (moscowDate.isSame(calendarPicker.selectedDate, 'D') && selectedLocation.timeFrom + index <= moscowDate.hour())
-                   || customLocationsLogicIds.includes(selectedLocation.id) ? calendarPicker.selectedDate.isAfter(moscowDate.add(14, 'd')) : calendarPicker.selectedDate.isAfter(moscowDate.add(28, 'd'));
+                   || (customLocationsLogicIds.includes(selectedLocation.id) ? (calendarPicker.selectedDate.isAfter(moscowDate.add(14, 'd')) || room.type === 'auditorium') : calendarPicker.selectedDate.isAfter(moscowDate.add(28, 'd')));
 
                   const bookingUser = userBookings.find((b) => b.room?.id === room.id && b.time === `${time}:00`);
                   if (bookingUser) {

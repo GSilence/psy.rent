@@ -15,6 +15,7 @@ import getNewId from '../../utils/getNewId';
 import Notification from '../../components/Notification/Notification';
 import BookingAlternativesModal from './components/BookingAlternativesModal';
 import getRole from '../../utils/getRole';
+import customLocationsLogicIds from '../../utils/customLocationsLogicIds';
 
 
 const cookies = new Cookies();
@@ -766,6 +767,9 @@ function BookingModule() {
     } else {
       rooms = selectedLocation.rooms;
     }
+  }
+  if (selectedLocation && customLocationsLogicIds.includes(selectedLocation.id) && isClient) {
+    rooms = rooms.filter((r) => r.type !== 'auditorium');
   }
 
   return (

@@ -170,7 +170,7 @@ function BookingManagerPage({
                   }
                   if (picked) {
                     return (
-                      <li className="calendar-list__cell pick" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index}>
+                      <li className={`calendar-list__cell pick ${isShowComments ? 'comment-active' : ''}`} onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index}>
                         <div className="slot-adress">
                           <span>{room?.name}</span>
                           <span>{`${time}:00`}</span>
@@ -179,7 +179,7 @@ function BookingManagerPage({
                     );
                   }
                   return (
-                    <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index}>
+                    <li className={`calendar-list__cell empty ${isShowComments ? 'comment-active' : ''}`} onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index}>
                       <div className="slot-adress">
                         <span>{room?.name}</span>
                         <span>{`${time}:00`}</span>
