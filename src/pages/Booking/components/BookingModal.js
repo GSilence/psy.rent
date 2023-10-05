@@ -87,6 +87,15 @@ function BookingModal({
   const onChangeRoom = (roomId) => {
     setBookingRoomId(roomId);
     getEmptySlots(bookingDate, roomId, booking.time);
+    const newCosts = [];
+    const weekDay = booking.date.day().toString();
+    const isAuditorium = booking.selectedDaysAndRooms.length === 1 ? booking.selectedDaysAndRooms[0].room.type !== 'room' : booking.isAllAuditorium;
+    booking.selectedDaysAndRooms.forEach((b) => {
+      const setCost = rooms.find((r) => r.id === roomId).roomCosts.filter((r) => r.isAuditoriumRoom === isAuditorium)
+        .find((r) => (Number(b.time.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && (r.weekDay === weekDay || (r.weekDay === '6' && weekDay === '0')))?.cost;
+      newCosts.push({ id: b.id, cost: setCost });
+    });
+    setCosts(newCosts);
   };
 
   const onChangeDate = (date) => {
