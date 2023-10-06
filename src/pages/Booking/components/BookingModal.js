@@ -98,6 +98,18 @@ function BookingModal({
     setCosts(newCosts);
   };
 
+  const onChangeTime = (newTime) => {
+    const newCosts = [];
+    const weekDay = booking.date.day().toString();
+    const isAuditorium = booking.selectedDaysAndRooms.length === 1 ? booking.selectedDaysAndRooms[0].room.type !== 'room' : booking.isAllAuditorium;
+    booking.selectedDaysAndRooms.forEach((b) => {
+      const setCost = rooms.find((r) => r.id === bookingRoomId).roomCosts.filter((r) => r.isAuditoriumRoom === isAuditorium)
+        .find((r) => (Number(newTime.split(':')[0]) <= 17 ? r.time === '17:00' : r.time === '18:00') && (r.weekDay === weekDay || (r.weekDay === '6' && weekDay === '0')))?.cost;
+      newCosts.push({ id: b.id, cost: setCost });
+    });
+    setCosts(newCosts);
+  };
+
   const onChangeDate = (date) => {
     setBookingDate(date);
     getEmptySlots(date, bookingRoomId, booking.time);
@@ -247,7 +259,7 @@ function BookingModal({
             </label>
             <label className="typical-form__label typical-form__label_50">
               <span>Время</span>
-              <select className="typical-form__input input-editable" id={`form-time-${booking.selectedDaysAndRooms[0].id}`} disabled={isDisabled} defaultValue={booking.selectedDaysAndRooms[0].time}>
+              <select className="typical-form__input input-editable" id={`form-time-${booking.selectedDaysAndRooms[0].id}`} disabled={isDisabled} defaultValue={booking.selectedDaysAndRooms[0].time} onChange={(e) => onChangeTime(e.target.value)}>
                 {locationTimeOptions.map((u) => <option key={u} value={u.split('-')[0]}>{u}</option>)}
               </select>
             </label>

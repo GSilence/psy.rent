@@ -42,9 +42,9 @@ function LoginModule({ history }) {
     auth({ email, password: md5(password), createDate: dayjs().format('YYYY-MM-DD') })
       .then((rsp) => {
         if (rsp.code === 'success') {
-          cookies.set('token', rsp.token, { maxAge: 60 * 60 * 24 });
-          cookies.set('userId', rsp.userId, { maxAge: 60 * 60 * 24 });
-          cookies.set('role', rsp.role, { maxAge: 60 * 60 * 24 });
+          cookies.set('token', rsp.token, { maxAge: 60 * 60 * 24 * 30 });
+          cookies.set('userId', rsp.userId, { maxAge: 60 * 60 * 24 * 30 });
+          cookies.set('role', rsp.role, { maxAge: 60 * 60 * 24 * 30 });
           history.push({
             pathname: routes.profile,
             state: { isLogin: true },
