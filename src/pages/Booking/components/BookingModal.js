@@ -178,6 +178,10 @@ function BookingModal({
     }
   }
 
+  const isAllowChangeType = !booking.isEdit && booking.isAuditorium
+  && (!booking.isMultipleRooms || (booking.isMultipleRooms && booking.isAllAuditorium))
+   && !(customLocationsLogicIds.includes(selectedLocation.id) && isClient);
+
   return (
     <>
       <div className="shadow active" />
@@ -189,7 +193,7 @@ function BookingModal({
               <button className="action-close btn__close" onClick={onCancelBooking} />
             </div>
 
-            {!booking.isEdit && booking.isAuditorium && (!booking.isMultipleRooms || (booking.isMultipleRooms && booking.isAllAuditorium)) && (
+            {isAllowChangeType && (
             <div className="typical-form__2row typical-form__switch">
               <label className="typical-form__label typical-form__label_50">
                 <span>Вид бронирования</span>
