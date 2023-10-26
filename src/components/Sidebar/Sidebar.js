@@ -21,6 +21,7 @@ function Sidebar({ history }) {
       { route: routes.calendar, name: 'Бронирования' },
       { route: routes.logs, name: 'История' },
       { route: routes.support, name: 'Поддержка' },
+      { route: routes.rules, name: 'Правила' },
     ];
   }
   if (getRole()?.value === 'manager' || getRole()?.value === 'admin') {

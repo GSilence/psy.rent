@@ -10,6 +10,7 @@ export const routes = {
   support: '/support',
   password: '/password',
   activation: '/activation',
+  rules: '/rules',
 };
 
 

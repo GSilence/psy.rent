@@ -20,6 +20,7 @@ import UsersModule from './pages/Users/UsersModule';
 import LoginModule from './pages/Login/LoginModule';
 import ActivationModule from './pages/Activation/ActivationModule';
 import PasswordModule from './pages/Password/PasswordModule';
+import RulesModule from './pages/Rules/RulesModule';
 
 
 require('dayjs/locale/ru');
@@ -41,6 +42,7 @@ export default function App() {
             <PrivateRoute path={routes.logs}><LogsModule /></PrivateRoute>
             <PrivateRoute path={routes.payment}><PaymentModule /></PrivateRoute>
             <PrivateRoute path={routes.support}><SupportModule /></PrivateRoute>
+            <PrivateRoute path={routes.rules}><RulesModule /></PrivateRoute>
             <PrivateRoute path={routes.users}><UsersModule /></PrivateRoute>
             <Route path={routes.activation} component={ActivationModule} />
             <Route path={routes.password} component={PasswordModule} />
