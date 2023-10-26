@@ -39,7 +39,10 @@ function BookingModal({
       setSelectedUser(booking.selectedDaysAndRooms[0].user?.id);
     }
 
-    const isAuditorium = booking.selectedDaysAndRooms.length === 1 ? booking.selectedDaysAndRooms[0].room.type !== 'room' : booking.isAllAuditorium;
+    let isAuditorium = booking.selectedDaysAndRooms.length === 1 ? booking.selectedDaysAndRooms[0].room.type !== 'room' : booking.isAllAuditorium;
+    if (customLocationsLogicIds.includes(selectedLocation.id) && isClient) {
+      isAuditorium = false;
+    }
     const weekDay = booking.date.day().toString();
     const newCosts = [];
     booking.selectedDaysAndRooms.forEach((b) => {
