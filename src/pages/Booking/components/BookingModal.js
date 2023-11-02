@@ -158,14 +158,14 @@ function BookingModal({
   }, [searchText]);
 
   const moscowDate = dayjs().add(new Date().getTimezoneOffset(), 'minute').add(3, 'h');
-  const isSmallPart = booking.selectedDaysAndRooms[0].room.linkedRoomId && !booking.selectedDaysAndRooms[0].room.isMain;
+  // const isSmallPart = booking.selectedDaysAndRooms[0].room.linkedRoomId && !booking.selectedDaysAndRooms[0].room.isMain;
   let isDisabled = false;
-  let isReservDisabled = false;
+  // let isReservDisabled = false;
   if (isClient) {
     isDisabled = moscowDate.startOf('d').isAfter(booking.date.startOf('d')) || (moscowDate.isSame(booking.date, 'd') && Number(booking.selectedDaysAndRooms[0].time.split(':')[0]) <= moscowDate.hour());
-    isReservDisabled = moscowDate.startOf('d').add(isRoom ? 8 : 31, 'd').isAfter(booking.date.startOf('d'));
+    // isReservDisabled = moscowDate.startOf('d').add(isRoom ? 8 : 31, 'd').isAfter(booking.date.startOf('d'));
   } else {
-    isReservDisabled = booking.date.startOf('d').isAfter(moscowDate.startOf('d').add(isRoom ? 8 : 31, 'd'));
+    // isReservDisabled = booking.date.startOf('d').isAfter(moscowDate.startOf('d').add(isRoom ? 8 : 31, 'd'));
   }
 
   const isClientNowWeekly = isClient && customLocationsLogicIds.includes(selectedLocation.id);
@@ -393,7 +393,7 @@ function BookingModal({
               {!isDisabled && booking.isEdit && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>{`Удалить ${booking.selectedDaysAndRooms[0].isReserve ? 'резерв' : 'бронь'}`}</button>}
               {!isDisabled && booking.isEdit && booking.selectedDaysAndRooms[0].isReserve && <button className="action-close btn btn_no btn_rounded" onClick={onBookReserve}>Забронировать</button>}
               <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
-              {!isDisabled && !booking.isEdit && !isReservDisabled && !isSmallPart && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true, selectedUser)}>Зарезервировать</button>}
+              {/* {!isDisabled && !booking.isEdit && !isReservDisabled && !isSmallPart && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true, selectedUser)}>Зарезервировать</button>} */}
             </div>
           </div>
           { isWeekly && (
