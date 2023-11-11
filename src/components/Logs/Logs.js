@@ -53,8 +53,8 @@ function Logs({ history, user }) {
         filter = 'finance';
       }
       if (pathname === routes.users) {
-        setSelectedFilter('finance');
-        filter = 'finance';
+        setSelectedFilter('financeAndBooking');
+        filter = 'financeAndBooking';
       }
       const managerLocations = await getLocations();
       newLocations = orderBy(managerLocations.data.filter((l) => l.status === 'active'), 'orderIndex');

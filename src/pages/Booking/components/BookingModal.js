@@ -11,6 +11,7 @@ import { orderBy } from 'lodash';
 import { getWeeklyBookings, getUsers } from '../../../utils/http';
 import getRole from '../../../utils/getRole';
 import customLocationsLogicIds from '../../../utils/customLocationsLogicIds';
+import ConfirmDeleteModal from './ConfirmDeleteModal';
 
 
 function BookingModal({
@@ -30,6 +31,7 @@ function BookingModal({
   const [isSearchLoading, setIsSearchLoading] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const selectRef = useRef(null);
+  const [isShowConfirmDelete, setIsShowConfirmDelete] = useState(false);
 
   useEffect(async () => {
     setIsClient(getRole()?.value === 'client');
@@ -390,7 +392,15 @@ function BookingModal({
 
             <div className="modal-btns">
               {!isDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false, selectedUser)}>{booking.isEdit ? 'Принять' : 'Создать'}</button>}
-              {!isDisabled && booking.isEdit && <button className="action-close btn btn_no btn_rounded" onClick={onDeleteBooking}>{`Удалить ${booking.selectedDaysAndRooms[0].isReserve ? 'резерв' : 'бронь'}`}</button>}
+              {!isDisabled && booking.isEdit
+              && (
+              <button
+                className="action-close btn btn_no btn_rounded"
+                onClick={isClient ? () => setIsShowConfirmDelete(true) : onDeleteBooking}
+              >
+                {`Удалить ${booking.selectedDaysAndRooms[0].isReserve ? 'резерв' : 'бронь'}`}
+              </button>
+              )}
               {!isDisabled && booking.isEdit && booking.selectedDaysAndRooms[0].isReserve && <button className="action-close btn btn_no btn_rounded" onClick={onBookReserve}>Забронировать</button>}
               <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
               {/* {!isDisabled && !booking.isEdit && !isReservDisabled && !isSmallPart && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true, selectedUser)}>Зарезервировать</button>} */}
@@ -422,6 +432,12 @@ function BookingModal({
           )}
         </div>
       </div>
+      {isShowConfirmDelete && (
+      <ConfirmDeleteModal
+        onConfirm={() => { setIsShowConfirmDelete(false); onDeleteBooking(); }}
+        onCancel={() => setIsShowConfirmDelete(false)}
+      />
+      )}
     </>
   );
 }

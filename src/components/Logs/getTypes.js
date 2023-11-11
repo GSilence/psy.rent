@@ -8,6 +8,8 @@ const getTypes = (type) => {
       return 'Удаление брони,Создание брони';
     case 'administration':
       return 'Редактирование здания,Добавление помещения,Редактирование помещения,Добавление здания';
+    case 'financeAndBooking':
+      return 'Изменение баланса,Удаление брони,Создание брони';
     default: return null;
   }
 };
