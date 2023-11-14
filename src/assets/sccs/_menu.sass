@@ -237,8 +237,9 @@
 				background-color: transparent
 		h3
 			font-size: 1.125em
+			line-height: 1.15
 			font-weight: 700
-			margin: 0 0 8px 0
+			margin: 0 0 4px 0
 			@media screen and (max-width: 1000px)
 				font-size: 1em
 		.work-time
@@ -285,7 +286,18 @@
 		@include background("-", 24px, auto, 50%, 50%)
 		@media screen and (max-width: 1580px)
 			left: 28px
-
+// Sub Text in Location Menu
+.full-adress
+	&__loc
+		margin: 0 0 16px 0
+		font-weight: 600
+	&__time
+		margin: 0 0 4px 0
+		font-size: 0.75em
+		line-height: 1.15
+	&__cont
+		font-size: 0.75em
+		line-height: 1.15
 // Pagination
 .pagination
 	+flexible

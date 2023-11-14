@@ -100,10 +100,13 @@ function BookingManagerPage({
                   </div>
                   <div className="subcontent-menu__title">
                     <h3>{l.name}</h3>
-                    <div className="work-time">{`с ${l.timeFrom} до ${l.timeTo}`}</div>
-                    <div className="work-time">{l.address}</div>
-                    <div className="work-time">{l.phone}</div>
-                    <div className="work-time">{l.email}</div>
+                    <div className="full-adress__loc">{l.address}</div>
+                    <div className="full-adress__time">{`С ${l.timeFrom}:00 до ${l.timeTo}:00`}</div>
+                    <div className="full-adress__cont">
+                      {l.phone}
+                      {', '}
+                      {l.email}
+                    </div>
                   </div>
                   <button className="subcontent-menu__action" />
                 </div>
@@ -120,7 +123,7 @@ function BookingManagerPage({
           <div className="calendar-list">
             <ul className="calendar-list__row calendar-list__time" style={{ position: 'relative' }}>
               <li className="calendar-list__cell calendar-list__noborder" />
-              {Array(timeLength).fill(0).map((_, index) => <li key={index} className="calendar-list__cell calendar-list__nopadding"><span>{`${(selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index}:00`}</span></li>) }
+              {Array(timeLength).fill(0).map((_, index) => <li key={index} className={`calendar-list__cell calendar-list__nopadding ${isShowComments ? 'comment-active' : ''}`}><span>{`${(selectedLocation.timeFrom + index).toString().length === 1 ? `0${selectedLocation.timeFrom + index}` : selectedLocation.timeFrom + index}:00`}</span></li>) }
               {isCurrentDate && <CurrentTimeLine time={currentTime} width={selectedLocation.rooms.length * 150 + 110} />}
             </ul>
             {selectedLocation.rooms.map((room) => (

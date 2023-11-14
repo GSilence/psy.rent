@@ -1170,8 +1170,9 @@ table {
 }
 .subcontent-menu__adress h3 {
   font-size: 1.125em;
+  line-height: 1.15;
   font-weight: 700;
-  margin: 0 0 8px 0;
+  margin: 0 0 4px 0;
 }
 @media screen and (max-width: 1000px) {
   .subcontent-menu__adress h3 {
@@ -1247,6 +1248,20 @@ table {
   .subcontent-menu__action {
     left: 28px;
   }
+}
+
+.full-adress__loc {
+  margin: 0 0 16px 0;
+  font-weight: 600;
+}
+.full-adress__time {
+  margin: 0 0 4px 0;
+  font-size: 0.75em;
+  line-height: 1.15;
+}
+.full-adress__cont {
+  font-size: 0.75em;
+  line-height: 1.15;
 }
 
 .pagination {

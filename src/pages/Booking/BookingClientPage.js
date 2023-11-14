@@ -102,10 +102,13 @@ function BookingClientPage({
                   </div>
                   <div className="subcontent-menu__title">
                     <h3>{l.name}</h3>
-                    <div className="work-time">{`с ${l.timeFrom} до ${l.timeTo}`}</div>
-                    <div className="work-time">{l.address}</div>
-                    <div className="work-time">{l.phone}</div>
-                    <div className="work-time">{l.email}</div>
+                    <div className="full-adress__loc">{l.address}</div>
+                    <div className="full-adress__time">{`С ${l.timeFrom}:00 до ${l.timeTo}:00`}</div>
+                    <div className="full-adress__cont">
+                      {l.phone}
+                      {', '}
+                      {l.email}
+                    </div>
                     <div className={`balance-user ${l.sum >= 0 ? 'balance_up' : 'balance_down'}`}>{`${l.sum}₽`}</div>
                   </div>
                   <button className="subcontent-menu__action" />
