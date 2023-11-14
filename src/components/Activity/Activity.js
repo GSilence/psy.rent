@@ -95,11 +95,11 @@ function Activity({
           <div className="history-list__location-1">{activity.locationName}</div>
           <div className="history-list__location-2">{activity.roomName}</div>
         </div>
-        {/* <div className="history-list__time">
-          <span className="history-list__title">Дата и время</span>
+        <div className="history-list__time">
+          <span className="history-list__title">Дата и время брони</span>
           <div className="history-list__time-1">{activity.bookingDateString}</div>
           <div className="history-list__time-2">{activity.bookingTime}</div>
-        </div> */}
+        </div>
         {getRole().value === 'admin' && (
         <div className="history-list__location" style={{ marginLeft: '100px' }}>
           <span className="history-list__title">Пользователь</span>
