@@ -378,8 +378,12 @@ function BookingModule() {
     const clientComment = document.getElementById('form-comment')?.value || null;
     const comment = document.getElementById('form-comment')?.value || null;
     const dateEnd = document.getElementById('form-dateEnd')?.value || null;
-    const isAuditorium = !document.getElementById('form-isAuditorium')?.checked && selectedBooking.isAuditorium;
+    let isAuditorium = !document.getElementById('form-isAuditorium')?.checked && selectedBooking.isAuditorium;
     const moveAll = document.getElementById('form-move')?.checked || null;
+
+    if (customLocationsLogicIds.includes(selectedLocation.id) && isClient) {
+      isAuditorium = false;
+    }
 
     // Обычная бронь, создание/редактирование, зал/кабинет, одно/несколько
     if ((!dateEnd && !moveAll) || (dateEnd && !moveAll && selectedBooking.isEdit)) {
