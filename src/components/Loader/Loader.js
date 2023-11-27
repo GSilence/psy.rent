@@ -2,7 +2,7 @@ import React from 'react';
 import './Loader.css';
 
 
-function Sidebar() {
+function Loader() {
   return (
     <>
       <div className="shadow active" />
@@ -11,5 +11,5 @@ function Sidebar() {
   );
 }
 
-export default Sidebar;
+export default Loader;
 

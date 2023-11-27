@@ -389,7 +389,7 @@ function parseActivity(object) {
   return {
     id: get(object, 'id'),
     type: get(object, 'type'),
-    time: get(object, 'time'),
+    time: get(object, 'time') ? `${Number(get(object, 'time').split(':')[0]) + 3}:${get(object, 'time').split(':')[1]}:${get(object, 'time').split(':')[2]}` : '',
     dateString: get(object, 'dateString'),
     date: get(object, 'date'),
     userName: get(object, 'userName'),
@@ -468,6 +468,8 @@ function parseBookingInput(object) {
     dateString: get(object, 'dateString', null),
     existingLinkedBookingId: get(object, 'existingLinkedBooking_id.id', null),
     existingLinkedBookingType: get(object, 'existingLinkedBooking_id.type', null),
+    errorText: get(object, 'errorText'),
+    isDone: get(object, 'isDone', null),
   };
 }
 
@@ -501,5 +503,13 @@ export function editBalanceChange(values) {
   return api
     .structure('balanceChange')
     .sendData('editBalanceChange', values)
+    .catch(handleError);
+}
+
+export function getBookingInputStatus(searchData) {
+  return api
+    .structure('bookingInput')
+    .getData('getBookingInputStatus', searchData)
+    .then((resp) => parseBookingInput(get(resp, 'payload[0]', {})))
     .catch(handleError);
 }
