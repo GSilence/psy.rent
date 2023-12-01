@@ -390,6 +390,8 @@ function BookingModal({
             </label>
             )}
 
+            {isClient && <div className="typical-form__note">Просим вас обратить внимание, что с 1 января 2024 года будет повышение цен</div>}
+
             <div className="modal-btns">
               {!isDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false, selectedUser)}>{booking.isEdit ? 'Принять' : 'Создать'}</button>}
               {!isDisabled && booking.isEdit
