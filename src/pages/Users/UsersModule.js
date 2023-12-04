@@ -105,6 +105,7 @@ function UsersModule() {
               sum: 0,
               discountPercent: 0,
               discountFixed: 0,
+              minSum: -3000,
               location: {
                 id: l.id,
                 name: l.name,
