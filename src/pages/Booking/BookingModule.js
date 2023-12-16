@@ -63,7 +63,7 @@ function BookingModule() {
   };
 
   useEffect(async () => {
-    const client = getRole()?.value === 'client';
+    const client = getRole()?.value === 'client' || getRole()?.value === 'trainer';
     const respLocations = await getLocations();
     let userBalances = [];
     if (client) {

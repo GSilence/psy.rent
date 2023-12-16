@@ -125,13 +125,13 @@ function Activity({
           <span className="history-list__title">Сумма</span>
           <div className="history-list__time-1">{activity.sum}</div>
         </div>
-        {getRole().value !== 'client' && (
+        {getRole().value !== 'client' && !getRole().value !== 'trainer' && (
         <div className="history-list__location" style={{ marginLeft: '100px' }}>
           <span className="history-list__title">Кто поменял</span>
           <div className="history-list__location-1">{activity.author?.id ? `${activity.author.lastName} ${activity.author.firstName}` : ''}</div>
         </div>
         )}
-        {getRole().value !== 'client' && (
+        {getRole().value !== 'client' && getRole().value !== 'trainer' && (
         <div className="history-list__location" style={{ marginLeft: '100px' }}>
           <span className="history-list__title">Кому поменял</span>
           <div className="history-list__location-1">{activity.user?.id ? `${activity.user.lastName} ${activity.user.firstName}` : ''}</div>

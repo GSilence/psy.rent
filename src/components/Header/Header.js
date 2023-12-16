@@ -31,7 +31,7 @@ function Header({ history }) {
   };
 
   let routeName = '';
-  if (getRole()?.value === 'client') {
+  if (getRole()?.value === 'client' || getRole()?.value === 'trainer') {
     routeName = [
       { route: routes.profile, name: 'Профиль' },
       { route: routes.calendar, name: 'Бронирования' },

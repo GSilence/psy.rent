@@ -61,7 +61,7 @@ function Logs({ history, user }) {
     }
 
     // логи для клиентов
-    if (getRole().value === 'client') {
+    if (getRole().value === 'client' || getRole().value === 'trainer') {
       const clientLocations = await getUserBalance();
       newLocations = orderBy(clientLocations.data.filter((l) => l.location.status === 'active').map((l) => ({ ...l.location, ...l })), 'orderIndex');
     }

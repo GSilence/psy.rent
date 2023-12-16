@@ -12,6 +12,7 @@ import { getWeeklyBookings, getUsers } from '../../../utils/http';
 import getRole from '../../../utils/getRole';
 import customLocationsLogicIds from '../../../utils/customLocationsLogicIds';
 import ConfirmDeleteModal from './ConfirmDeleteModal';
+import customLocationCosts from './customLocationCosts';
 
 
 function BookingModal({
@@ -34,7 +35,7 @@ function BookingModal({
   const [isShowConfirmDelete, setIsShowConfirmDelete] = useState(false);
 
   useEffect(async () => {
-    setIsClient(getRole()?.value === 'client');
+    setIsClient(getRole()?.value === 'client' || getRole()?.value === 'trainer');
     setBookingRoomId(booking.selectedDaysAndRooms[0].room.id);
 
     if (booking.selectedDaysAndRooms[0].user?.id) {
@@ -186,6 +187,14 @@ function BookingModal({
   const isAllowChangeType = !booking.isEdit && booking.isAuditorium
   && (!booking.isMultipleRooms || (booking.isMultipleRooms && booking.isAllAuditorium))
    && !(customLocationsLogicIds.includes(selectedLocation.id) && isClient);
+
+  let customTrainerPrice = null;
+  if (getRole()?.value === 'trainer') {
+    const customTrainerPriceObj = customLocationCosts.find((p) => p.locationId === selectedLocation.id);
+    if (customTrainerPriceObj) {
+      customTrainerPrice = booking.isAuditorium ? customTrainerPriceObj.auditoriumCost : customTrainerPriceObj.roomCost;
+    }
+  }
 
   return (
     <>
@@ -344,7 +353,7 @@ function BookingModal({
                   min={0}
                   disabled={isClient ? true : isDisabled}
                   id={`form-cost-${booking.selectedDaysAndRooms[0].id}`}
-                  value={costs.find((c) => c.id === booking.selectedDaysAndRooms[0].id)?.cost}
+                  value={customTrainerPrice || costs.find((c) => c.id === booking.selectedDaysAndRooms[0].id)?.cost}
                   onChange={(e) => onChangePrice(e.target.value, booking.selectedDaysAndRooms[0].id)}
                 />
               </label>

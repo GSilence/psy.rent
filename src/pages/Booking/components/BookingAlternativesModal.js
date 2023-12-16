@@ -122,7 +122,7 @@ function BookingAlternativesModal({
                       id={`bookingAlternativesModal-cost-${id}`}
                       value={bo.cost}
                       onChange={(e) => onChangeCost(e.target.value, id)}
-                      disabled={getRole()?.value === 'client'}
+                      disabled={getRole()?.value === 'client' || getRole()?.value === 'trainer'}
                     />
                   </label>
                   )}

@@ -27,7 +27,7 @@ function ProfileModule({ history }) {
       window.history.replaceState({}, null);
       window.location.reload();
     } else {
-      if (getRole().value === 'client') {
+      if (getRole().value === 'client' || getRole().value === 'trainer') {
         Promise.all([getUser(), getFutureUserBookings(), getUserBalance()])
           .then((res) => {
             const futureBookings = res[1]?.data || [];
@@ -87,7 +87,7 @@ function ProfileModule({ history }) {
 
   return (
     <>
-      {getRole().value === 'client' && (
+      {(getRole().value === 'client' || getRole().value === 'trainer') && (
       <ProfilePageClient
         user={user}
         onEdit={onEdit}
