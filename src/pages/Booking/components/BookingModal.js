@@ -31,15 +31,44 @@ function BookingModal({
   const [searchText, setSearchText] = useState('');
   const [isSearchLoading, setIsSearchLoading] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [selectedUserRole, setSelectedUserRole] = useState(null);
   const selectRef = useRef(null);
   const [isShowConfirmDelete, setIsShowConfirmDelete] = useState(false);
   const [customTrainerPriceArray, setCustomTrainerPriceArray] = useState([]);
+
+  const getCustomTrainerPrices = (isAuditorium, newTime, newRoomId) => {
+    const customTrainerPrice = [];
+    const customTrainerPriceObj = customLocationCosts.find((p) => p.locationId === selectedLocation.id);
+    if (customTrainerPriceObj) {
+      booking.selectedDaysAndRooms.forEach((b) => {
+        const newRoomType = rooms.find((r) => r.id === newRoomId)?.type;
+        let isAudit = isAuditorium;
+        if (isAuditorium === null || isAuditorium === undefined) {
+          isAudit = b.room.type === 'auditorium';
+        }
+        if (newRoomType) {
+          isAudit = newRoomType === 'auditorium';
+        }
+        const before18 = Number((newTime || b.time).split(':')[0]) <= 17;
+        let cost = 0;
+        if (isAudit) {
+          cost = before18 ? customTrainerPriceObj.auditoriumCostBefore18 : customTrainerPriceObj.auditoriumCostAfter18;
+        }
+        if (!isAudit) {
+          cost = before18 ? customTrainerPriceObj.roomCostBefore18 : customTrainerPriceObj.roomCostAfter18;
+        }
+        customTrainerPrice.push({ id: b.id, cost });
+      });
+    }
+    return customTrainerPrice;
+  };
 
   useEffect(async () => {
     setIsClient(getRole()?.value === 'client' || getRole()?.value === 'trainer');
     setBookingRoomId(booking.selectedDaysAndRooms[0].room.id);
 
     if (booking.selectedDaysAndRooms[0].user?.id) {
+      setSelectedUserRole(booking.selectedDaysAndRooms[0].user?.role);
       setSelectedUser(booking.selectedDaysAndRooms[0].user?.id);
     }
 
@@ -56,26 +85,9 @@ function BookingModal({
       newCosts.push({ id: b.id, cost: setCost });
     });
     setCosts(newCosts);
-
-    const customTrainerPrice = [];
     if (getRole()?.value === 'trainer') {
-      const customTrainerPriceObj = customLocationCosts.find((p) => p.locationId === selectedLocation.id);
-      if (customTrainerPriceObj) {
-        booking.selectedDaysAndRooms.forEach((b) => {
-          const isAudit = b.room.type === 'auditorium';
-          const before18 = Number(b.time.split(':')[0]) <= 17;
-          let cost = 0;
-          if (isAudit) {
-            cost = before18 ? customTrainerPriceObj.auditoriumCostBefore18 : customTrainerPriceObj.auditoriumCostAfter18;
-          }
-          if (!isAudit) {
-            cost = before18 ? customTrainerPriceObj.roomCostBefore18 : customTrainerPriceObj.roomCostAfter18;
-          }
-          customTrainerPrice.push({ id: b.id, cost });
-        });
-      }
+      setCustomTrainerPriceArray(getCustomTrainerPrices());
     }
-    setCustomTrainerPriceArray(customTrainerPrice);
 
     const weekly = booking.isEdit && booking.selectedDaysAndRooms[0].dateEnd;
     setIsWeekly(weekly);
@@ -123,6 +135,9 @@ function BookingModal({
       newCosts.push({ id: b.id, cost: setCost });
     });
     setCosts(newCosts);
+    if (getRole()?.value === 'trainer' || (selectedUser && getRole(users.find((u) => u.id === selectedUser)?.role || selectedUserRole)?.value === 'trainer')) {
+      setCustomTrainerPriceArray(getCustomTrainerPrices(null, null, roomId));
+    }
   };
 
   const onChangeTime = (newTime) => {
@@ -135,6 +150,9 @@ function BookingModal({
       newCosts.push({ id: b.id, cost: setCost });
     });
     setCosts(newCosts);
+    if (getRole()?.value === 'trainer' || (selectedUser && getRole(users.find((u) => u.id === selectedUser)?.role || selectedUserRole)?.value === 'trainer')) {
+      setCustomTrainerPriceArray(getCustomTrainerPrices(null, newTime));
+    }
   };
 
   const onChangeDate = (date) => {
@@ -154,26 +172,9 @@ function BookingModal({
       newCosts.push({ id: b.id, cost: setCost });
     });
     setCosts(newCosts);
-
-    const customTrainerPrice = [];
-    if (getRole()?.value === 'trainer') {
-      const customTrainerPriceObj = customLocationCosts.find((p) => p.locationId === selectedLocation.id);
-      if (customTrainerPriceObj) {
-        booking.selectedDaysAndRooms.forEach((b) => {
-          const isAudit = isAuditorium;
-          const before18 = Number(b.time.split(':')[0]) <= 17;
-          let cost = 0;
-          if (isAudit) {
-            cost = before18 ? customTrainerPriceObj.auditoriumCostBefore18 : customTrainerPriceObj.auditoriumCostAfter18;
-          }
-          if (!isAudit) {
-            cost = before18 ? customTrainerPriceObj.roomCostBefore18 : customTrainerPriceObj.roomCostAfter18;
-          }
-          customTrainerPrice.push({ id: b.id, cost });
-        });
-      }
+    if (getRole()?.value === 'trainer' || (selectedUser && getRole(users.find((u) => u.id === selectedUser)?.role)?.value === 'trainer')) {
+      setCustomTrainerPriceArray(getCustomTrainerPrices(isAuditorium));
     }
-    setCustomTrainerPriceArray(customTrainerPrice);
   };
 
   const onChangePrice = (newCost, id) => {
@@ -228,6 +229,13 @@ function BookingModal({
   const isAllowChangeType = !booking.isEdit && booking.isAuditorium
   && (!booking.isMultipleRooms || (booking.isMultipleRooms && booking.isAllAuditorium))
    && !(customLocationsLogicIds.includes(selectedLocation.id) && isClient);
+
+  const onChangeUser = (newUser) => {
+    setSelectedUser(newUser);
+    if (getRole(users.find((u) => u.id === newUser)?.role)?.value === 'trainer') {
+      setCustomTrainerPriceArray(getCustomTrainerPrices());
+    }
+  };
 
   return (
     <>
@@ -365,7 +373,7 @@ function BookingModal({
                     indicatorsContainer: () => ({ display: 'none' }),
                   }}
                   placeholder="фио клиента"
-                  onChange={(e) => setSelectedUser(e.value)}
+                  onChange={(e) => onChangeUser(e.value)}
                   name="color"
                   onInputChange={(e) => setSearchText(e)}
                   options={
