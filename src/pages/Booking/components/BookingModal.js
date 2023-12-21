@@ -33,6 +33,7 @@ function BookingModal({
   const [selectedUser, setSelectedUser] = useState(null);
   const selectRef = useRef(null);
   const [isShowConfirmDelete, setIsShowConfirmDelete] = useState(false);
+  const [customTrainerPriceArray, setCustomTrainerPriceArray] = useState([]);
 
   useEffect(async () => {
     setIsClient(getRole()?.value === 'client' || getRole()?.value === 'trainer');
@@ -55,6 +56,26 @@ function BookingModal({
       newCosts.push({ id: b.id, cost: setCost });
     });
     setCosts(newCosts);
+
+    const customTrainerPrice = [];
+    if (getRole()?.value === 'trainer') {
+      const customTrainerPriceObj = customLocationCosts.find((p) => p.locationId === selectedLocation.id);
+      if (customTrainerPriceObj) {
+        booking.selectedDaysAndRooms.forEach((b) => {
+          const isAudit = b.room.type === 'auditorium';
+          const before18 = Number(b.time.split(':')[0]) <= 17;
+          let cost = 0;
+          if (isAudit) {
+            cost = before18 ? customTrainerPriceObj.auditoriumCostBefore18 : customTrainerPriceObj.auditoriumCostAfter18;
+          }
+          if (!isAudit) {
+            cost = before18 ? customTrainerPriceObj.roomCostBefore18 : customTrainerPriceObj.roomCostAfter18;
+          }
+          customTrainerPrice.push({ id: b.id, cost });
+        });
+      }
+    }
+    setCustomTrainerPriceArray(customTrainerPrice);
 
     const weekly = booking.isEdit && booking.selectedDaysAndRooms[0].dateEnd;
     setIsWeekly(weekly);
@@ -133,6 +154,26 @@ function BookingModal({
       newCosts.push({ id: b.id, cost: setCost });
     });
     setCosts(newCosts);
+
+    const customTrainerPrice = [];
+    if (getRole()?.value === 'trainer') {
+      const customTrainerPriceObj = customLocationCosts.find((p) => p.locationId === selectedLocation.id);
+      if (customTrainerPriceObj) {
+        booking.selectedDaysAndRooms.forEach((b) => {
+          const isAudit = isAuditorium;
+          const before18 = Number(b.time.split(':')[0]) <= 17;
+          let cost = 0;
+          if (isAudit) {
+            cost = before18 ? customTrainerPriceObj.auditoriumCostBefore18 : customTrainerPriceObj.auditoriumCostAfter18;
+          }
+          if (!isAudit) {
+            cost = before18 ? customTrainerPriceObj.roomCostBefore18 : customTrainerPriceObj.roomCostAfter18;
+          }
+          customTrainerPrice.push({ id: b.id, cost });
+        });
+      }
+    }
+    setCustomTrainerPriceArray(customTrainerPrice);
   };
 
   const onChangePrice = (newCost, id) => {
@@ -187,14 +228,6 @@ function BookingModal({
   const isAllowChangeType = !booking.isEdit && booking.isAuditorium
   && (!booking.isMultipleRooms || (booking.isMultipleRooms && booking.isAllAuditorium))
    && !(customLocationsLogicIds.includes(selectedLocation.id) && isClient);
-
-  let customTrainerPrice = null;
-  if (getRole()?.value === 'trainer') {
-    const customTrainerPriceObj = customLocationCosts.find((p) => p.locationId === selectedLocation.id);
-    if (customTrainerPriceObj) {
-      customTrainerPrice = booking.isAuditorium ? customTrainerPriceObj.auditoriumCost : customTrainerPriceObj.roomCost;
-    }
-  }
 
   return (
     <>
@@ -353,7 +386,9 @@ function BookingModal({
                   min={0}
                   disabled={isClient ? true : isDisabled}
                   id={`form-cost-${booking.selectedDaysAndRooms[0].id}`}
-                  value={customTrainerPrice || costs.find((c) => c.id === booking.selectedDaysAndRooms[0].id)?.cost}
+                  value={customTrainerPriceArray.length > 0
+                    ? customTrainerPriceArray.find((c) => c.id === booking.selectedDaysAndRooms[0].id)?.cost
+                    : costs.find((c) => c.id === booking.selectedDaysAndRooms[0].id)?.cost}
                   onChange={(e) => onChangePrice(e.target.value, booking.selectedDaysAndRooms[0].id)}
                 />
               </label>
@@ -382,7 +417,9 @@ function BookingModal({
                       type="number"
                       min={0}
                       id={`form-cost-${obj.id}`}
-                      value={costs.find((c) => c.id === obj.id)?.cost}
+                      value={customTrainerPriceArray.length > 0
+                        ? customTrainerPriceArray.find((c) => c.id === obj.id)?.cost
+                        : costs.find((c) => c.id === obj.id)?.cost}
                       onChange={(e) => onChangePrice(e.target.value, obj.id)}
                       disabled={isClient ? true : isDisabled}
                     />
