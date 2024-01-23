@@ -1,8 +1,8 @@
 const customLocationCosts = [
   {
     locationId: '71627fa3-fc6e-4785-9537-245381d4c347', // МИГИП
-    roomCostBefore18: 350,
-    roomCostAfter18: 450,
+    roomCostBefore18: 400,
+    roomCostAfter18: 500,
     auditoriumCostBefore18: 400,
     auditoriumCostAfter18: 500,
   },
