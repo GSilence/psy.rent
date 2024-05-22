@@ -121,12 +121,19 @@ function Activity({
             {`${activity.dateString} ${activity.time}`}
           </div>
         </div>
-        <div className="history-list__time">
+        <div className="history-list__location">
           <span className="history-list__title">Сумма</span>
-          <div className="history-list__time-1">{activity.sum}</div>
+          <div className="history-list__info-1">{`${activity.sum < 0 ? 'Расход' : 'Пополнение'} ${activity.sum}`}</div>
+          {activity.balanceAfter && activity.balanceBefore && (
+          <div className="history-list__info-2">
+            <span>Баланс:</span>
+            <span style={{ textDecoration: 'line-through', margin: '0px 5px' }}>{activity.balanceBefore}</span>
+            <span>{activity.balanceAfter}</span>
+          </div>
+          )}
         </div>
         {getRole().value !== 'client' && !getRole().value !== 'trainer' && (
-        <div className="history-list__location" style={{ marginLeft: '100px' }}>
+        <div className="history-list__time">
           <span className="history-list__title">Кто поменял</span>
           <div className="history-list__location-1">{activity.author?.id ? `${activity.author.lastName} ${activity.author.firstName}` : ''}</div>
         </div>

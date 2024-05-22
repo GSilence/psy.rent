@@ -406,6 +406,8 @@ function parseActivity(object) {
     newBookingTime: get(object, 'newBookingTime'),
     author: parseUser(get(object, 'author_id', {})),
     user: parseUser(get(object, 'user_id', {})),
+    balanceBefore: get(object, 'balanceBefore'),
+    balanceAfter: get(object, 'balanceAfter'),
   };
 }
 
