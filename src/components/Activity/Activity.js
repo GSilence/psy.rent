@@ -139,9 +139,20 @@ function Activity({
         </div>
         )}
         {getRole().value !== 'client' && getRole().value !== 'trainer' && (
-        <div className="history-list__location" style={{ marginLeft: '100px' }}>
+        <div className="history-list__location" style={{ marginLeft: '100px', width: '15%' }}>
           <span className="history-list__title">Кому поменял</span>
           <div className="history-list__location-1">{activity.user?.id ? `${activity.user.lastName} ${activity.user.firstName}` : ''}</div>
+        </div>
+        )}
+        {getRole().value !== 'client' && !getRole().value !== 'trainer' && (
+        <div className="history-list__location" style={{ marginLeft: '50px', width: '15%' }}>
+          <span className="history-list__title">Бронирование</span>
+          <div className="history-list__info-1">
+            {activity.booking?.roomName}
+          </div>
+          <div className="history-list__info-2">
+            {`${activity.booking?.dateString} ${activity.booking?.time}`}
+          </div>
         </div>
         )}
       </div>

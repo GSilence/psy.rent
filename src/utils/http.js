@@ -408,6 +408,13 @@ function parseActivity(object) {
     user: parseUser(get(object, 'user_id', {})),
     balanceBefore: get(object, 'balanceBefore'),
     balanceAfter: get(object, 'balanceAfter'),
+    booking: {
+      id: get(object, 'booking_id.id'),
+      dateString: get(object, 'booking_id.dateString'),
+      time: get(object, 'booking_id.time'),
+      roomName: get(object, 'booking_id.room_id.name'),
+      locationName: get(object, 'booking_id.room_id.location_id.name'),
+    },
   };
 }
 

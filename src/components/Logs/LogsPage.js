@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 /* eslint-disable jsx-a11y/anchor-has-content */
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
@@ -14,6 +15,7 @@ function LogsPage({
   paginationTotal, paginationCurrent, onChangeFilter, selectedFilter, isUserLogs,
 }) {
   const filters = [{ id: 'system', value: 'Системное' }, { id: 'finance', value: 'Финансы' }, { id: 'booking', value: 'Бронирования' }, { id: 'administration', value: 'Управление' }];
+
   return (
     <div className="content" style={isUserLogs ? { width: '100%' } : {}}>
       <div className="content-wrapper">
@@ -68,9 +70,9 @@ function LogsPage({
 
               {Array(paginationTotal).fill(0).map((_, index) => {
                 if (paginationCurrent === index + 1) {
-                  return <span className="pagination__item active">{index + 1}</span>;
+                  return <span className="pagination__item active" key={index}>{index + 1}</span>;
                 }
-                return <a className="pagination__item" onClick={() => onPaginationClick(index + 1)}>{index + 1}</a>;
+                return <a className="pagination__item" onClick={() => onPaginationClick(index + 1)} key={index}>{index + 1}</a>;
               })}
 
               {paginationCurrent === paginationTotal && <span className="pagination__item pagination__item-next disable" />}
