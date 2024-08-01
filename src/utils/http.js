@@ -264,7 +264,7 @@ export function getBookingsBusy(searchData) {
       if (tableSize > 30) {
         return api
           .structure('booking')
-          .getData('getBookings', { ...searchData, pageSize: tableSize })
+          .getData('getBookingsBusy', { ...searchData, pageSize: tableSize })
           .then((rsp) => ({
             tableSize: get(rsp, 'pageInfo.tableSize', 0),
             data: get(rsp, 'payload', []).map((o) => parseBooking(o)),
@@ -288,7 +288,7 @@ export function getBookingsUser(searchData) {
       if (tableSize > 30) {
         return api
           .structure('booking')
-          .getData('getBookings', { ...searchData, pageSize: tableSize })
+          .getData('getBookingsUser', { ...searchData, pageSize: tableSize })
           .then((rsp) => ({
             tableSize: get(rsp, 'pageInfo.tableSize', 0),
             data: get(rsp, 'payload', []).map((o) => parseBooking(o)),
