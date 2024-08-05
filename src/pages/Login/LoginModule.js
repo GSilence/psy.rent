@@ -45,6 +45,7 @@ function LoginModule({ history }) {
           cookies.set('token', rsp.token, { maxAge: 60 * 60 * 24 * 30 });
           cookies.set('userId', rsp.userId, { maxAge: 60 * 60 * 24 * 30 });
           cookies.set('role', rsp.role, { maxAge: 60 * 60 * 24 * 30 });
+          cookies.set('isInfoViewed', rsp.isInfoViewed, { maxAge: 60 * 60 * 24 * 30 });
           history.push({
             pathname: routes.profile,
             state: { isLogin: true },

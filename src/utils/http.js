@@ -117,6 +117,7 @@ function parseUser(user) {
     balances,
     totalBalance: (balances.map((b) => parseFloat(b.sum)).reduce((a, c) => a + c, 0)).toFixed(0),
     passwordView: get(user, 'passwordView'),
+    isInfoViewed: get(user, 'isInfoViewed', false),
   };
 }
 
@@ -151,6 +152,7 @@ export function auth(values) {
       token: get(resp, 'result[0].token', null),
       userId: get(resp, 'result[0].user_id.id', null),
       role: get(resp, 'result[0].user_id.role[0]', null),
+      isInfoViewed: get(resp, 'result[0].user_id.isInfoViewed', false),
     }))
     .catch(handleError);
 }

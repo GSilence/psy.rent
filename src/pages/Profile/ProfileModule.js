@@ -1,5 +1,8 @@
+/* eslint-disable react/button-has-type */
+/* eslint-disable react/no-unescaped-entities */
 import React, { useState, useEffect } from 'react';
 import { withRouter } from 'react-router';
+import Cookies from 'universal-cookie';
 import PropTypes from 'prop-types';
 import dayjs from 'dayjs';
 import { get, orderBy } from 'lodash';
@@ -10,8 +13,10 @@ import Loader from '../../components/Loader/Loader';
 import {
   getUserBalance, getFutureUserBookings, getUser, editUser, getUserActivity, uploadFile,
 } from '../../utils/http';
+import Rules from '../../components/Rules/Rules';
 
 
+const cookies = new Cookies();
 function ProfileModule({ history }) {
   const [isLoading, setIsLoading] = useState(true);
   const [user, setUser] = useState({});
@@ -19,7 +24,7 @@ function ProfileModule({ history }) {
   const [balance, setBalance] = useState([]);
   const [isEdit, setIsEdit] = useState(false);
   const [activities, setActivities] = useState([]);
-
+  const [isInfoViewed, setIsInfoViewed] = useState(cookies.get('isInfoViewed') === 'true');
 
   useEffect(() => {
     const isLogin = get(history, 'location.state.isLogin', false);
@@ -85,6 +90,14 @@ function ProfileModule({ history }) {
 
   const onRedirect = (route) => history.push(route);
 
+  const onCloseModal = () => {
+    editUser({ id: user.id, isInfoViewed: true })
+      .then(() => {
+        setIsInfoViewed(true);
+        cookies.set('isInfoViewed', 'true', { maxAge: 60 * 60 * 24 * 30 });
+      });
+  };
+
   return (
     <>
       {(getRole().value === 'client' || getRole().value === 'trainer') && (
@@ -106,6 +119,17 @@ function ProfileModule({ history }) {
       />
       )}
       {isLoading && <Loader />}
+      {!isInfoViewed && (
+      <>
+        <div className="shadow active" />
+        <div className="modal-order modal-common show-block" style={{ padding: '20px', overflow: 'scroll' }}>
+          <p style={{ fontWeight: 'bold' }}>Внимание!</p>
+          <p>С 01.08.2024 действуют обновленные правила бронирования кабинетов и залов.</p>
+          <Rules style={{ padding: 0 }} />
+          <button className="action-close btn btn_no btn_rounded" onClick={onCloseModal}>Ознакомлен(а)</button>
+        </div>
+      </>
+      )}
     </>
   );
 }
