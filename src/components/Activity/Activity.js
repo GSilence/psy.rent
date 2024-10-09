@@ -144,7 +144,7 @@ function Activity({
           <div className="history-list__location-1">{activity.user?.id ? `${activity.user.lastName} ${activity.user.firstName}` : ''}</div>
         </div>
         )}
-        {getRole().value !== 'client' && !getRole().value !== 'trainer' && (
+        {getRole().value !== 'client' && !getRole().value !== 'trainer' && activity.booking?.roomName && (
         <div className="history-list__location" style={{ marginLeft: '50px', width: '15%' }}>
           <span className="history-list__title">Бронирование</span>
           <div className="history-list__info-1">

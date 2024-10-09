@@ -115,7 +115,7 @@ function TopUp({ onClose, onSave, userId }) {
             </label>
             )}
             <label htmlFor="sum" className="typical-form__label typical-form__label_long">
-              <input className="typical-form__input input-editable" name="sum" type="number" placeholder="Введите сумму" disabled={isLoading} id="topUp-sum" min={0} />
+              <input className="typical-form__input input-editable" name="sum" type="number" placeholder="Введите сумму" disabled={isLoading} id="topUp-sum" min={0} onWheel={(e) => e.target.blur()} />
             </label>
             <label htmlFor="location" className="typical-form__label typical-form__label_long">
               <select name="user" className="typical-form__input input-editable" id="topUp-location" disabled={isLoading}>
