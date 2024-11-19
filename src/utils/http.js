@@ -388,11 +388,13 @@ function parseActivity(object) {
   if (!get(object, 'id')) {
     return null;
   }
+  const activityDate = dayjs(`${object.dateString.split('.')[1]}.${object.dateString.split('.')[0]}.${object.dateString.split('.')[2]} ${object.time}`).add(3, 'h');
+
   return {
     id: get(object, 'id'),
     type: get(object, 'type'),
-    time: get(object, 'time') ? `${Number(get(object, 'time').split(':')[0]) + 3}:${get(object, 'time').split(':')[1]}:${get(object, 'time').split(':')[2]}` : '',
-    dateString: get(object, 'dateString'),
+    time: activityDate ? activityDate.format('HH:mm:ss') : get(object, 'time'),
+    dateString: activityDate ? activityDate.format('DD.MM.YYYY') : get(object, 'dateString'),
     date: get(object, 'date'),
     userName: get(object, 'userName'),
     comment: get(object, 'comment'),
