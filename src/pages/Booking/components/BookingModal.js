@@ -237,6 +237,13 @@ function BookingModal({
     }
   };
 
+  let totalSum = 0;
+  booking.selectedDaysAndRooms.forEach((obj) => {
+    totalSum += customTrainerPriceArray.length > 0
+      ? customTrainerPriceArray.find((c) => c.id === obj.id)?.cost
+      : costs.find((c) => c.id === obj.id)?.cost;
+  });
+
   return (
     <>
       <div className="shadow active" />
@@ -414,7 +421,7 @@ function BookingModal({
                   </label>
                   <label className="typical-form__label typical-form__label_20" style={{ width: '140px' }}>
                     <span>Время</span>
-                    <input className="typical-form__input" type="text" value={`${obj.time} - ${dayjs(obj.time.trim(), 'HH:mm').add(50, 'minute').format('HH:mm')}`} disabled />
+                    <input className="typical-form__input" type="text" value={`${obj.time} - ${Number(obj.time.split(':')[0]) + 1}:00`} disabled />
                     <input className="typical-form__input" type="hidden" value={obj.time} id={`form-time-${obj.id}`} disabled={isDisabled} />
                   </label>
                   <label className="typical-form__label typical-form__label_20" style={{ width: '124px' }}>
@@ -434,6 +441,7 @@ function BookingModal({
                   </label>
                 </div>
               ))}
+              <div>{totalSum}</div>
             </div>
             )}
 

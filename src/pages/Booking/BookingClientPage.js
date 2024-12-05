@@ -123,9 +123,9 @@ function BookingClientPage({
             <p>{selectedLocation?.address}</p>
           </div>
           <ul className="days-navigation">
-            <li className="days-navigation__left" onClick={() => onSelectDate(-1)} />
-            <li className="days-navigation__today">Сегодня</li>
-            <li className="days-navigation__right" onClick={() => onSelectToday(1)} />
+            <li className="days-navigation__left" onClick={() => onSelectDate(calendarPicker.selectedDate.date() - 1)} />
+            <li className="days-navigation__today">{calendarPicker.selectedDate.date() === dayjs().date() ? 'Сегодня' : calendarPicker.selectedDate.date()}</li>
+            <li className="days-navigation__right" onClick={() => onSelectDate(calendarPicker.selectedDate.date() + 1)} />
           </ul>
         </div>
         {selectedLocation && (
