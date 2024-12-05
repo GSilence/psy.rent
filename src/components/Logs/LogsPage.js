@@ -34,8 +34,8 @@ function LogsPage({
                   </div>
                   <div className="subcontent-menu__title">
                     <h3>{l.address}</h3>
-                    <div className="work-time">{`с ${l.timeFrom} до ${l.timeTo}`}</div>
-                    {l.sum && <div className={`balance-user ${l.sum > 0 ? 'balance_up' : 'balance_down'}`}>{`${l.sum}₽`}</div>}
+                    <div className="work-time">{`с ${l.timeFrom}:00 до ${l.timeTo}:00`}</div>
+                    <div className="subcontent-menu__balance">{l.sum && <div className={`balance-user ${l.sum > 0 ? 'balance_up' : 'balance_down'}`}>{`${l.sum}₽`}</div>}</div>
                   </div>
                   <button className="subcontent-menu__action" />
                 </div>

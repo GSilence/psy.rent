@@ -115,9 +115,16 @@ function BookingManagerPage({
             </div>
           </div>
         </div>
-        <div>
-          <h2 className="h2_common h2_common_nomargin">{selectedLocation?.name}</h2>
-          <span onClick={toggleShowComments} className="show-comment">{isShowComments ? 'скрыть комментарии' : 'показать комментарии'}</span>
+        <div className="title-zone">
+          <div className="title-zone__title">
+            <h2 className="h2_common">{selectedLocation?.name}</h2>
+            <span onClick={toggleShowComments} className="show-comment">{isShowComments ? 'скрыть комментарии' : 'показать комментарии'}</span>
+          </div>
+          <ul className="days-navigation">
+            <li className="days-navigation__left" onClick={() => onSelectDate(-1)} />
+            <li className="days-navigation__today">Сегодня</li>
+            <li className="days-navigation__right" onClick={() => onSelectToday(1)} />
+          </ul>
         </div>
         {selectedLocation && (
         <div className="calendar-list__wrapper calendar-list__admin">
@@ -129,11 +136,19 @@ function BookingManagerPage({
             </ul>
             {selectedLocation.rooms.map((room) => (
               <ul className="calendar-list__row calendar-list__office" key={room.id}>
-                <li className="calendar-list__title">
+                <li className="calendar-list__title calendar-list__title-hidden" onClick={() => onSelectRoom(room)}>
+                  <div className="calendar-list__title-wrap">
+                    <span className="calendar-list__title-name">{room.name}</span>
+                    <span className="calendar-list__title-more">
+                      детали
+                    </span>
+                  </div>
+                </li>
+                <li className="calendar-list__title calendar-list__title_visible">
                   <div className="calendar-list__title-wrap">
                     <span className="calendar-list__title-name">{room.name}</span>
                     <span className="calendar-list__title-more" onClick={() => onSelectRoom(room)}>
-                      описание
+                      детали
                     </span>
                   </div>
                 </li>
@@ -151,7 +166,6 @@ function BookingManagerPage({
                             <span>{`${booking.user?.lastName} ${booking.user?.firstName}`}</span>
                             {isShowComments && <div className="calendar-list__comment">{booking.comment}</div>}
                             <div className="slot-adress">
-                              <span>{booking?.room?.name}</span>
                               <span>{booking?.time}</span>
                             </div>
                           </div>
@@ -165,7 +179,6 @@ function BookingManagerPage({
                           <span className="order-title">{`${getBookingTypeName(booking.type, !!booking.dateEnd)} (${booking.cost}₽)`}</span>
                           {isShowComments && <div className="calendar-list__comment">{booking.comment}</div>}
                           <div className="slot-adress">
-                            <span>{booking?.room?.name}</span>
                             <span>{booking?.time}</span>
                           </div>
                         </div>
@@ -176,7 +189,6 @@ function BookingManagerPage({
                     return (
                       <li className={`calendar-list__cell pick ${isShowComments ? 'comment-active' : ''}`} onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index}>
                         <div className="slot-adress">
-                          <span>{room?.name}</span>
                           <span>{`${time}:00`}</span>
                         </div>
                       </li>
@@ -185,7 +197,6 @@ function BookingManagerPage({
                   return (
                     <li className={`calendar-list__cell empty ${isShowComments ? 'comment-active' : ''}`} onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index}>
                       <div className="slot-adress">
-                        <span>{room?.name}</span>
                         <span>{`${time}:00`}</span>
                       </div>
                     </li>

@@ -117,7 +117,17 @@ function BookingClientPage({
             </div>
           </div>
         </div>
-        <h2 className="h2_common">{selectedLocation?.name}</h2>
+        <div className="title-zone">
+          <div className="title-zone__title">
+            <h2 className="h2_common">{selectedLocation?.name}</h2>
+            <p>{selectedLocation?.address}</p>
+          </div>
+          <ul className="days-navigation">
+            <li className="days-navigation__left" onClick={() => onSelectDate(-1)} />
+            <li className="days-navigation__today">Сегодня</li>
+            <li className="days-navigation__right" onClick={() => onSelectToday(1)} />
+          </ul>
+        </div>
         {selectedLocation && (
         <div className="calendar-list__wrapper calendar-list__admin">
           <div className="calendar-list">
@@ -128,11 +138,19 @@ function BookingClientPage({
             </ul>
             {selectedLocation.rooms.map((room) => (
               <ul className="calendar-list__row calendar-list__office" key={room.id}>
-                <li className="calendar-list__title">
+                <li className="calendar-list__title calendar-list__title-hidden" onClick={() => onSelectRoom(room)}>
                   <div className="calendar-list__title-wrap">
                     <span className="calendar-list__title-name">{room.name}</span>
-                    <span className="calendar-list__title-more" onClick={() => onSelectRoom(room)}>
-                      описание
+                    <span className="calendar-list__title-more">
+                      детали
+                    </span>
+                  </div>
+                </li>
+                <li className="calendar-list__title calendar-list__title_visible" onClick={() => onSelectRoom(room)}>
+                  <div className="calendar-list__title-wrap">
+                    <span className="calendar-list__title-name">{room.name}</span>
+                    <span className="calendar-list__title-more">
+                      детали
                     </span>
                   </div>
                 </li>
@@ -154,7 +172,7 @@ function BookingClientPage({
                           <div style={bookingUser?.room?.linkedRoomId && bookingUser?.type === 'group' ? { width: '290px', marginLeft: '-150px' } : {}} className="order-active order_reserv" onClick={() => onSelectBooking(bookingUser)}>
                             <span className="order-title">{bookingUser.dateEnd ? bookingUser.type === 'group' ? 'Резерв еженед. группа' : 'Резерв еженед. кабинет' : bookingUser.type === 'group' ? 'Резерв группа' : 'Резерв кабинет'}</span>
                             <div className="slot-adress">
-                              <span>{bookingUser?.room?.name}</span>
+                              {/* <span>{bookingUser?.room?.name}</span> */}
                               <span>{bookingUser?.time}</span>
                             </div>
                           </div>
@@ -167,7 +185,7 @@ function BookingClientPage({
                           <span className="order-title">{getBookingTypeName(bookingUser.type, !!bookingUser.dateEnd)}</span>
                           <span>{`${bookingUser.cost}₽`}</span>
                           <div className="slot-adress">
-                            <span>{bookingUser?.room?.name}</span>
+                            {/* <span>{bookingUser?.room?.name}</span> */}
                             <span>{bookingUser?.time}</span>
                           </div>
                         </div>
@@ -179,7 +197,7 @@ function BookingClientPage({
                     return (
                       <li className="calendar-list__cell booked" style={bookingUser?.room?.linkedRoomId && bookingUser?.type === 'group' ? { width: '290px', cursor: 'initial' } : { cursor: 'initial' }} key={index}>
                         <div className="slot-adress">
-                          <span>{room?.name}</span>
+                          {/* <span>{room?.name}</span> */}
                           <span>{`${time}:00`}</span>
                         </div>
                       </li>
@@ -191,7 +209,7 @@ function BookingClientPage({
                       return (
                         <li className="calendar-list__cell pick" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: false })} key={index}>
                           <div className="slot-adress">
-                            <span>{room?.name}</span>
+                            {/* <span>{room?.name}</span> */}
                             <span>{`${time}:00`}</span>
                           </div>
                         </li>
@@ -200,7 +218,7 @@ function BookingClientPage({
                     return (
                       <li className="calendar-list__cell empty" onClick={() => onSelectDaysAndRooms({ room, time: `${time}:00`, isAdd: true })} key={index}>
                         <div className="slot-adress">
-                          <span>{room?.name}</span>
+                          {/* <span>{room?.name}</span> */}
                           <span>{`${time}:00`}</span>
                         </div>
                       </li>
@@ -209,7 +227,7 @@ function BookingClientPage({
                   return (
                     <li className="calendar-list__cell booked" style={{ cursor: 'initial' }} key={index}>
                       <div className="slot-adress">
-                        <span>{room?.name}</span>
+                        {/* <span>{room?.name}</span> */}
                         <span>{`${time}:00`}</span>
                       </div>
                     </li>

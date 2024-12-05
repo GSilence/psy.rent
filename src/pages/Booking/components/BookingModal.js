@@ -283,7 +283,7 @@ function BookingModal({
                     <input
                       style={{ backgroundImage: 'none', paddingRight: '12px' }}
                       disabled={isDisabled}
-                      className="typical-form__input input-editable"
+                      className={`typical-form__input ${isClient ? '' : 'input-editable'}`}
                       name="dateEnd"
                       type="date"
                       id="form-dateEnd"
@@ -307,7 +307,7 @@ function BookingModal({
               <span>Дата</span>
               <input
                 style={{ backgroundImage: 'none', paddingRight: '12px' }}
-                className="typical-form__input input-editable"
+                className={`typical-form__input ${isClient ? '' : 'input-editable'}`}
                 type="date"
                 id="form-date"
                 disabled={isDisabled}
@@ -388,7 +388,7 @@ function BookingModal({
               <label className="typical-form__label typical-form__label_50">
                 <span>Стоимость (₽)</span>
                 <input
-                  className="typical-form__input input-editable"
+                  className={`typical-form__input ${isClient ? '' : 'input-editable'}`}
                   name="cost"
                   type="number"
                   min={0}
@@ -406,21 +406,21 @@ function BookingModal({
             {booking.isMultipleRooms && (
             <div>
               {booking.selectedDaysAndRooms.map((obj) => (
-                <div className="typical-form__2row" key={obj.room.id + obj.time} style={{ marginBottom: '0px' }}>
+                <div className="typical-form__2row" key={obj.room.id + obj.time}>
                   <label className="typical-form__label typical-form__label_20">
                     <span>Помещение</span>
                     <input className="typical-form__input" type="text" value={obj.room.name} disabled />
                     <input className="typical-form__input" type="hidden" value={obj.room.id} id={`form-room-${obj.id}`} disabled={isDisabled} />
                   </label>
-                  <label className="typical-form__label typical-form__label_20" style={{ width: '15%' }}>
+                  <label className="typical-form__label typical-form__label_20" style={{ width: '140px' }}>
                     <span>Время</span>
-                    <input className="typical-form__input" type="text" value={obj.time} disabled />
+                    <input className="typical-form__input" type="text" value={`${obj.time} - ${dayjs(obj.time.trim(), 'HH:mm').add(50, 'minute').format('HH:mm')}`} disabled />
                     <input className="typical-form__input" type="hidden" value={obj.time} id={`form-time-${obj.id}`} disabled={isDisabled} />
                   </label>
-                  <label className="typical-form__label typical-form__label_20" style={{ width: '40%' }}>
+                  <label className="typical-form__label typical-form__label_20" style={{ width: '124px' }}>
                     <span>Стоимость (₽)</span>
                     <input
-                      className="typical-form__input input-editable"
+                      className={`typical-form__input ${isClient ? '' : 'input-editable'}`}
                       name="cost"
                       type="number"
                       min={0}
@@ -447,7 +447,7 @@ function BookingModal({
             {/* {isClient && selectedLocation.id === '71627fa3-fc6e-4785-9537-245381d4c347' && <div className="typical-form__note">Просим вас обратить внимание, что с 1 января 2024 года будет повышение цен</div>} */}
 
             <div className="modal-btns">
-              {!isDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false, selectedUser)}>{booking.isEdit ? 'Принять' : 'Создать'}</button>}
+              {!isDisabled && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(false, selectedUser)}>{booking.isEdit ? 'Принять' : 'Создать*'}</button>}
               {!isDisabled && booking.isEdit
               && (
               <button
@@ -460,6 +460,13 @@ function BookingModal({
               {!isDisabled && booking.isEdit && booking.selectedDaysAndRooms[0].isReserve && <button className="action-close btn btn_no btn_rounded" onClick={onBookReserve}>Забронировать</button>}
               <button className="action-close btn btn_no btn_rounded" onClick={onCancelBooking}>Закрыть</button>
               {/* {!isDisabled && !booking.isEdit && !isReservDisabled && !isSmallPart && <button className="action-close btn btn_yes btn_rounded" onClick={() => onSaveBooking(true, selectedUser)}>Зарезервировать</button>} */}
+              <p>
+                *соглашаюсь с правилами
+                {' '}
+                <span className="modal-btns__rules-text">
+                  бронирования кабинетов
+                </span>
+              </p>
             </div>
           </div>
           { isWeekly && (

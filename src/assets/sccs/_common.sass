@@ -181,6 +181,67 @@
 			padding: 12px 0
 			font-weight: 600
 
+.title-zone
+	display: flex
+	flex-wrap: wrap
+	align-items: center
+	gap: 48px
+	margin: 0 0 32px 0
+	@media screen and (max-width: 720px)
+		justify-content: space-between
+		gap: 16px
+		margin: 0 0 16px 0
+		padding: 0 24px 0 0
+	@media screen and (max-width: 500px)
+		padding: 0 24px
+	&__title
+		width: 320px
+		@media screen and (max-width: 720px)
+			max-width: 60%
+		@media screen and (max-width: 500px)
+			max-width: 100%
+		.h2_common
+			margin: 0
+			@media screen and (max-width: 500px)
+				padding: 0
+		p
+			padding: 0 0 0 24px
+			@media screen and (max-width: 1000px)
+				padding: 0
+.days-navigation
+	+flexible
+	gap: 32px
+	@media screen and (max-width: 720px)
+		gap: 24px
+	li
+		width: 32px
+		height: 32px
+		background-position: 50% 50%
+		background-repeat: no-repeat
+		background-size: 6px auto
+		cursor: pointer
+		transition: all 0.4s ease 0s
+		@media screen and (max-width: 300px)
+			width: 24px
+			height: 24px
+	&__today
+		display: flex
+		align-items: center
+		justify-content: center
+		width: auto
+	&__left
+		border: 1px #2c2c2c solid
+		border-radius: 50%
+		background-image: url(../images/arrow-left.svg)
+		&:hover
+			background-position: 35% 50%
+	&__right
+		border: 1px #2c2c2c solid
+		border-radius: 50%
+		background-image: url(../images/arrow-right.svg)	
+		&:hover
+			background-position: 65% 50%
+
 .month-navigation
 	+flexible
 	li
@@ -226,6 +287,8 @@
 			width: 100%
 		&.active
 			background-color: #8ca473
+			.balance_up, .balance_down
+				color: #fff
 	
 .calendar-list
 	display: flex
@@ -242,6 +305,8 @@
 			border-radius: 0
 	&__row
 		flex-shrink: 0
+		position: relative
+		z-index: 100
 		width: 150px
 	&__time
 		width: auto
@@ -261,6 +326,15 @@
 	&__title
 		height: 64px
 		border-bottom: 1px #d3d4cf solid
+		width: 100%
+		cursor: pointer
+		&-hidden
+			display: none
+			position: absolute
+			top: 0
+			left: 0
+			z-index: 1000
+			background-color: #f4f3ec
 	&__title-wrap
 		+flexible
 		flex-direction: column
@@ -312,7 +386,7 @@
 				content: ""
 				display: block
 				position: relative
-				z-index: 1
+				z-index: 16
 				width: 100%
 				height: 100%
 				background-color: #8ca473
@@ -324,7 +398,7 @@
 				top: 50%
 				left: 0
 				right: 0
-				z-index: 2
+				z-index: 17
 				margin: -12px 0 0 0
 				font-size: 1.125em
 				font-weight: 500
@@ -335,7 +409,7 @@
 				content: ""
 				display: block
 				position: relative
-				z-index: 1
+				z-index: 16
 				width: 100%
 				height: 100%
 				background-color: #8ca473
@@ -347,7 +421,7 @@
 				top: 50%
 				left: 0
 				right: 0
-				z-index: 2
+				z-index: 17
 				margin: -12px 0 0 0
 				font-size: 1.125em
 				font-weight: 500
@@ -360,7 +434,7 @@
 		flex-direction: column
 		justify-content: end
 		position: absolute
-		top: 24px
+		top: 28px
 		left: 4px
 		width: calc(100% - 8px)
 		text-align: center
@@ -368,7 +442,6 @@
 		line-height: 1.2
 		background-color: rgba(0, 0, 0, 0.5)
 		color: rgba(255, 255, 255, 0.7)
-		padding: 4px
 		border-radius: 4px
 	&__admin
 		.booked
@@ -417,7 +490,7 @@
 	left: 50%
 	top: 8px
 	z-index: 5
-	transform: translateX(-50%)
+	transform: translate(-50%,0)
 	width: 100%
 	font-size: 0.75em
 	@media screen and (max-width: 1000px)
@@ -425,6 +498,7 @@
 	span
 		display: inline-block
 		margin: 0 4px 0 0
+		font-size: 1.6em
 .profile-header
 	align-items: center
 	@media screen and (max-width: 720px)
@@ -911,7 +985,7 @@
 	&__input
 		display: block
 		width: 100%
-		padding: 16px 32px 16px 16px
+		padding: 16px
 		background-color: rgba(44,44,44, 0.1)
 		border: 1px rgba(0, 0, 0, 0.2) solid
 		border-radius: 8px
@@ -1060,6 +1134,7 @@
 		font-size: 0.875em
 .input-editable
 	position: relative
+	padding: 16px 32px 16px 16px
 	@include background("../images/edit.svg", 12px, auto, calc(100% - 16px), 50% )
 	background-color: rgba(255,255,255, 0.5)
 	border: 1px rgba(0, 0, 0, 0.2) solid
