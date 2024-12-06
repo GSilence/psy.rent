@@ -6,12 +6,11 @@
 		top: 50%
 		z-index: 101
 		max-width: 60vw
-		min-width: 680px
 		max-height: 80vh
 		transform: translate(-50%, -50%)
 		background-color: #fff
 		border-radius: 24px
-		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2)
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4)
 		@media screen and (max-width: 1000px)
 			width: 580px
 			max-width: 100%
@@ -81,7 +80,6 @@
 			margin: 0 0 24px 0
 	&-btns
 		+flexible
-		margin: 24px 0 0 0
 		gap: 24px
 		&_top
 			margin: -24px 0 24px 0
@@ -200,3 +198,15 @@
 .fs-quick-btn
 	width: 4px
 	height: 4px
+
+.param-booking
+	display: flex
+	flex-direction: column
+	gap: 24px
+	margin: 24px 0 0 0
+	&__total
+		align-self: flex-end
+		font-size: 18px
+		font-weight: 600
+.param-agrees
+	margin: 24px 0 0 0

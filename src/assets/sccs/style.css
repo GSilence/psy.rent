@@ -92,7 +92,6 @@ h1, h2, h3, h4, h5, h6 {
 @media screen and (max-width: 1000px) {
   .h2_common {
     font-size: 1.125em;
-    padding: 0;
   }
 }
 @media screen and (max-width: 500px) {
@@ -433,12 +432,11 @@ table {
   top: 50%;
   z-index: 101;
   max-width: 60vw;
-  min-width: 680px;
   max-height: 80vh;
   transform: translate(-50%, -50%);
   background-color: #fff;
   border-radius: 24px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 @media screen and (max-width: 1000px) {
   .modal-common {
@@ -531,7 +529,6 @@ table {
 .modal-btns {
   display: flex;
   flex-wrap: wrap;
-  margin: 24px 0 0 0;
   gap: 24px;
 }
 .modal-btns_top {
@@ -690,6 +687,22 @@ table {
 .fs-quick-btn {
   width: 4px;
   height: 4px;
+}
+
+.param-booking {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 24px 0 0 0;
+}
+.param-booking__total {
+  align-self: flex-end;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.param-agrees {
+  margin: 24px 0 0 0;
 }
 
 .sidemenu {
@@ -2459,13 +2472,13 @@ table {
 
 .show-comment {
   display: inline-block;
-  margin: 0 0 24px 24px;
+  margin: 0 0 0 24px;
   border-bottom: 1.5px #2c2c2c dashed;
   cursor: pointer;
 }
 @media screen and (max-width: 500px) {
   .show-comment {
-    margin: 0 0 16px 16px;
+    margin: 0;
   }
 }
 .show-comment:hover {
@@ -3177,6 +3190,15 @@ table {
   font-size: 1em;
   font-weight: 500;
 }
+.typical-form__title {
+  display: flex;
+  gap: 24px;
+  margin: 0 0 16px 0;
+}
+.typical-form__title div {
+  font-size: 16px;
+  font-weight: 500;
+}
 .typical-form .typical-form__2row ~ h3 {
   margin: 24px 0 16px 0;
 }
@@ -3316,6 +3338,9 @@ table {
 .typical-form__label_switch-narrow {
   width: auto;
   flex-grow: 1;
+}
+.typical-form__switch .typical-form__label_50 {
+  min-width: 287px;
 }
 .typical-form__50 {
   width: calc(50% - 6px);

@@ -448,11 +448,11 @@
 			cursor: pointer
 .show-comment
 	display: inline-block
-	margin: 0 0 24px 24px
+	margin: 0 0 0 24px
 	border-bottom: 1.5px #2c2c2c dashed
 	cursor: pointer
 	@media screen and (max-width: 500px)
-		margin: 0 0 16px 16px
+		margin: 0
 	&:hover
 		border-bottom: 1.5px transparent dashed
 .order
@@ -972,6 +972,13 @@
 		margin: 0 0 16px 0
 		font-size: 1em
 		font-weight: 500
+	&__title
+		display: flex
+		gap: 24px
+		margin: 0 0 16px 0
+		div
+			font-size: 16px
+			font-weight: 500
 	.typical-form__2row ~ h3
 		margin: 24px 0 16px 0
 	&__2row
@@ -1065,6 +1072,10 @@
 		&_switch-narrow
 			width: auto
 			flex-grow: 1
+	
+	&__switch
+		.typical-form__label_50
+			min-width: 287px
 	&__50
 		width: calc(50% - 6px)
 		@media screen and (max-width: 720px)
