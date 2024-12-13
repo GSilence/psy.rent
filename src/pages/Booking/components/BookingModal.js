@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable prefer-destructuring */
 /* eslint-disable no-nested-ternary */
 /* eslint-disable jsx-a11y/label-has-associated-control */
@@ -17,6 +18,7 @@ import customLocationCosts from './customLocationCosts';
 
 function BookingModal({
   booking, onSaveBooking, onCancelBooking, rooms, locationTimeOptions, onDeleteBooking, getEmptySlots, onBookReserve, selectedLocation,
+  showRules,
 }) {
   const [isClient, setIsClient] = useState(true);
   const [isWeekly, setIsWeekly] = useState(false);
@@ -239,9 +241,9 @@ function BookingModal({
 
   let totalSum = 0;
   booking.selectedDaysAndRooms.forEach((obj) => {
-    totalSum += customTrainerPriceArray.length > 0
+    totalSum += Number(customTrainerPriceArray.length > 0
       ? customTrainerPriceArray.find((c) => c.id === obj.id)?.cost
-      : costs.find((c) => c.id === obj.id)?.cost;
+      : costs.find((c) => c.id === obj.id)?.cost);
   });
 
   return (
@@ -481,7 +483,7 @@ function BookingModal({
               <p>
                 *соглашаюсь с правилами
                 {' '}
-                <span className="modal-btns__rules-text">
+                <span className="modal-btns__rules-text" onClick={showRules}>
                   бронирования кабинетов
                 </span>
               </p>
@@ -533,6 +535,7 @@ BookingModal.propTypes = {
   getEmptySlots: PropTypes.func.isRequired,
   onBookReserve: PropTypes.func.isRequired,
   selectedLocation: PropTypes.shape().isRequired,
+  showRules: PropTypes.func.isRequired,
 };
 
 export default BookingModal;

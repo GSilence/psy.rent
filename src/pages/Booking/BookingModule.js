@@ -17,6 +17,7 @@ import Notification from '../../components/Notification/Notification';
 import BookingAlternativesModal from './components/BookingAlternativesModal';
 import getRole from '../../utils/getRole';
 import customLocationsLogicIds from '../../utils/customLocationsLogicIds';
+import ShowRulesMoodal from './components/ShowRulesModal';
 
 
 const cookies = new Cookies();
@@ -31,6 +32,7 @@ function BookingModule() {
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [originalLocationTimeOptions, setOriginalLocationTimeOptions] = useState([]);
   const [locationTimeOptions, setLocationTimeOptions] = useState([]);
+  const [isShowRules, setIsShowRules] = useState(false);
   const [calendarPicker, setCalendarPicker] = useState({
     year: dayjs().year(),
     month: dayjs().month(),
@@ -868,7 +870,11 @@ function BookingModule() {
         getEmptySlots={getEmptySlots}
         onBookReserve={onBookReserve}
         selectedLocation={selectedLocation}
+        showRules={() => setIsShowRules(true)}
       />
+      )}
+      {isShowRules && (
+        <ShowRulesMoodal onCancelShowRules={() => setIsShowRules(false)} />
       )}
       {isLoading && <Loader />}
       {isShowError && (
