@@ -104,6 +104,24 @@
 			min-width: 100%
 		@media screen and (max-width: 720px)
 			max-height: 100%
+		/* Стили для всей полосы прокрутки */
+		&::-webkit-scrollbar
+			width: 8px
+			height: 8px
+		/* Стили для трека (фон полосы прокрутки) */
+		&::-webkit-scrollbar-track
+			background: #f1f1f1
+			border-radius: 10px
+			margin: 16px 0
+
+		/* Стили для бегунка (ползунка) */
+		&::-webkit-scrollbar-thumb
+			background: #888
+			border-radius: 10px
+
+		/* Стили для бегунка при наведении */
+		&::-webkit-scrollbar-thumb:hover
+			background: #555
 
 	&-booked
 		h3
@@ -210,3 +228,6 @@
 		font-weight: 600
 .param-agrees
 	margin: 24px 0 0 0
+
+.modal-mobile #list-location
+	padding: 0 16px 40px 16px

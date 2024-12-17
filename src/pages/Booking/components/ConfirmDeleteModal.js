@@ -21,7 +21,6 @@ function ConfirmDeleteModal({ onConfirm, onCancel }) {
               <button className="action-close btn btn_no btn_rounded" onClick={onCancel}>Закрыть</button>
             </div>
           </div>
-
         </div>
       </div>
     </>

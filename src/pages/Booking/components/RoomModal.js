@@ -30,8 +30,8 @@ function RoomModal({
             <Slides photos={room.photos} />
 
             <label htmlFor="text" className="typical-form__label typical-form__label_margin">
-              <span>Комментарий</span>
-              <textarea className="typical-form__input" defaultValue={room.description} id="room-description" disabled />
+              <span>Описание</span>
+              <div className="textarea-description">{room.description}</div>
             </label>
 
             <div className="typical-form__2row">

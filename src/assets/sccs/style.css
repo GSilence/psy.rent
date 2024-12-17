@@ -554,6 +554,10 @@ table {
   max-height: 80vh;
   padding: 24px;
   overflow: auto;
+  /* Стили для всей полосы прокрутки */
+  /* Стили для трека (фон полосы прокрутки) */
+  /* Стили для бегунка (ползунка) */
+  /* Стили для бегунка при наведении */
 }
 @media screen and (max-width: 1000px) {
   .modal-mobile {
@@ -564,6 +568,22 @@ table {
   .modal-mobile {
     max-height: 100%;
   }
+}
+.modal-mobile::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.modal-mobile::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+.modal-mobile::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+.modal-mobile::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }
 .modal-booked h3 {
   font-size: 1.25em;
@@ -703,6 +723,10 @@ table {
 
 .param-agrees {
   margin: 24px 0 0 0;
+}
+
+.modal-mobile #list-location {
+  padding: 0 16px 40px 16px;
 }
 
 .sidemenu {
@@ -3615,6 +3639,11 @@ table {
 }
 .switch-button__change::before {
   content: "Да";
+}
+
+.textarea-description {
+  height: auto;
+  line-height: 1.4;
 }
 
 .history-menu {
