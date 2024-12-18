@@ -13,7 +13,7 @@ import Loader from '../../components/Loader/Loader';
 import {
   getUserBalance, getFutureUserBookings, getUser, editUser, getUserActivity, uploadFile,
 } from '../../utils/http';
-import Rules from '../../components/Rules/Rules';
+// import Rules from '../../components/Rules/Rules';
 
 
 const cookies = new Cookies();
@@ -123,9 +123,17 @@ function ProfileModule({ history }) {
       <>
         <div className="shadow active" />
         <div className="modal-order modal-common show-block" style={{ padding: '20px', overflow: 'scroll' }}>
-          <p style={{ fontWeight: 'bold' }}>Внимание!</p>
-          <p>С 01.08.2024 действуют обновленные правила бронирования кабинетов и залов.</p>
-          <Rules style={{ padding: 0 }} />
+          <p style={{ fontWeight: 'bold' }}>Уважаемые коллеги, уведомляем вас об изменении стоимости аренды залов ДЛЯ ГРУППОВОЙ РАБОТЫ в 2025 году!</p>
+          <p>С 1 февраля 2025 года будут действовать следующие цены:</p>
+          <ul>
+            <li>Залы для групповой работы площадью от 24 кВ метров (№ 3, 9, 17) - 950 руб/час</li>
+            <li>Залы для групповой работы площадью от 40 кВ метров (№ 5, 7, 11, 15) - 1100 руб/час</li>
+            <li>Зал для мероприятий 58 кВ метров (№ 18) - 1400 руб/час</li>
+            <li>Зал для мероприятий 98 кВ метров (№ 18 + № 19) - 2400 руб/час</li>
+          </ul>
+          <br />
+          <p>Стоимость аренды кабинетов и всех вышеуказанных залов для индивидуальной работы до 3х человек останется прежней</p>
+          {/* <Rules style={{ padding: 0 }} /> */}
           <button className="action-close btn btn_no btn_rounded" onClick={onCloseModal}>Ознакомлен(а)</button>
         </div>
       </>
