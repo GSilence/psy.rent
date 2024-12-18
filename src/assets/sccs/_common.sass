@@ -1312,3 +1312,76 @@
 	height: auto
 	img
 		height: 320px
+
+.modal-change
+	display: none
+	position: fixed
+	left: 0
+	top: 0
+	right: 0
+	bottom: 0
+	z-index: 1000
+	width: 100%
+	height: 100%
+	background: rgba(21, 21, 21, 0.80)
+	backdrop-filter: blur(20px)
+	&.show
+		display: block
+	@media screen and (max-width: 720px)
+		overflow: hidden
+	&__wrapper
+		position: fixed
+		top: 50%
+		left: 50%
+		transform: translate(-50%, -50%)
+		z-index: 1001
+		width: 580px
+		max-height: 600px
+		padding: 24px
+		border-radius: 24px
+		background-color: #fff
+		@media screen and (max-width: 720px)
+			width: calc(100% - 32px)
+			height: calc(100% - 32px)
+			overflow: auto
+			&::-webkit-scrollbar
+				width: 8px
+				height: 8px
+
+			/* Стили для трека (фон полосы прокрутки) */
+			&::-webkit-scrollbar-track
+				background: #f1f1f1
+				border-radius: 10px
+				margin: 15px 0
+
+			/* Стили для бегунка (ползунка) */
+			&::-webkit-scrollbar-thumb
+				background: #888
+				border-radius: 10px
+
+			/* Стили для бегунка при наведении */
+			&::-webkit-scrollbar-thumb:hover
+				background: #555
+		h3
+			margin: 0 0 24px 0
+			line-height: 1.3
+		p
+			margin: 0 0 24px 0
+		ul
+			list-style: outside
+			margin: 0 0 24px 18px
+			li
+				list-style: outside
+				margin: 0 0 8px 0
+	&__close
+		display: inline-block
+		font-size: 16px
+		line-height: 1
+		text-align: center
+		padding: 16px 32px
+		cursor: pointer
+		background-color: #8ca473
+		color: #fff
+		border-radius: 24px
+		&:hover
+			opacity: 0.9

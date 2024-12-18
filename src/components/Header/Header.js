@@ -63,6 +63,20 @@ function Header({ history }) {
   return (
     <>
       <div className="header-inside">
+        <div className="modal-change">
+          <div className="modal-change__wrapper">
+            <h3>Уважаемые коллеги, уведомляем вас об изменении стоимости аренды залов ДЛЯ ГРУППОВОЙ РАБОТЫ в 2025 году!</h3>
+            <p>С 1 февраля 2025 года будут действовать следующие цены:</p>
+            <ul>
+              <li>Залы для групповой работы площадью от 24 кВ метров (№ 3, 9, 17) - 950 руб/час</li>
+              <li>Залы для групповой работы площадью от 40 кВ метров (№ 5, 7, 11, 15) - 1100 руб/час</li>
+              <li>Зал для мероприятий 58 кВ метров (№ 18) - 1400 руб/час</li>
+              <li>Зал для мероприятий 98 кВ метров (№ 18 + № 19) - 2400 руб/час</li>
+            </ul>
+            <p>Стоимость аренды кабинетов и всех вышеуказанных залов для индивидуальной работы до 3х человек останется прежней</p>
+            <span className="modal-change__close">Ознакомлен(а)</span>
+          </div>
+        </div>
         <div className="header-inside__logo" />
         <div className="header-inside__content">{routeName}</div>
         {getRole()?.value !== 'client' && <div className="send-money action-common" data-popup-data="jsdata__top-up-account" onClick={() => setIsShowTopUp(true)}><a title="Пополнить счет" /></div>}
