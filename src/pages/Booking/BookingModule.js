@@ -482,7 +482,8 @@ function BookingModule() {
           if (selectedBooking.isMultipleRooms && !selectedBooking.isAllAuditorium) {
             type = 'room';
             if (document.getElementById('form-isAuditorium')?.checked === undefined) {
-              isAuditorium = obj.room.type === 'auditorium';
+              // isAuditorium = obj.room.type === 'auditorium';
+              isAuditorium = false;
             }
           } else {
             type = obj.room.type === 'auditorium' && isAuditorium ? 'group' : 'room';
