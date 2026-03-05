@@ -24,7 +24,6 @@ function ProfileModule({ history }) {
   const [balance, setBalance] = useState([]);
   const [isEdit, setIsEdit] = useState(false);
   const [activities, setActivities] = useState([]);
-  const [isInfoViewed, setIsInfoViewed] = useState(cookies.get('isInfoViewed') === 'true');
 
   useEffect(() => {
     const isLogin = get(history, 'location.state.isLogin', false);
@@ -90,14 +89,6 @@ function ProfileModule({ history }) {
 
   const onRedirect = (route) => history.push(route);
 
-  const onCloseModal = () => {
-    editUser({ id: user.id, isInfoViewed: true })
-      .then(() => {
-        setIsInfoViewed(true);
-        cookies.set('isInfoViewed', 'true', { maxAge: 60 * 60 * 24 * 30 });
-      });
-  };
-
   return (
     <>
       {(getRole().value === 'client' || getRole().value === 'trainer') && (
@@ -119,25 +110,6 @@ function ProfileModule({ history }) {
       />
       )}
       {isLoading && <Loader />}
-      {!isInfoViewed && (
-      <>
-        <div className="shadow active" />
-        <div className="modal-order modal-common show-block" style={{ padding: '20px', overflow: 'scroll' }}>
-          <p style={{ fontWeight: 'bold' }}>Уважаемые коллеги, уведомляем вас об изменении стоимости аренды залов ДЛЯ ГРУППОВОЙ РАБОТЫ в 2025 году!</p>
-          <p>С 1 февраля 2025 года будут действовать следующие цены:</p>
-          <ul>
-            <li>Залы для групповой работы площадью от 24 кВ метров (№ 3, 9, 17) - 950 руб/час</li>
-            <li>Залы для групповой работы площадью от 40 кВ метров (№ 5, 7, 11, 15) - 1100 руб/час</li>
-            <li>Зал для мероприятий 58 кВ метров (№ 18) - 1400 руб/час</li>
-            <li>Зал для мероприятий 98 кВ метров (№ 18 + № 19) - 2400 руб/час</li>
-          </ul>
-          <br />
-          <p>Стоимость аренды кабинетов и всех вышеуказанных залов для индивидуальной работы до 3х человек останется прежней</p>
-          {/* <Rules style={{ padding: 0 }} /> */}
-          <button className="action-close btn btn_no btn_rounded" onClick={onCloseModal}>Ознакомлен(а)</button>
-        </div>
-      </>
-      )}
     </>
   );
 }

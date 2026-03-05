@@ -6,6 +6,7 @@
   },
   "rules": {
     "camelcase": "off",
+    "quotes": ["error", "single", { "avoidEscape": true, "allowTemplateLiterals": true }],
     "import/newline-after-import": ["error", { "count": 2 }],
     "react/jsx-filename-extension": "off",
     "react/prefer-stateless-function": "off",

@@ -92,49 +92,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 window.onload = () => {
-    // Функция для работы с куки
-function getCookie(name) {
-    const value = `; ${document.cookie}`;
-    const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) return parts.pop().split(';').shift();
-}
-
-function setCookie(name, value, days) {
-    let expires = "";
-    if (days) {
-        const date = new Date();
-        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
-        expires = `; expires=${date.toUTCString()}`;
-    }
-    document.cookie = `${name}=${value || ""}${expires}; path=/`;
-}
-
-// Основной код
-window.addEventListener('DOMContentLoaded', () => {
-    const modal = document.querySelector('.modal-change');
-    const closeButton = modal?.querySelector('.modal-change__close');
-
-    // Проверяем наличие куки
-    if (!getCookie('lookmodalPrice')) {
-        modal?.classList.add('show');
-    }
-
-    // Закрытие модального окна и установка куки
-    closeButton?.addEventListener('click', () => {
-        setCookie('lookmodalPrice', 'true', 30); // Срок действия куки 30 дней
-        modal?.classList.remove('show');
-    });
-});
-    // Ваш код для модального окна
-    const modal = document.querySelector('.modal-change');
-    const closeButton = modal?.querySelector('.modal-change__close');
-  
-    if (!document.cookie.includes('lookmodalPrice')) {
-      modal?.classList.add('show');
-    }
-  
-    closeButton?.addEventListener('click', () => {
-      document.cookie = 'lookmodalPrice=true; path=/; max-age=' + 30 * 24 * 60 * 60;
-      modal?.classList.remove('show');
-    });
-  };
+  // Код для модального окна о тарифах удален
+};
